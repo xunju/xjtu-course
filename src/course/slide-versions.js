@@ -36,6 +36,19 @@ export function textSimilarity(a, b) {
   return common / (aa.size + bb.size - common);
 }
 
+/**
+ * Serialize clustered slides for the on-disk export.
+ *
+ * The clustering pass keeps grayscale `sample` arrays for visual comparison.
+ * They are transient evidence and do not belong in slides.json: serializing
+ * them can expand a long lesson to hundreds of megabytes and trigger V8's
+ * `Invalid string length` guard before the PDF exporter gets a chance to run.
+ */
+export function serializeSlideClusters(slides, { source } = {}) {
+  const payload = { ...(source === undefined ? {} : { source }), slides: slides ?? [] };
+  return JSON.stringify(payload, (key, value) => key === 'sample' ? undefined : value, null, 2);
+}
+
 /** Mean absolute difference for equal grayscale sample arrays (0..255). */
 export function pixelSimilarity(a, b) {
   if (!a || !b || a.length !== b.length || a.length === 0) return 0;
@@ -50,6 +63,9 @@ function titleOf(text) {
 
 function sameVersion(candidate, version, options) {
   const visual = pixelSimilarity(candidate.sample, version.sample);
+  // An unrecognized frame has unknown text, not evidence of identical text.
+  // Only identical visual samples may collapse when OCR was skipped/failed.
+  if (candidate.ocrSkipped || candidate.ocrError || version.ocrSkipped || version.ocrError) return visual === 1;
   const text = textSimilarity(candidate.ocrText, version.ocrText);
   return visual >= options.versionVisual && text >= options.versionText;
 }
@@ -114,6 +130,8 @@ export function clusterSlideVersions(candidates, options = {}) {
         image: candidate.image,
         sample: candidate.sample,
         ocrText: candidate.ocrText,
+        ocrSkipped: candidate.ocrSkipped,
+        ocrError: candidate.ocrError,
         sharpness: candidate.sharpness,
         firstSeen: candidate.time,
         lastSeen: candidate.time,
@@ -127,6 +145,7 @@ export function clusterSlideVersions(candidates, options = {}) {
     const first = {
       versionId: `${slideId}-v1`, image: candidate.image, sample: candidate.sample,
       ocrText: candidate.ocrText, sharpness: candidate.sharpness,
+      ocrSkipped: candidate.ocrSkipped, ocrError: candidate.ocrError,
       firstSeen: candidate.time, lastSeen: candidate.time, occurrences: [candidate.time],
     };
     slides.push({

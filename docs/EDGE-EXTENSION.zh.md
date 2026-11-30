@@ -15,7 +15,7 @@ Content script 会返回 `courseId`、`lessonId`、课程/课次列表、当前�
 插件默认访问 `http://127.0.0.1:8765`：
 
 - `GET /health`：返回服务版本和可用状态；
-- `POST /v1/jobs`：接收 `{mode,page,allPages,sampling,deleteVideo}`，返回 `{jobId,status}`；
+- `POST /v1/jobs`：接收 `{mode,page,allPages,sampling,deleteVideo,parallel}`，返回 `{jobId,status}`；`parallel` 限制为 1～3，本地处理池默认 2；
 - `GET /v1/jobs/<id>`：返回进度、当前课次和失败原因；
 - `POST /v1/jobs/<id>/cancel`：请求停止任务。
 

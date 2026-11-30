@@ -20,7 +20,7 @@ import { DEFAULT_FFMPEG, DEFAULT_FFPROBE, describeMediaSearch } from './binaries
  */
 function run(bin, args, opts) {
   return new Promise((resolve, reject) => {
-    execFile(bin, args, opts, (error, stdout, stderr) => {
+    execFile(bin, args, { windowsHide: true, ...opts }, (error, stdout, stderr) => {
       if (error) {
         // 把 stdout/stderr 挂在 error 上：调用方要能拿到 ffprobe 的原话去解释失败原因
         reject(Object.assign(error, { stdout, stderr }));
@@ -90,6 +90,22 @@ export function uprightSize(codedWidth, codedHeight, rotation) {
 
 /** 末尾避让量：等分采样最后一帧若取 duration，会落在"不存在的帧"上 */
 export const endEdge = (fps) => (fps > 0 ? 0.5 / fps : 0.02);
+
+/**
+ * Duration of any media file (audio-only files included). probeVideo
+ * requires a video stream; transcription of an extracted .m4a must not.
+ */
+export async function probeMediaDuration(input, { ffprobePath = DEFAULT_FFPROBE } = {}) {
+  const { stdout } = await run(ffprobePath, ['-v', 'error', '-print_format', 'json', '-show_format', '-show_streams', input], { maxBuffer: 8 * 1024 * 1024 });
+  const parsed = JSON.parse(stdout);
+  const streams = Array.isArray(parsed?.streams) ? parsed.streams : [];
+  const audio = streams.find((s) => s?.codec_type === 'audio');
+  return {
+    duration: Number(parsed?.format?.duration) || Number(audio?.duration) || Math.max(0, ...streams.map((s) => Number(s?.duration) || 0)),
+    hasAudio: Boolean(audio),
+    hasVideo: streams.some((s) => s?.codec_type === 'video'),
+  };
+}
 
 export async function probeVideo(input, { ffprobePath = DEFAULT_FFPROBE } = {}) {
   let stdout;

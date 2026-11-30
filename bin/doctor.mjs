@@ -27,7 +27,7 @@ console.log(''); // 视觉留白，宿主里一行标题太挤
 
 function run(bin, args, timeoutMs = 8000) {
   return new Promise((resolve) => {
-    execFile(bin, args, { timeout: timeoutMs }, (error, stdout, stderr) => {
+    execFile(bin, args, { timeout: timeoutMs, windowsHide: true }, (error, stdout, stderr) => {
       resolve({ code: error ? (error.code ?? 1) : 0, stdout: String(stdout ?? ''), stderr: String(stderr ?? '') });
     });
   });

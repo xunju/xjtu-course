@@ -1,6 +1,13 @@
-param([string]$Iscc = 'ISCC.exe', [string]$Version = '1.0.0')
+param([string]$Iscc = '')
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
-$iss = Join-Path $root 'installer\XJTU-Course-PDF.iss'
-if (-not (Get-Command $Iscc -ErrorAction SilentlyContinue) -and -not (Test-Path -LiteralPath $Iscc)) { throw '未找到 Inno Setup 编译器 ISCC.exe。请先安装 Inno Setup 6。' }
-& $Iscc $iss "/DAppVersion=$Version"
+$previousCompiler = $env:INNO_SETUP_ISCC
+try {
+  if ($Iscc) {
+    $resolvedCompiler = Get-Command $Iscc -ErrorAction SilentlyContinue
+    $env:INNO_SETUP_ISCC = if ($resolvedCompiler) { $resolvedCompiler.Source } else { (Resolve-Path -LiteralPath $Iscc).Path }
+  }
+  Push-Location -LiteralPath $root
+  try { npm run desktop:package; $buildExitCode = $LASTEXITCODE } finally { Pop-Location }
+  exit $buildExitCode
+} finally { $env:INNO_SETUP_ISCC = $previousCompiler }

@@ -20,7 +20,8 @@
 
 import {
   applyTermMap, asrBackendId, canTranscribe, describeAsrTarget, explainFetchError,
-  extractSubtitleTrack, filterSuspectSegments, resolveAsrConfig, transcribeLong,
+  extractSubtitleTrack, filterSuspectSegments, resolveAsrConfig, targetAsrKey,
+  transcribeLong, transcribeLongWithFallback,
 } from './asr.js';
 import { ensureAsr } from './asr-lifecycle.js';
 import { cacheKey, withCache } from './cache.js';
@@ -51,7 +52,13 @@ export async function resolveTranscript({
 }) {
   // 这次调用到底会不会真的转写：宿主 speechToText / 本机 HTTP 服务 / 云端 key 都算。
   // 判据必须和实际要走的门同源（见 asr.js 的 canTranscribe），否则清单会和实际行为相反。
-  const willTranscribe = () => Boolean(hostAsr) || canTranscribe(resolveAsrConfig(), asrKey);
+  const willTranscribe = () => {
+    if (hostAsr) return true;
+    const cfg = resolveAsrConfig();
+    return canTranscribe(cfg, asrKey)
+      || Boolean(cfg.fallback && cfg.fallback.enabled !== false
+        && canTranscribe(cfg.fallback, targetAsrKey(cfg.fallback)));
+  };
   let transcriptInfo = null;
   // 站点有字幕轨但要登录 —— 清单要说明"现在用的是 ASR，不是这视频没字幕"
   let subtitleNeedsLogin = false;
@@ -120,12 +127,22 @@ export async function resolveTranscript({
         const asrCfg = resolveAsrConfig();
         const asrHotwords = hotwords !== undefined ? hotwords : asrCfg.hotwords;
         // 宿主本地 provider 与云端 HTTP 必须使用不同缓存身份，否则会串用彼此的句子。
-        const asrBackend = hostAsr
+        const primaryBackend = hostAsr
           ? `asr2|host:speechToText|${asrCfg.language}|${asrMaxChunk}`
           : asrBackendId({
             baseUrl: asrCfg.baseUrl, model: asrCfg.model, language: asrCfg.language,
             maxChunk: asrMaxChunk, transcript, hotwords: asrHotwords,
           });
+        // Include the optional fallback target in the identity so a change in
+        // fallback configuration cannot reuse a stale local-only transcript.
+        const fallbackBackend = asrCfg.fallback
+          ? asrBackendId({
+            baseUrl: asrCfg.fallback.baseUrl, model: asrCfg.fallback.model,
+            language: asrCfg.fallback.language, maxChunk: asrMaxChunk,
+            transcript, hotwords: asrCfg.fallback.hotwords ?? asrHotwords,
+          })
+          : '';
+        const asrBackend = fallbackBackend ? `${primaryBackend}||fallback:${fallbackBackend}` : primaryBackend;
         const asrCacheKey = await cacheKey({
           input, start: winStart, end: winStart + winDur, threshold: asrBackend,
         });
@@ -148,19 +165,46 @@ export async function resolveTranscript({
         // 记下 ASR 花了几秒：清单要报"这次转写花了 3 分 12 秒 / 命中缓存 0 秒"。
         // 只报 CPU 秒数没有意义（用户原话：成本该报成"图数×token + ASR 秒数"）。
         const asrStart = Date.now();
+        const runHostWithFallback = async () => {
+          try {
+            return await hostAsr({
+              input, ffmpegPath, start: winStart, end: winStart + winDur,
+              silences, maxChunk: asrMaxChunk, language: asrCfg.language,
+            });
+          } catch (hostError) {
+            const fallback = asrCfg.fallback;
+            const key = fallback ? targetAsrKey(fallback) : undefined;
+            if (!fallback || fallback.enabled === false || !canTranscribe(fallback, key)) throw hostError;
+            let result;
+            try {
+              result = await transcribeLong({
+                input, ffmpegPath, start: winStart, end: winStart + winDur,
+                silences, maxChunk: asrMaxChunk,
+                baseUrl: fallback.baseUrl, model: fallback.model, language: fallback.language,
+                hotwords: fallback.hotwords ?? asrHotwords, apiKey: key,
+              });
+            } catch (fallbackError) {
+              throw new Error(`host speechToText failed (${explainFetchError(hostError).slice(0, 200)}); `
+                + `cloud fallback failed (${explainFetchError(fallbackError).slice(0, 200)})`);
+            }
+            if (!result) throw new Error(`host speechToText failed (${explainFetchError(hostError).slice(0, 200)}); cloud fallback unavailable`);
+            return {
+              ...result, backend: 'fallback', fallbackUsed: true,
+              fallbackReason: explainFetchError(hostError).slice(0, 200),
+            };
+          }
+        };
         const asr = covered
           ? { segments: covered.segments, empty: covered.segments.length === 0, cached: true }
           : await withCache(asrCacheKey, () => (hostAsr
-            ? hostAsr({
-              input, ffmpegPath, start: winStart, end: winStart + winDur,
-              silences, maxChunk: asrMaxChunk, language: asrCfg.language,
-            })
-            : transcribeLong({
+            ? runHostWithFallback()
+            : transcribeLongWithFallback({
               input, ffmpegPath, start: winStart, end: winStart + winDur,
               // apiKey 必须传：否则关掉 ASR 只能靠"没 key"，而本机服务不需要 key
               silences, maxChunk: asrMaxChunk, apiKey: asrKey,
               // 显式传解析后的值：不传的话 transcribe 会再解析一次，键和实参可能不是同一份
               hotwords: asrHotwords, language: asrCfg.language,
+               ...(asrCfg.fallback ? { fallbackConfig: asrCfg.fallback } : {}),
             })), { enabled: cache });
         asrSeconds = covered ? 0 : +((Date.now() - asrStart) / 1000).toFixed(1);
         asrCached = asr?.cached === true;
@@ -180,8 +224,9 @@ export async function resolveTranscript({
             ...asr,
             // 空结果（整片纯音乐 / 服务在跑但没听到话）不该自称 asr —— 见 PR #3。
             // "没配 key 所以没跑" 已经在上面被 willTranscribe() 分流成 no-key，走不到这里。
-            source: asr.empty || fixed.length === 0 ? 'asr-empty' : 'asr',
+            source: asr.empty || fixed.length === 0 ? 'asr-empty' : (asr.fallbackUsed ? 'asr-fallback' : 'asr'),
             segments: fixed,
+            ...(asr.fallbackUsed ? { fallbackUsed: true } : {}),
             suspect: dropped.length,
             suspectDetail: dropped.slice(0, 3).map((d) => ({
               from: +d.from.toFixed(2), to: +d.to.toFixed(2),
@@ -281,14 +326,24 @@ export async function prefetchTranscript({
   }
 
   const asrCfg = resolveAsrConfig();
-  if (!canTranscribe(asrCfg, asrKey)) {
+  const fallbackKey = asrCfg.fallback ? targetAsrKey(asrCfg.fallback) : undefined;
+  if (!canTranscribe(asrCfg, asrKey)
+    && !(asrCfg.fallback && asrCfg.fallback.enabled !== false && canTranscribe(asrCfg.fallback, fallbackKey))) {
     return done({ ok: false, source: 'no-key', segments: [], reason: 'no-key' });
   }
-  const backend = asrBackendId({
+  const primaryBackend = asrBackendId({
     baseUrl: asrCfg.baseUrl, model: asrCfg.model, language: asrCfg.language,
     maxChunk: asrMaxChunk, transcript: 'auto',
     hotwords: hotwords !== undefined ? hotwords : asrCfg.hotwords,
   });
+  const fallbackBackend = asrCfg.fallback
+    ? asrBackendId({
+      baseUrl: asrCfg.fallback.baseUrl, model: asrCfg.fallback.model,
+      language: asrCfg.fallback.language, maxChunk: asrMaxChunk, transcript: 'auto',
+      hotwords: asrCfg.fallback.hotwords ?? (hotwords !== undefined ? hotwords : asrCfg.hotwords),
+    })
+    : '';
+  const backend = fallbackBackend ? `${primaryBackend}||fallback:${fallbackBackend}` : primaryBackend;
   // 窗口往后多要 10 秒，存的是**宽的那一段**；之后任何子窗口都能被它覆盖
   const asrTo = end + PREFETCH_TAIL_SEC;
 
@@ -297,6 +352,7 @@ export async function prefetchTranscript({
     : null;
   let raw = covered?.segments ?? null;
   let cached = Boolean(covered);
+  let fallbackUsed = false;
   if (!raw) {
     await ensureAsr({ baseUrl: asrCfg.baseUrl, config: asrCfg }).catch(() => null);
     const key = cache ? await cacheKey({ input: media, start, end: asrTo, threshold: backend }) : null;
@@ -311,11 +367,12 @@ export async function prefetchTranscript({
       // 卡 60 秒等于这一轨失效 —— 而且这 60 秒是**每一拍**都要付的。
       // 超时按"这次没转成"处理：不拉黑、不算错，下一拍还能再试。
       asr = await withCache(key, () => Promise.race([
-        transcribeLong({
+        transcribeLongWithFallback({
           input: media, ffmpegPath, start, end: asrTo,
           silences: [], maxChunk: asrMaxChunk, apiKey: asrKey,
           hotwords: hotwords !== undefined ? hotwords : asrCfg.hotwords,
           language: asrCfg.language,
+          fallbackConfig: asrCfg.fallback,
           timeoutMs,
         }),
         new Promise((_, reject) => {
@@ -331,8 +388,12 @@ export async function prefetchTranscript({
     }
     raw = asr?.segments ?? [];
     cached = asr?.cached === true;
+    fallbackUsed = asr?.fallbackUsed === true;
     if (cache && raw.length > 0) {
-      await rememberTranscript(media, { from: start, to: asrTo, segments: raw, backend }).catch(() => {});
+      await rememberTranscript(media, {
+        from: start, to: asrTo, segments: raw,
+        backend,
+      }).catch(() => {});
     }
   }
   // 和 pipeline 同一套后处理：幻觉句过滤 + 用户词典。缓存里存的是**原始**句子，
@@ -342,9 +403,10 @@ export async function prefetchTranscript({
   const segments = cutRange(fixed, start, end);
   return done({
     ok: segments.length > 0,
-    source: segments.length > 0 ? (cached ? 'cache' : 'asr') : 'asr-empty',
+    source: segments.length > 0 ? (cached ? 'cache' : (fallbackUsed ? 'asr-fallback' : 'asr')) : 'asr-empty',
     segments,
     cached,
+    ...(fallbackUsed ? { fallbackUsed: true } : {}),
     ...(segments.length > 0 ? {} : { reason: 'asr-empty' }),
   });
 }

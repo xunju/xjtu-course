@@ -91,6 +91,25 @@ Config resolution order: **env vars → `$DSH_HOME/asr.json` → built-in defaul
 { "baseUrl": "http://127.0.0.1:8000/v1", "key": "dummy-key", "language": "zh" }
 ```
 
+如果本地 ASR 服务启动失败或请求异常，可以在同一配置中提供云端兼容接口作为保底：
+
+```json
+{
+  "baseUrl": "http://127.0.0.1:8000/v1",
+  "fallback": {
+    "baseUrl": "https://api.example.com/v1",
+    "model": "FunAudioLLM/SenseVoiceSmall",
+    "keyEnv": "DSH_ASR_FALLBACK_KEY",
+    "language": "zh"
+  }
+}
+```
+
+本地端点返回成功但没有台词时会保留 `asr-empty`，只有本地端点不可达或报错时才尝试
+`fallback`。两端都失败会显示 `asr-failed`；保底密钥只从 `keyEnv` 或本机配置读取，
+不会写入任务状态、manifest 或日志。也可以用 `DSH_ASR_FALLBACK_BASE_URL`、
+`DSH_ASR_FALLBACK_MODEL`、`DSH_ASR_FALLBACK_LANG` 和 `DSH_ASR_FALLBACK_KEY` 覆盖配置文件。
+
 The file path exists because a Windows DSH host process often cannot see user environment variables
 its launcher never inherited.
 

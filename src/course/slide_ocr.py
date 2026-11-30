@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -13,10 +14,33 @@ from ocr_bridge import _load, _make, _rows, _run  # noqa: E402
 
 def run(manifest_path: Path) -> dict:
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-    RapidOCR, engine_name = _load()
+    try:
+        RapidOCR, engine_name = _load()
+    except SystemExit as exc:
+        raise RuntimeError("OCR engine initialization failed; inspect the bundled Python/OCR runtime") from exc
     ocr = _make(RapidOCR, engine_name)
     root = manifest_path.parent
-    for candidate in manifest.get("candidates", []):
+    candidates = manifest.get("candidates", [])
+    # OCR is uniformly sampled by default. A caller may raise the limit (or
+    # set it to 0 for full OCR); skipped text is unknown and must never count
+    # as matching empty text.
+    try:
+        # OCR is supporting evidence for slide matching; the PDF still keeps
+        # every visual candidate. A bounded default prevents a long lesson
+        # with dozens of candidates from monopolising the local processing pool.
+        max_items = max(0, int(os.environ.get("XJTU_OCR_MAX_FRAMES", "24")))
+    except ValueError:
+        max_items = 0
+    if max_items and len(candidates) > max_items:
+        selected = {round(i * (len(candidates) - 1) / (max_items - 1)) for i in range(max_items)} if max_items > 1 else {0}
+    else:
+        selected = set(range(len(candidates)))
+    for index, candidate in enumerate(candidates):
+        if index not in selected:
+            candidate["ocrText"] = ""
+            candidate["ocrConfidence"] = 0.0
+            candidate["ocrSkipped"] = True
+            continue
         try:
             rows = _rows(_run(ocr, engine_name, str(root / candidate["image"])))
             rows = [(text, conf) for _, text, conf in rows if text and conf >= 0.35]

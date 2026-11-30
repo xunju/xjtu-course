@@ -26,7 +26,7 @@ import { parseSrt } from './asr.js';
 const LANGS = ['zh-Hans', 'zh-CN', 'zh', 'ai-zh', 'en', 'en-US'];
 
 const run = (bin, args, opts) => new Promise((resolve) => {
-  execFile(bin, args, opts, (err, stdout, stderr) => resolve({
+  execFile(bin, args, { windowsHide: true, ...opts }, (err, stdout, stderr) => resolve({
     ok: !err, stdout: String(stdout ?? ''), stderr: String(stderr ?? ''), err,
   }));
 });

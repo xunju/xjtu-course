@@ -53,6 +53,7 @@ export function lifecycleConfig(config = {}) {
   const start = resolveScriptStart(raw);
   return {
     start,
+    cwd: typeof m.cwd === 'string' && m.cwd.trim() ? m.cwd.trim() : undefined,
     stop: m.stop ? String(m.stop) : null,
     waitMs: Number.isFinite(m.waitMs) ? m.waitMs : 120_000,
     // 默认 10 分钟：冷启动要 30 秒，2 分钟就关等于每次都要重付这 30 秒。
@@ -174,15 +175,18 @@ export async function ensureAsr({
     // 停止仍走 /shutdown 或 taskkill /T。
     child = spawnImpl(life.start[0], life.start.slice(1), {
       detached: false, stdio: 'ignore', windowsHide: true, env,
+      ...(life.cwd ? { cwd: life.cwd } : {}),
     });
   } else {
     const isBatch = /\.(cmd|bat)$/i.test(life.start);
     child = process.platform === 'win32' && isBatch
       ? spawnImpl(SHELL_EXE, ['/c', 'start', '', '/b', life.start], {
         detached: false, stdio: 'ignore', windowsHide: true, env,
+        ...(life.cwd ? { cwd: life.cwd } : {}),
       })
       : spawnImpl(life.start, [], {
         shell: true, detached: false, stdio: 'ignore', windowsHide: true, env,
+        ...(life.cwd ? { cwd: life.cwd } : {}),
       });
   }
   child.unref?.();
@@ -226,7 +230,7 @@ export function scheduleStop({ owned, config, killImpl, baseUrl, minIdleMs } = {
           if (ok || !pid) return;
           if (process.platform === 'win32') {
             import('node:child_process')
-              .then(({ execFile }) => execFile('taskkill', ['/PID', String(pid), '/T', '/F'], () => {}))
+              .then(({ execFile }) => execFile('taskkill', ['/PID', String(pid), '/T', '/F'], { windowsHide: true }, () => {}))
               .catch(() => {});
           } else { try { process.kill(pid, 'SIGTERM'); } catch { /* 已退出 */ } }
         }).catch(() => {});
@@ -234,7 +238,7 @@ export function scheduleStop({ owned, config, killImpl, baseUrl, minIdleMs } = {
         if (process.platform === 'win32') {
           // 连子树一起杀；start /b 起的 python 不在我们的句柄里，只能靠 /T
           import('node:child_process')
-            .then(({ execFile }) => execFile('taskkill', ['/PID', String(pid), '/T', '/F'], () => {}))
+            .then(({ execFile }) => execFile('taskkill', ['/PID', String(pid), '/T', '/F'], { windowsHide: true }, () => {}))
             .catch(() => {});
         } else {
           try { process.kill(pid, 'SIGTERM'); } catch { /* 已退出 */ }

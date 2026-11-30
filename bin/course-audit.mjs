@@ -26,6 +26,11 @@ for (const chapter of course?.chapters ?? []) {
     if (!existsSync(resolve(root, chapter.directory, file))) failures.push(`missing ${chapter.directory}/${file}`);
   }
 }
+if (versions === 0) failures.push('course has no exported page versions');
+if (existsSync(resolve(root, 'course.pdf'))) {
+  const pdf = await readFile(resolve(root, 'course.pdf'));
+  if (pdf.length < 8 || pdf.subarray(0, 5).toString() !== '%PDF-') failures.push('course.pdf is empty or has an invalid PDF header');
+}
 
 // Signed URLs must never leave the capture/cache layer.
 for (const name of ['course.json', 'slides.json', 'transcript.json', 'review-report.md']) {

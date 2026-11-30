@@ -1,11 +1,706 @@
-YªçŠx-®éÜj×¢ëiºÚ+Š§j[h‘éÜ¢éí×N¸Õ:-jZ.¶›­–)Ş³V–×÷'BFW7Bg&öÒvæöFS§FW7Bs°¦–×÷'B76W'Bg&öÒvæöFS¦76W'B÷7G&–7Bs°¦–×÷'B²W†V4f–ÆU7–æ2Òg&öÒvæöFS¦6†–ÆE÷&ö6W72s°¦–×÷'B²Ö¶GFV×ÂÖ¶F—"Â&VFF—"Â&VDf–ÆRÂ&ÒÂ7FBÂWF–ÖW2Âw&—FTf–ÆRÒg&öÒvæöFS¦g2÷&öÖ—6W2s°¦–×÷'B²F×F—"Òg&öÒvæöFS¦÷2s°¦–×÷'B²¦ö–âÒg&öÒvæöFS§F‚s° ¦–×÷'B²76W'DfWF6†&ÆUW&ÂÂ—4‡GGW&ÂÂæ÷&ÖÆ—¦UW&ÂÒg&öÒrââ÷7&2÷7F÷'–&ö&B÷W&Âæ§2s°¦–×÷'B²F—66÷fW%—FFÇÂW‡Æ–å—FFÇW'&÷"Âf÷&ÖE6VÆV7F÷"ÂÆöEf–FVô6öæf–rÂ&W6öÇfTWF‚Â7VÖÖ&—6T–æfòÂVçw&6–ævÆRÒg&öÒrââ÷7&2÷7F÷'–&ö&B÷—FFÇæ§2s°¦–×÷'B²VF–ôWf–FVæ6RÂfWF6„ÖVF–Òg&öÒrââ÷7&2÷7F÷'–&ö&BöfWF6‚æ§2s°¦–×÷'B²g&VT'—FW2ÂÖVF–F—"ÂÖVF–¶W’ÂÖVF–Ö„'—FW2Â'VæTÖVF–Òg&öÒrââ÷7&2÷7F÷'–&ö&BöÖVF–×7F÷&Ræ§2s°¦–×÷'B²DTdTÅEôddÕTrÂ&ö&Uf–FVòÒg&öÒrââ÷7&2÷7F÷'–&ö&B÷&ö&Ræ§2s°¦–×÷'B²–6µf–FVôf÷&ÖBÂ&W6öÇfTF—&V7EW&ÂÂõö6ÆV$F—&V7D66†RÒg&öÒrââ÷7&2÷7F÷'–&ö&BöF—&V7B×W&Âæ§2s° ¢ò¢ÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒ™;îhê^XŠNXŠ²¢ğ §FW7B‚v—4‡GGW&Ã¢Xú®ŠêB‡GG‡2ûÈÎŠ;‹zş[èNKˆâf–ÆS¢òò˜;ŞKˆŞzérrÂ‚’Óâ°¢76W'BæWVÂ†—4‡GGW&Â‚v‡GG3¢ò÷wwræ&–Æ–&–Æ’æ6öÒ÷f–FVòô%c‡‚r’ÂG'VR“°¢76W'BæWVÂ†—4‡GGW&Â‚v‡GG¢òöW†×ÆRæ6öÒöæ×Br’ÂG'VR“°¢76W'BæWVÂ†—4‡GGW&Â‚tC¢÷f–FV÷2öæ×Br’ÂfÇ6R“°¢76W'BæWVÂ†—4‡GGW&Â‚t3¥ÅÇf–FV÷5ÅÆæ×Br’ÂfÇ6R“°¢76W'BæWVÂ†—4‡GGW&Â‚vf–ÆS¢òòö3¢öæ×Br’ÂfÇ6R“°¢76W'BæWVÂ†—4‡GGW&Â‡VæFVf–æVB’ÂfÇ6R“°§Ò“° §FW7B‚v76W'DfWF6†&ÆUW&Ã¢h¹.{¹ŞXh^{ÙKˆîY¹îxêşûÈ™‹"55$nûÈ’rÂ‚’Óâ°¢f÷"†6öç7B&Böb°¢v‡GG¢òó#rãããörÂv‡GG¢òöÆö6Æ†÷7BörÂv‡GG¢òóãããRörÀ¢v‡GG¢òó“"ãc‚ããörÂv‡GG¢òós"ãbããörÂv‡GG¢òóc’ã#SBãc’ã#SBöÆFW7BöÖWFÖFFrÀ¢Ò’°¢76W'BçF‡&÷w2‚‚’Óâ76W'DfWF6†&ÆUW&Â†&B’Â÷&—fFUÂöÆö÷&6·ÆöæÇ’‡GGòÂ&B“°¢Ğ¢76W'BæWVÂ†76W'DfWF6†&ÆUW&Â‚v‡GG3¢ò÷wwræ&–Æ–&–Æ’æ6öÒ÷f–FVòô%c‡‚r’Âv‡GG3¢ò÷wwræ&–Æ–&–Æ’æ6öÒ÷f–FVòô%c‡‚r“°§Ò“° §FW7B‚væ÷&ÖÆ—¦UW&Ã¢Xë¾hèz¹ZIn‹yş‹Š®Xø.i[ûÈÎKØnKùŞyYXˆerÂ‚’Óâ°¢6öç7BÒæ÷&ÖÆ—¦UW&Â‚v‡GG3¢ò÷wwræ&–Æ–&–Æ’æ6öÒ÷f–FVòô%c‡ƒ÷7Õö–Eög&öÓÓ332ã““’gfE÷6÷W&6SÖ&2gÓ"r“°¢76W'Bæö²‚æ–æ6ÇVFW2‚w7Õö–Eög&öÒr’“°¢76W'Bæö²‚æ–æ6ÇVFW2‚wfE÷6÷W&6Rr’“°¢76W'Bæö²†æ–æ6ÇVFW2‚wÓ"r’Â~Xˆe[ø^š¾KùŞyYûÈÎY
-nX‰KˆŞYÂKÉ®i)îYÎKˆKŠ®{É>ZÙ™Jâr“°§Ò“° §FW7B‚væ÷&ÖÆ—¦UW&Ã¢YÎKˆ™;îhê^y¨NKŠNzxŞXik9^[é~X‹YÎKˆKŠ®™JârÂ‚’Óâ°¢6öç7BÒæ÷&ÖÆ—¦UW&Â‚v‡GG3¢ò÷wwræ&–Æ–&–Æ’æ6öÒ÷f–FVòô%c‡ƒ÷7Õö–Eög&öÓÓr“°¢6öç7B"Òæ÷&ÖÆ—¦UW&Â‚v‡GG3¢òõuuræ&–Æ–&–Æ’æ6öÒ÷f–FVòô%c‡‚r“°¢76W'BæWVÂ†ÖVF–¶W’†Â3c’ÂÖVF–¶W’†"Â3c’“°§Ò“° §FW7B‚vÖVF–¶W“¢kˆ^i›[ªnKˆŞYÂ(i"™JîKˆŞYÂrÂ‚’Óâ°¢6öç7BRÒv‡GG3¢òöW†×ÆRæ6öÒ÷bs°¢76W'Bææ÷DWVÂ†ÖVF–¶W’‡RÂ3c’ÂÖVF–¶W’‡RÂƒ’“°§Ò“° ¢ò¢ÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒjÎ[Èş˜hº’¢ğ §FW7B‚vf÷&ÖE6VÆV7F÷#¢>z¹iŠòD4ûÈÎ[ø^š²'b¢¶&ˆÎKˆŞiŠò"rÂ‚’Óâ°¢òòk‰‹ù¾[ÈşXÙ^ih~K»nKÉXXûÈ[ú¾8KˆŞyJYkXûÈûÈÎh»şKˆŞX‹XhŞ˜D4€¢76W'BæWVÂ†f÷&ÖE6VÆV7F÷"ƒ3c’Âv%¶†V–v‡CÃÓ3cÕ¶6öFV2ÖæöæUÒö'b¥¶†V–v‡CÃÓ3cÒ¶&ö%¶†V–v‡CÃÓ3cÕ¶6öFV2ÖæöæUÒö'b¢¶&ö"r“°¢76W'BæWVÂ†f÷&ÖE6VÆV7F÷"ƒƒÂ²v—F„VF–ó¢fÇ6RÒ’Âv%¶†V–v‡CÃÓƒÒö'b¥¶†V–v‡CÃÓƒÒö'b¢ö"r“°¢76W'BæWVÂ†f÷&ÖE6VÆV7F÷"ƒ’Âv'b¢¶&ö%¶6öFV2ÖæöæUÒö"r“°§Ò“° §FW7B‚vf÷&ÖE6VÆV7F÷#¢iÊ¾[î[ø^š¾yYizzÙ¾˜XYÎ[©^ûÈz¹n[ò†V–v‡BiŠş™[ş‹ëûÈÎKÉ®KˆKŠ®˜;ŞXË˜XŞKˆŞX‹ûÈ’rÂ‚’Óâ°¢òò“£bŠxnš)YÊ‚—BÖFÇ˜xÎiŠò3cƒcCòCƒƒƒS.ûÉ¦†V–v‡CÃÓCƒXË˜XŞKˆŞX‹K»¾KÙ^jÎ[Èğ¢76W'Bæö²†f÷&ÖE6VÆV7F÷"ƒCƒ’æVæG5v—F‚‚rö'b¢¶&ö"r’“°¢76W'Bæö²†f÷&ÖE6VÆV7F÷"ƒCƒ’ç7F'G5v—F‚‚v%¶†V–v‡CÃÓCƒÕ¶6öFV2ÖæöæUÒr’Â~XXŠù^k‰‹ù¾[ÈşûÈÎKØn[ø^š¾[Šn™û>‹Ú‚r“°¢76W'Bæö²†f÷&ÖE6VÆV7F÷"ƒCƒÂ²v—F„VF–ó¢fÇ6RÒ’æVæG5v—F‚‚rö'b¢ö"r’“°§Ò“° §FW7B‚w7VÖÖ&—6T–æfó¢Xú®{¹şŠêiÈyK¾™Ú.y¨N‹Ú˜>ûÈÎš¹[ªnXë¾˜xŞXØ~[¨òrÂ‚’Óâ°¢6öç7B2Ò7VÖÖ&—6T–æfò‡°¢F—FÆS¢wBrÂGW&F–öã¢“ãRÀ¢f÷&ÖG3¢°¢²f6öFV3¢væöæRrÂ6öFV3¢v×FrÂ†V–v‡C¢çVÆÂÒÀ¢²f6öFV3¢vf3rÂ†V–v‡C¢s#ÒÀ¢²f6öFV3¢vf3rÂ†V–v‡C¢3cÒÀ¢²f6öFV3¢vf3rÂ†V–v‡C¢s#ÒÀ¢²f6öFV3¢vf3rÂ†V–v‡C¢ƒÒÀ¢ÒÀ¢Ò“°¢76W'BæFVWWVÂ‡2æ†V–v‡G2Â³3cÂs#ÂƒÒ“°¢76W'BæWVÂ‡2æÖ„†V–v‡BÂƒ“°¢76W'BæWVÂ‡2çF—FÆRÂwBr“°¢76W'BæWVÂ‡2æGW&F–öâÂ“ãR“°§Ò“° §FW7B‚w7VÖÖ&—6T–æfó¢k*iÈK»¾KÙ^yK¾™Ú.‹Ú˜>i{bÖ„†V–v‡BK‹¢çVÆÎûÈÎKˆŞˆxn˜
-rÂ‚’Óâ°¢6öç7B2Ò7VÖÖ&—6T–æfò‡²f÷&ÖG3¢·²f6öFV3¢væöæRrÂ6öFV3¢v×FrÕÒÒ“°¢76W'BæFVWWVÂ‡2æ†V–v‡G2ÂµÒ“°¢76W'BæWVÂ‡2æÖ„†V–v‡BÂçVÆÂ“°§Ò“° §FW7B‚wVçw&6–ævÆS¢i*ŞiKîX‰~ŠXùnzÊÎKˆKŠ®iÚyºîûÈÎz›®X‰~Šiˆîzîhª^™I’rÂ‚’Óâ°¢76W'BæFVWWVÂ‡Vçw&6–ævÆR‡²÷G—S¢wÆ–Æ—7BrÂVçG&–W3¢·²–C¢vrÕÒÒÂwRr’Â²–C¢vrÒ“°¢76W'BæFVWWVÂ‡Vçw&6–ævÆR‡²–C¢v"rÒÂwRr’Â²–C¢v"rÒ“°¢76W'BçF‡&÷w2‚‚’ÓâVçw&6–ævÆR‡²÷G—S¢wÆ–Æ—7BrÂVçG&–W3¢µÒÒÂwRr’ÂöæòÆ–&ÆRVçG'’ò“°§Ò“° ¢ò¢ÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒŠêNŠø¢ğ §FW7B‚w&W6öÇfTWFƒ¢k*6öö¶–RKˆŞ™‹¾ijŞûÈÎ‹ùNY¹âæöç–Ö÷W2²KˆiÚY®ŠÚbrÂ7–æ2‚’Óâ°¢òòiziÉşx˜iÊÎYÊ‹ù˜xÎy»Nhê^h©¾™I8.ZéîkX¾XøŞKè¾ûÉ¤%c$³Cw—2XËşYŞ[iÈ’ƒûÈÎzÎhºnXú®KÉ ¢òòŠêjŠYè¾y›Ş‹yZ[ŞXz‹Úîhé.iú^8.xëYÊiKh‰.XXhê.XhŞXŠNijÒ.8 ¢6öç7BWF‚Òv—B&W6öÇfTWF‚‡²Vçc¢²E4…ô„ôÔS¢F×F—"‚’ÒÂ6öæf–s¢·ÒÒ“°¢76W'BæWVÂ†WF‚æ¶–æBÂvæöç–Ö÷W2r“°¢76W'BæWVÂ†WF‚æ6öö¶–W5F‚ÂçVÆÂ“°¢76W'BæÖF6‚†WF‚çv&æ–ærÂöæ÷BwV&çFVVBò“°¢76W'BæÖF6‚†WF‚çv&æ–ærÂ÷f–FVõÂæ§6öâò“°§Ò“° §FW7B‚w&W6öÇfTWFƒ¢ÆÆ÷tæöç–Ö÷W2ŠzK¢.h‰yú^˜>iŠşXËşYŞûÈÎXŠ¾hù˜i.h‰"rÂ7–æ2‚’Óâ°¢6öç7BWF‚Òv—B&W6öÇfTWF‚‡²Vçc¢·ÒÂ6öæf–s¢·ÒÂÆÆ÷tæöç–Ö÷W3¢G'VRÒ“°¢76W'BæWVÂ†WF‚æ¶–æBÂvæöç–Ö÷W2r“°¢76W'BæWVÂ†WF‚çv&æ–ærÂçVÆÂÂ~i‹î[ÈşŠêNK¨nXËşYŞ[KˆŞŠú^XhŞYJXú‚r“°§Ò“° §FW7B‚w&W6öÇfTWFƒ¢hÈ~Y	KˆŞZÙYÊy¨B6öö¶–Rih~K»ni{ny»Nhê^hª^™IûÈÎKˆŞh(Nh(N‹ÚÎXËşYÒrÂ7–æ2‚’Óâ°¢v—B76W'Bç&V¦V7G2‚‚’Óâ&W6öÇfTWF‚‡²6öö¶–W3¢¦ö–â‡F×F—"‚’Âvæò×7V6‚Ö6öö¶–W2çG‡Br’ÂVçc¢·ÒÂ6öæf–s¢·ÒÒ’À¢ö6öö¶–W2f–ÆRæ÷Bf÷VæBò“°§Ò“° §FW7B‚vÆöEf–FVô6öæf–s¢Šû¾KˆŞX‹i{n‹ùNY¹îz›®Zû‹ûÈÎKˆŞh©¾™I’rÂ7–æ2‚’Óâ°¢6öç7B6öæf–rÒv—BÆöEf–FVô6öæf–r‡²Vçc¢²E4…ô„ôÔS¢¦ö–â‡F×F—"‚’ÂvFVf–æ—FVÇ’ÖæòÖG6‚Ö†öÖRr’ÒÒ“°¢76W'BæFVWWVÂ†6öæf–rÂ·Ò“°§Ò“° §FW7B‚w&W6öÇfTWFƒ¢âòæG6‚÷f–FVòæ§6öâ˜xÎy¨B6öö¶–W2KÉ®Š*¾yJKˆ®ûÈjÎ™Ú.x˜Šû¾KˆŞX‹6WG‚Xù˜xşûÈ’rÂ7–æ2‚’Óâ°¢6öç7B&ö÷BÒv—BÖ¶GFV×†¦ö–â‡F×F—"‚’ÂvG6‚Ö6frÒr’“°¢G'’°¢6öç7B6öö¶–W2Ò¦ö–â‡&ö÷BÂv6²çG‡Br“°¢v—Bw&—FTf–ÆR†6öö¶–W2Âr2æWG66UÆârÂwWFc‚r“°¢v—Bw&—FTf–ÆR†¦ö–â‡&ö÷BÂwf–FVòæ§6öâr’Â¥4ôâç7G&–æv–g’‡²6öö¶–W2Ò’ÂwWFc‚r“°¢6öç7BWF‚Òv—B&W6öÇfTWF‚‡²Vçc¢²E4…ô„ôÔS¢&ö÷BÒÒ“°¢76W'BæWVÂ†WF‚æ¶–æBÂv6öö¶–W2r“°¢76W'BæWVÂ†WF‚æ6öö¶–W5F‚Â6öö¶–W2“°¢Òf–æÆÇ’°¢v—B&Ò‡&ö÷BÂ²&V7W'6—fS¢G'VRÂf÷&6S¢G'VRÒ“°¢Ğ§Ò“° §FW7B‚w&W6öÇfTWFƒ¢xêşZ(>Xù˜xşKÉXXK¨î˜XŞ{Úîih~K»brÂ7–æ2‚’Óâ°¢6öç7B&ö÷BÒv—BÖ¶GFV×†¦ö–â‡F×F—"‚’ÂvG6‚Ö6fs"Òr’“°¢G'’°¢6öç7Bg&öÔf–ÆRÒ¦ö–â‡&ö÷BÂvçG‡Br“°¢6öç7Bg&öÔVçbÒ¦ö–â‡&ö÷BÂv"çG‡Br“°¢v—Bw&—FTf–ÆR†g&öÔf–ÆRÂr2æWG66UÆârÂwWFc‚r“°¢v—Bw&—FTf–ÆR†g&öÔVçbÂr2æWG66UÆârÂwWFc‚r“°¢v—Bw&—FTf–ÆR†¦ö–â‡&ö÷BÂwf–FVòæ§6öâr’Â¥4ôâç7G&–æv–g’‡²6öö¶–W3¢g&öÔf–ÆRÒ’ÂwWFc‚r“°¢6öç7BWF‚Òv—B&W6öÇfTWF‚‡²Vçc¢²E4…ô„ôÔS¢&ö÷BÂE4…õd”DTõô4ôô´”U3¢g&öÔVçbÒÒ“°¢76W'BæWVÂ†WF‚æ6öö¶–W5F‚Âg&öÔVçb“°¢Òf–æÆÇ’°¢v—B&Ò‡&ö÷BÂ²&V7W'6—fS¢G'VRÂf÷&6S¢G'VRÒ“°¢Ğ§Ò“° ¢ò¢ÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒ™IŠúş{û¾Šù¢ğ §FW7B‚vW‡Æ–å—FFÇW'&÷#¢Y¹¾zxŞ[‹ŠxZK‹J^YNˆz®{¹X{®Xúşhš~ŠÎy¨N{¹>Šë¢rÂ‚’Óâ°¢76W'BæÖF6‚†W‡Æ–å—FFÇW'&÷"‚tU%$õ#¢f–ÆVBFòFV7'—Bv—F‚E’r’ÂôÔ&÷VæBò“°¢76W'BæÖF6‚†W‡Æ–å—FFÇW'&÷"‚tU%$õ#¢6–vâ–âFò6öæf—&Ò–÷R&Ræ÷B&÷Br’Âõ4U54DDÖ’Ç6ò†fRW‡—&VBò“°¢76W'BæÖF6‚†W‡Æ–å—FFÇW'&÷"‚tU%$õ#¢…EEW'&÷"C#¢&V6öæF—F–öâf–ÆVBr’Â÷&FRÖÆ–Ö—FVBò“°¢76W'BæÖF6‚†W‡Æ–å—FFÇW'&÷"‚tU%$õ#¢&WVW7FVBf÷&ÖB—2æ÷Bf–Æ&ÆRr’ÂôD4‚G&6·2ò“°§Ò“° §FW7B‚vW‡Æ–å—FFÇW'&÷#¢ŠêNKˆŞX{®y¨N™IŠúşKùŞyYiÈYîKˆŠÎûÈÎKˆŞY	ârÂ‚’Óâ°¢6öç7B×6rÒW‡Æ–å—FFÇW'&÷"‚vÆ–æSÆæÆ–æS%ÆæÆ–æS5ÆæÆ–æSBrÂ2“°¢76W'BæÖF6‚†×6rÂöW†—FVB2ò“°¢76W'BæÖF6‚†×6rÂöÆ–æSBò“°§Ò“° ¢ò¢ÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒzºşX‹zºşûÈXr—BÖFÇûÈ’¢ğ ¦6öç7Bd´Uõ4õU$4RÒ ¦–×÷'B²Ö¶F—%7–æ2Âw&—FTf–ÆU7–æ2Òg&öÒvæöFS¦g2s°¦–×÷'B²F—&æÖRÒg&öÒvæöFS§F‚s°¦6öç7B&w2Ò&ö6W72æ&wbç6Æ–6Rƒ"“°¦–b‡&ö6W72æVçbäd´Uô$u5ôd”ÄR’w&—FTf–ÆU7–æ2‡&ö6W72æVçbäd´Uô$u5ôd”ÄRÂ¥4ôâç7G&–æv–g’†&w2’“°¦–b†&w2æ–æ6ÇVFW2‚rÒ×fW'6–öâr’’²6öç6öÆRæÆör‚s“““’ããr“²&ö6W72æW†—Bƒ“²Ğ¦–b‡&ö6W72æVçbäd´Uôd”ÂÓÓÒsr’°¢6öç6öÆRæW'&÷"‚tU%$õ#¢6–vâ–âFò6öæf—&Ò–÷R&Ræ÷B&÷Br“°¢&ö6W72æW†—Bƒ“°§Ğ¦–b†&w2æ–æ6ÇVFW2‚rÔ¢r’’°¢6öç6öÆRæÆör„¥4ôâç7G&–æv–g’‡°¢F—FÆS¢vf¶Rf–FVòrÂGW&F–öã¢cÀ¢f–ÆW6—¦Uö&÷ƒ¢#B¢#BÀ¢f÷&ÖG3¢°¢²f6öFV3¢væöæRrÂ6öFV3¢v×FrÂW&Ã¢v‡GG3¢òö6FâöVF–òæÓFrÒÀ¢²f6öFV3¢vf3rÂ†V–v‡C¢3cÂF'#¢3ÂW&Ã¢v‡GG3¢òö6Fâ÷c3cæ×BrÂ‡GGö†VFW'3¢²&VfW&W#¢v‡GG3¢ò÷wwræ&–Æ–&–Æ’æ6öÒòrÒÒÀ¢²f6öFV3¢vf3rÂ†V–v‡C¢s#ÂF'#¢“ÂW&Ã¢v‡GG3¢òö6Fâ÷cs#æ×BrÒÀ¢²f6öFV3¢vf3rÂ†V–v‡C¢ƒÂF'#¢SÂW&Ã¢v‡GG3¢òö6Fâ÷cƒæ×CöFVFÆ–æSÓs“3##3’rÒÀ¢ÒÀ¢Ò’“°¢&ö6W72æW†—Bƒ“°§Ğ¦6öç7B÷WDBÒ&w2æ–æFW„öb‚rÖòr“°¦–b†÷WDBÓÒÓ’°¢6öç7B&VÂÒ&w5¶÷WDB²Òç&WÆ6R‚rR†W‡B—2rÂ&ö6W72æVçbäd´UôU…BÇÂv×Br“°¢Ö¶F—%7–æ2†F—&æÖR‡&VÂ’Â²&V7W'6—fS¢G'VRÒ“°¢w&—FTf–ÆU7–æ2‡&VÂÂ'VffW"æÆÆö2ƒ#C‚Âr’“°§Ğ¦6öç6öÆRæÆör‚u¶F÷væÆöEÒRr“°¦° ¦7–æ2gVæ7F–öâÖ¶T†&æW72‚’°¢òòy»N™;î{É>ZÙiŠşjŠYÙ~{ª~y¨NûÈÎkX¾Šù^K˜¾™{N[ø^š¾™©Nzk²(	N(	BY
-nX‰Kˆ®KˆiÚyJKè¾ŠëKØşy¨BU$ÂKÉ®Š*¾Kˆ¾KˆiÚYŞKŠĞ¢õö6ÆV$F—&V7D66†R‚“°¢6öç7B&ö÷BÒv—BÖ¶GFV×†¦ö–â‡F×F—"‚’ÂvG6‚ÖfWF6‚Òr’“°¢6öç7Bf¶RÒ¦ö–â‡&ö÷BÂvf¶R×—FFÇæÖ§2r“°¢v—Bw&—FTf–ÆR†f¶RÂd´Uõ4õU$4RÂwWFc‚r“°¢6öç7BÖVF–Ò¦ö–â‡&ö÷BÂvÖVF–r“°¢6öç7B6öö¶–W2Ò¦ö–â‡&ö÷BÂv6öö¶–W2çG‡Br“°¢v—Bw&—FTf–ÆR†6öö¶–W2Âr2æWG66R…EE6öö¶–Rf–ÆUÆâæ&–Æ–&–Æ’æ6öÕÇEE%TUÇBõÇDdÅ4UÇCÇE4U54DDÇG…ÆârÂwWFc‚r“°¢6öç7B—FFÇÒ²&–ã¢&ö6W72æW†V5F‚Â&Vf—ƒ¢¶f¶UÒÓ°¢òòE4…ô„ôÔRhÈ~Y	K‹Ni{nyºî[Ù^ûÉ®Y
-nX‰’&W6öÇfTWF‚KÉ®Xë¾Šû¾yÉşZéîy¨BâòæG6‚÷f–FVòæ§6öîûÈÀ¢òòŠêkX¾Šù^{¹>iéÎKéŞ‹Yn‹ùXûiË®YšKˆ®˜XŞK¨nK¸K˜€¢6öç7BVçbÒ²E4…õd”DTõôÔTD”ôD•#¢ÖVF–ÂE4…õd”DTõôÔTD”ôÔ…ôÔ#¢s3rÂE4…ô„ôÔS¢&ö÷BÓ°¢&WGW&â²&ö÷BÂÖVF–Â6öö¶–W2Â—FFÇÂVçbÂf¶RÂ6ÆVçW¢‚’Óâ&Ò‡&ö÷BÂ²&V7W'6—fS¢G'VRÂf÷&6S¢G'VRÒ’Ó°§Ğ §FW7B‚vfWF6„ÖVF–¢Šz>ié(i"Kˆ¾‹ÛÒ(i"zÊÎK¨ÎjÊYŞKŠŞ{É>ZÙ‚rÂ7–æ2‚’Óâ°¢6öç7B‚Òv—BÖ¶T†&æW72‚“°¢G'’°¢6öç7Bf—'7BÒv—BfWF6„ÖVF–‚v‡GG3¢ò÷wwræ&–Æ–&–Æ’æ6öÒ÷f–FVòô%c‡‚rÂ°¢—FFÇ¢‚ç—FFÇÂVçc¢‚æVçbÂ6öö¶–W3¢‚æ6öö¶–W2À¢Ò“°¢76W'BæWVÂ†f—'7Bç6÷W&6Ræ66†VBÂfÇ6R“°¢76W'BæWVÂ†f—'7Bç6÷W&6RæÖ„f–Æ&ÆRÂƒ“°¢76W'BæFVWWVÂ†f—'7Bç6÷W&6Ræf–Æ&ÆT†V–v‡G2Â³3cÂs#ÂƒÒ“°¢76W'BæWVÂ†f—'7Bç6÷W&6RæWF‚Âv6öö¶–W2r“°¢76W'BæWVÂ†f—'7Bç6÷W&6Rç66ä7GVÂÂ3c“°¢76W'BæWVÂ†f—'7Bç6÷W&6Rç¦ööÕF&vWBÂƒ“°¢76W'BæWVÂ†f—'7Bç6÷W&6RæFVw&FVBÂVæFVf–æVBÂ~ˆ;Şh»şX‹ƒ[KˆŞŠú^j~™˜Ş{ªrr“°¢76W'BæWVÂ‚†v—B7FB†f—'7BçF‚’’ç6—¦RÂ#C‚“° ¢6öç7B6V6öæBÒv—BfWF6„ÖVF–‚v‡GG3¢ò÷wwræ&–Æ–&–Æ’æ6öÒ÷f–FVòô%c‡‚rÂ°¢—FFÇ¢‚ç—FFÇÂVçc¢‚æVçbÂ6öö¶–W3¢‚æ6öö¶–W2À¢Ò“°¢76W'BæWVÂ‡6V6öæBç6÷W&6Ræ66†VBÂG'VRÂ~YÎKˆiÚ™;îhê^zÊÎK¨ÎjÊ[ø^š¾YŞKŠŞûÈÎY
-nX‰Kˆ¾k‹{É>ZÙXZ˜:ZKiX‚r“°¢76W'BæWVÂ‡6V6öæBçF‚Âf—'7BçF‚Â~‹zş[èN[ø^š¾z‹>Zé¢r“°¢òòÖWFæ§6öâiŠş(	Î‹ùiÚ™;îhê^ˆ;Şh»şX‹K¸K˜(	Şy¨NYJşKˆXšşiÊÎûÉ®YŞKŠŞi{nŠû¾KˆŞX‹Zè>ûÈÀ¢òòÖ„f–Æ&ÆR÷¦ööÕF&vWBKÉ®XzŞz›®khZKûÈÎKˆ¾k‹KÉ®h¨¢ƒk©[Ù>h‰iÊ®yú^j>8 ¢76W'BæWVÂ‡6V6öæBç6÷W&6RæÖ„f–Æ&ÆRÂƒÂ~{É>ZÙYŞKŠŞ[ø^š¾KùŞyY’ÖWF˜xÎy¨NiÈš¹j2r“°¢76W'BæFVWWVÂ‡6V6öæBç6÷W&6Ræf–Æ&ÆT†V–v‡G2Â³3cÂs#ÂƒÒÂ~{É>ZÙYŞKŠŞ[ø^š¾KùŞyYXúş˜kˆ^i›[ªbr“°¢76W'BæWVÂ‡6V6öæBç6÷W&6Rç¦ööÕF&vWBÂƒÂ~{É>ZÙYŞKŠŞ[ø^š¾KùŞyY’¦ööÒyºîj~j2r“°¢Òf–æÆÇ’°¢v—B‚æ6ÆVçW‚“°¢Ğ§Ò“° §FW7B‚vfWF6„ÖVF–¢h¨¢ff×Vr‹zş[èNKÊ{¹’—BÖFÇyJK¨âD4‚YkXrÂ7–æ2‚’Óâ°¢6öç7B‚Òv—BÖ¶T†&æW72‚“°¢6öç7B&w4f–ÆRÒ¦ö–â†‚ç&ö÷BÂv&w2æ§6öâr“°¢6öç7B&WbÒ&ö6W72æVçbäd´Uô$u5ôd”ÄS°¢&ö6W72æVçbäd´Uô$u5ôd”ÄRÒ&w4f–ÆS°¢G'’°¢6öç7Bff×VuF‚Ò¦ö–â†‚ç&ö÷BÂ&ö6W72çÆFf÷&ÒÓÓÒwv–ã3"ròvff×VræW†Rr¢vff×Vrr“°¢v—BfWF6„ÖVF–‚v‡GG3¢ò÷wwræ&–Æ–&–Æ’æ6öÒ÷f–FVòô%cF6‚Öff×VrrÂ°¢—FFÇ¢‚ç—FFÇÂVçc¢‚æVçbÂ6öö¶–W3¢‚æ6öö¶–W2Â66ä†V–v‡C¢3cÂff×VuF‚À¢Ò“°¢6öç7B&w2Ò¥4ôâç'6R†v—B&VDf–ÆR†&w4f–ÆRÂwWFc‚r’“°¢6öç7BBÒ&w2æ–æFW„öb‚rÒÖff×VrÖÆö6F–öâr“°¢76W'Bæö²†BãÒÂ~[ø^š¾h¨¢ff×VrKØŞ{ÚîKÊ{¹’—BÖFÇûÈÎY
-nX‰’D4‚YkXKÉ®™Ù›¹ZK‹JRr“°¢76W'BæWVÂ†&w5¶B²ÒÂff×VuF‚“°¢Òf–æÆÇ’°¢–b‡&WbÓÓÒVæFVf–æVB’FVÆWFR&ö6W72æVçbäd´Uô$u5ôd”ÄS²VÇ6R&ö6W72æVçbäd´Uô$u5ôd”ÄRÒ&Wc°¢v—B‚æ6ÆVçW‚“°¢Ğ§Ò“° §FW7B‚vfWF6„ÖVF–¢D4‚Kª~X{¢f–FVòæc#"æ×Bi{niKniY¾X‹f–FVòæ×BrÂ7–æ2‚’Óâ°¢6öç7B‚Òv—BÖ¶T†&æW72‚“°¢6öç7B&WbÒ&ö6W72æVçbäd´UôU…C°¢&ö6W72æVçbäd´UôU…BÒvc#"æ×Bs°¢G'’°¢6öç7B"Òv—BfWF6„ÖVF–‚v‡GG3¢ò÷wwræ&–Æ–&–Æ’æ6öÒ÷f–FVòô%cF6‚rÂ°¢—FFÇ¢‚ç—FFÇÂVçc¢‚æVçbÂ6öö¶–W3¢‚æ6öö¶–W2Â66ä†V–v‡C¢3cÀ¢Ò“°¢76W'BæWVÂ‡"çF‚æVæG5v—F‚‚wf–FVòæ×Br’ÂG'VRÂ~iÈ{¸‹zş[èN[ø^š¾iŠşz‹>Zé®y¨Bf–FVòæ×Br“°¢76W'BæWVÂ‚†v—B7FB‡"çF‚’’ç6—¦RÂ#C‚“°¢76W'BæWVÂ‡"ç6÷W&6Ræ'—FW2Â#C‚“°¢76W'Bæö²‚†v—B&VFF—"†‚æÖVF–Â²&V7W'6—fS¢G'VRÒ’’ç6öÖR‚†â’Óâ7G&–ær†â’æ–æ6ÇVFW2‚vc#"r’’“°¢Òf–æÆÇ’°¢–b‡&WbÓÓÒVæFVf–æVB’FVÆWFR&ö6W72æVçbäd´UôU…C²VÇ6R&ö6W72æVçbäd´UôU…BÒ&Wc°¢v—B‚æ6ÆVçW‚“°¢Ğ§Ò“° §FW7B‚vfWF6„ÖVF–¢Xú®iÈ™û>š)‹Úi{nhª^kˆ^jY®y¨N™IûÈÎKˆŞh¨¢ÓFiKYŞh‰f–FVòæ×BrÂ7–æ2‚’Óâ°¢6öç7B‚Òv—BÖ¶T†&æW72‚“°¢6öç7B&WbÒ&ö6W72æVçbäd´UôU…C°¢&ö6W72æVçbäd´UôU…BÒvÓFs°¢G'’°¢v—B76W'Bç&V¦V7G2€¢‚’ÓâfWF6„ÖVF–‚v‡GG3¢ò÷wwræ&–Æ–&–Æ’æ6öÒ÷f–FVòô%cVF–òrÂ°¢—FFÇ¢‚ç—FFÇÂVçc¢‚æVçbÂ6öö¶–W3¢‚æ6öö¶–W2Â66ä†V–v‡C¢3cÀ¢Ò’À¢öVF–òöæÇ’â§f–FVõÂæÓF÷2À¢“°¢òò{É>ZÙyºî[Ù^˜xÎKˆŞˆ;ŞyYKˆ¾KˆKŠ®X~y¨Bf–FVòæ×@¢6öç7BÆVgBÒv—B&VFF—"†‚æÖVF–Â²&V7W'6—fS¢G'VRÒ’æ6F6‚‚‚’ÓâµÒ“°¢76W'BæWVÂ†ÆVgBç6öÖR‚†â’Óâ7G&–ær†â’æVæG5v—F‚‚wf–FVòæ×Br’’ÂfÇ6R“°¢Òf–æÆÇ’°¢–b‡&WbÓÓÒVæFVf–æVB’FVÆWFR&ö6W72æVçbäd´UôU…C²VÇ6R&ö6W72æVçbäd´UôU…BÒ&Wc°¢v—B‚æ6ÆVçW‚“°¢Ğ§Ò“° §FW7B‚vfWF6„ÖVF–¢k©iÈš¹Xú®iÈ’s#i{nûÈÎjr6÷W&6RÖÖ‚Ós#ˆÎKˆŞiŠşX~Š8^h‰X©òrÂ7–æ2‚’Óâ°¢6öç7B‚Òv—BÖ¶T†&æW72‚“°¢G'’°¢6öç7Bf¶Ss#Ò¦ö–â†‚ç&ö÷BÂvf¶Ss#æÖ§2r“°¢v—Bw&—FTf–ÆR†f¶Ss#Âd´Uõ4õU$4Rç&WÆ6R€¢õÇ²f6öFV3¢vf3rÂ†V–v‡C¢ƒµçÕÒ¥ÇÒÃõÇ2¢òÀ¢rrÀ¢’ÂwWFc‚r“°¢6öç7B²6÷W&6RÒÒv—BfWF6„ÖVF–‚v‡GG3¢òöW†×ÆRæ6öÒ÷brÂ°¢—FFÇ¢²&–ã¢&ö6W72æW†V5F‚Â&Vf—ƒ¢¶f¶Ss#ÒÒÎ¸ÖÚ$z{-®éÜj×Kˆ®™™s#i{nKˆŞKÉ®‹h®{ª~h»òƒrÂ7–æ2‚’Óâ°¢6öç7B‚Òv—BÖ¶T†&æW72‚“°¢G'’°¢6öç7BF—&V7BÒv—B&W6öÇfTF—&V7EW&Â‚v‡GG3¢òöW†×ÆRæ6öÒ÷brÂ°¢—FFÇ¢‚ç—FFÇÂVçc¢‚æVçbÂ6öö¶–W3¢‚æ6öö¶–W2Â†V–v‡C¢s#À¢Ò“°¢76W'BæWVÂ†F—&V7Bæ†V–v‡BÂs#“°¢76W'BæWVÂ†F—&V7BçW&ÂÂv‡GG3¢òö6Fâ÷cs#æ×Br“°¢Òf–æÆÇ’°¢v—B‚æ6ÆVçW‚“°¢Ğ§Ò“° ¢ò¢ÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒ{É>ZÙkyk¢ğ §FW7B‚w'VæTÖVF–¢‹h^™™i{nhÈ’×F–ÖRK¸îiz~XŠûÈÎK‰Ni[NKŠ®yºî[Ù^Kˆ‹[~XŠrÂ7–æ2‚’Óâ°¢6öç7B&ö÷BÒv—BÖ¶GFV×†¦ö–â‡F×F—"‚’ÂvG6‚×'VæRÒr’“°¢G'’°¢6öç7BF—"Ò¦ö–â‡&ö÷BÂvÖVF–r“°¢6öç7BöÆBÒ¦ö–â†F—"ÂvöÆBr“°¢6öç7Bg&W6‚Ò¦ö–â†F—"Âvg&W6‚r“°¢v—BÖ¶F—"†öÆBÂ²&V7W'6—fS¢G'VRÒ“°¢v—BÖ¶F—"†g&W6‚Â²&V7W'6—fS¢G'VRÒ“°¢v—Bw&—FTf–ÆR†¦ö–â†öÆBÂwf–FVòæ×Br’Â'VffW"æÆÆö2ƒ#BÂ’“°¢v—Bw&—FTf–ÆR†¦ö–â†öÆBÂvW‡G&æ&–âr’Â'VffW"æÆÆö2ƒ#BÂ’“°¢v—Bw&—FTf–ÆR†¦ö–â†g&W6‚Âwf–FVòæ×Br’Â'VffW"æÆÆö2ƒ#BÂ"’“° ¢6öç7B7BÒæWrFFR„FFRææ÷r‚’ÒƒeóCó“°¢v—BWF–ÖW2†¦ö–â†öÆBÂwf–FVòæ×Br’Â7BÂ7B“°¢v—BWF–ÖW2†¦ö–â†öÆBÂvW‡G&æ&–âr’Â7BÂ7B“° ¢òòKˆ®™™ãT´.ûÉ®KŠNKŠ®yºî[Ù^X[4´.ûÈÎ[ø^š¾XŠhèiÈiz~y¨N˜*>KŠ ¢6öç7B&W7VÇBÒv—B'VæTÖVF–‡²F—"ÂÖ„'—FW3¢S3bÒ“°¢76W'BæWVÂ‡&W7VÇBç&VÖ÷fVBÂ“°¢6öç7BÆVgBÒv—B&VFF—"†F—"“°¢76W'BæFVWWVÂ†ÆVgBÂ²vg&W6‚uÒÂ~iz~yºî[Ù^[©NŠ*¾i[NKŠ®XŠhèûÈÎKˆŞˆ;ŞXú®XŠ˜xÎ™Ú.y¨Nih~K»br“°¢Òf–æÆÇ’°¢v—B&Ò‡&ö÷BÂ²&V7W'6—fS¢G'VRÂf÷&6S¢G'VRÒ“°¢Ğ§Ò“° §FW7B‚w'VæTÖVF–¢Kˆ®™™ZIşyJi{nKˆKŠ®˜;ŞKˆŞXŠrÂ7–æ2‚’Óâ°¢6öç7B&ö÷BÒv—BÖ¶GFV×†¦ö–â‡F×F—"‚’ÂvG6‚×'VæS"Òr’“°¢G'’°¢6öç7BF—"Ò¦ö–â‡&ö÷BÂvÖVF–r“°¢v—BÖ¶F—"†¦ö–â†F—"Âvr’Â²&V7W'6—fS¢G'VRÒ“°¢v—Bw&—FTf–ÆR†¦ö–â†F—"ÂvrÂwf–FVòæ×Br’Â'VffW"æÆÆö2ƒÂ’“°¢6öç7B&W7VÇBÒv—B'VæTÖVF–‡²F—"ÂÖ„'—FW3¢#B¢#BÒ“°¢76W'BæWVÂ‡&W7VÇBç&VÖ÷fVBÂ“°¢76W'BæFVWWVÂ†v—B&VFF—"†F—"’Â²vuÒ“°¢Òf–æÆÇ’°¢v—B&Ò‡&ö÷BÂ²&V7W'6—fS¢G'VRÂf÷&6S¢G'VRÒ“°¢Ğ§Ò“° §FW7B‚vg&VT'—FW3¢hÈZ©.KÙ>yºî[Ù^h˜YÊy¨Ny¹zé~ûÈÎyºî[Ù^‹ùk*[»®K™şh›îiÈ‹ùy¨NzYnXX‚rÂ7–æ2‚’Óâ°¢6öç7B&ö÷BÒv—BÖ¶GFV×†¦ö–â‡F×F—"‚’ÂvG6‚Ög&VRÒr’“°¢G'’°¢6öç7B6VVâÒµÓ°¢6öç7B7FFg2Ò7–æ2‡F‚’Óâ°¢6VVâçW6‚‡F‚“°¢&WGW&â²&f–Ã¢"Â'6—¦S¢#BÓ°¢Ó°¢òòyºîj~yºî[Ù^‹ùKˆŞZÙYÊûÉ®[©NŠú^˜X‹[{.{¸şZÙYÊy¨B&ö÷NûÈÎˆÎKˆŞiŠş{;¾{¹òF×F— ¢6öç7B'—FW2Òv—Bg&VT'—FW2†¦ö–â‡&ö÷BÂvæ÷BÖ7&VFVBrÂvÖVF–r’Â²7FFg2Ò“°¢76W'BæWVÂ†'—FW2Â#C‚“°¢76W'BæFVWWVÂ‡6VVâÂ·&ö÷EÒ“°¢Òf–æÆÇ’°¢v—B&Ò‡&ö÷BÂ²&V7W'6—fS¢G'VRÂf÷&6S¢G'VRÒ“°¢Ğ§Ò“° §FW7B‚vÖVF–F—#¢xêşZ(>Xù˜xòâf–FVòæ§6öââ›¹ŠêBF×F—"rÂ7–æ2‚’Óâ°¢6öç7B†öÖRÒv—BÖ¶GFV×†¦ö–â‡F×F—"‚’ÂvG6‚Ö†öÖRÒr’“°¢G'’°¢6öç7BVçbÒ²E4…ô„ôÔS¢†öÖRÓ°¢òòk*iÈ˜XŞ{Úîih~K»nûÉ®‰ŞX‹{;¾{¹şK‹Ni{nyºî[Ù^ûÈˆŠÎK‹®KˆŞXùûÈ¢76W'BæWVÂ†ÖVF–F—"†Vçb’Â¦ö–â‡F×F—"‚’ÂvG6‚×f–FVò×7F÷'–&ö&BrÂvÖVF–r’“°¢òòjÎ™Ú.x˜Šû¾KˆŞX‹6WG‚xêşZ(>Xù˜xşûÈÎ˜XŞ{ÚîXú®ˆ;Ş‹[âòæG6‚÷f–FVòæ§6öâ(	N(	B‹ùiÚ[ø^š¾yIşiXûÈÀ¢òòY
-nX‰’3sBò3sRKúîy¨B.Z©.KÙ>yºî[Ù^hÚ.y¹‚.YÊjÎ™Ú.x˜˜xÎjiÊÎ‹[KˆŞX‹8 ¢v—Bw&—FTf–ÆR†¦ö–â††öÖRÂwf–FVòæ§6öâr’À¢¥4ôâç7G&–æv–g’‡²ÖVF–F—#¢tC¢öG6‚ÖÖVF–rÂÖVF–Ö„Ö#¢ƒÒ’“°¢76W'BæWVÂ†ÖVF–F—"†Vçb’ÂtC¢öG6‚ÖÖVF–r“°¢òòxêşZ(>Xù˜xşK¸ŞxKnKÉXX{ª~iÈš¹€¢76W'BæWVÂ†ÖVF–F—"‡²ââæVçbÂE4…õd”DTõôÔTD”ôD•#¢tS¢ög&öÒÖVçbrÒ’ÂtS¢ög&öÒÖVçbr“°¢76W'BæWVÂ†ÖVF–Ö„'—FW2†Vçb’Âƒ¢#B¢#B“°¢Òf–æÆÇ’°¢v—B&Ò††öÖRÂ²&V7W'6—fS¢G'VRÂf÷&6S¢G'VRÒ“°¢Ğ§Ò“° §FW7B‚vÖVF–F—#¢˜XŞ{Úîih~K»nYØşK¨nhÈ›¹ŠêN‹[ûÈÎKˆŞYºK‹®KˆKŠ®Š8^š[h
-~ih~K»nh¹.{¹Ş[›.kK²rÂ7–æ2‚’Óâ°¢6öç7B†öÖRÒv—BÖ¶GFV×†¦ö–â‡F×F—"‚’ÂvG6‚Ö†öÖRÒr’“°¢G'’°¢v—Bw&—FTf–ÆR†¦ö–â††öÖRÂwf–FVòæ§6öâr’Âw²‹ùKˆŞiŠò§6öâr“°¢76W'BæWVÂ†ÖVF–F—"‡²E4…ô„ôÔS¢†öÖRÒ’Â¦ö–â‡F×F—"‚’ÂvG6‚×f–FVò×7F÷'–&ö&BrÂvÖVF–r’“°¢Òf–æÆÇ’°¢v—B&Ò††öÖRÂ²&V7W'6—fS¢G'VRÂf÷&6S¢G'VRÒ“°¢Ğ§Ò“° ¢ò¢ÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒXùxë¢ğ §FW7B‚vF—66÷fW%—FFÇ¢XZ˜;Şk*iÈi{nh©¾[ŠnZèŠ8^hÈ~[É^y¨N™I’rÂ7–æ2‚’Óâ°¢v—B76W'Bç&V¦V7G2€¢‚’ÓâF—66÷fW%—FFÇ‡²Vçc¢²Dƒ¢¦ö–â‡F×F—"‚’ÂvFVf–æ—FVÇ’ÖV×G’ÖF—"r’ÒÂ'Vã¢7–æ2‚’Óâ²F‡&÷ræWrW'&÷"‚væ÷Rr“²ÒÒ’À¢†W'&÷"’Óâ°¢76W'BæWVÂ†W'&÷"æ6öFRÂu•DDÅôÔ•54”ärr“°¢76W'BæÖF6‚†W'&÷"æÖW76vRÂ÷—–ç7FÆÂÒ×W6W"ÕR—BÖFÇò“°¢&WGW&âG'VS°¢ÒÀ¢“°§Ò“° §FW7B‚vF—66÷fW%—FFÇ¢ih~K»nZÙYÊKØn‹yKˆŞ‹[~iÚ^KˆŞzé~h›îX‹ûÈŠÚnh9^jè¾{Ë®ZèŠ8^ûÈ’rÂ7–æ2‚’Óâ°¢6öç7BF—"Òv—BÖ¶GFV×†¦ö–â‡F×F—"‚’ÂvG6‚ÖF—62Òr’“°¢G'’°¢6öç7B&–âÒ¦ö–â†F—"Âw—BÖFÇr“°¢v—Bw&—FTf–ÆR†&–âÂvæ÷B&VÆÇ’âW†V7WF&ÆRrÂwWFc‚r“°¢v—B76W'Bç&V¦V7G2€¢‚’ÓâF—66÷fW%—FFÇ‡²Vçc¢²E4…õ•DDÅõDƒ¢&–âÂDƒ¢F—"ÒÂ'Vã¢7–æ2‚’Óâ²F‡&÷ræWrW'&÷"‚v&Br“²ÒÒ’À¢÷—BÖFÇæ÷Bf÷VæBòÀ¢“°¢Òf–æÆÇ’°¢v—B&Ò†F—"Â²&V7W'6—fS¢G'VRÂf÷&6S¢G'VRÒ“°¢Ğ§Ò“° §FW7B‚vfWF6„ÖVF–¢XËşYŞKØnk©iÊÎiÚ^[iÈ’ƒi{nûÈÎKˆŞKª~yIşK»¾KÙ^Y®ŠÚnûÈ„E4‚‹Š‹ø~y¨NX~ŠÚnhª^ûÈ’rÂ7–æ2‚’Óâ°¢6öç7B‚Òv—BÖ¶T†&æW72‚“°¢G'’°¢6öç7B²6÷W&6RÒÒv—BfWF6„ÖVF–‚v‡GG3¢ò÷wwræ&–Æ–&–Æ’æ6öÒ÷f–FVòô%c‡‚rÂ°¢—FFÇ¢‚ç—FFÇÂVçc¢‚æVçbÂòòiX^hHşKˆŞ{¹’6öö¶–W0¢Ò“°¢76W'BæWVÂ‡6÷W&6RæWF‚Âvæöç–Ö÷W2r“°¢76W'BæWVÂ‡6÷W&6RæÖ„f–Æ&ÆRÂƒ“°¢76W'BæWVÂ‡6÷W&6RæWF…v&æ–ærÂVæFVf–æVBÂ~XËşYŞZIşš¹kˆ^[KˆKŠ®ZÙ~˜;ŞKˆŞŠú^ZI®ŠûBr“°¢76W'BæWVÂ‡6÷W&6RæFVw&FVBÂVæFVf–æVB“°¢Òf–æÆÇ’°¢v—B‚æ6ÆVçW‚“°¢Ğ§Ò“° §FW7B‚vfWF6„ÖVF–¢XËşYŞK‰Nk©Xú®X‹3ci{nûÈÎiz.jrFVw&FVBK™şŠûNiˆîiŠşXËşYŞh˜ˆ{BrÂ7–æ2‚’Óâ°¢6öç7B‚Òv—BÖ¶T†&æW72‚“°¢G'’°¢6öç7Bf¶TÆ÷rÒ¦ö–â†‚ç&ö÷BÂvf¶RÖÆ÷ræÖ§2r“°¢v—Bw&—FTf–ÆR†f¶TÆ÷rÂd´Uõ4õU$4Rç&WÆ6R€¢õÇ²f6öFV3¢vf3rÂ†V–v‡C¢ƒs#Ãƒ•µçÕÒ¥ÇÒÃõÇ2¢örÀ¢rrÀ¢’ÂwWFc‚r“°¢6öç7B²6÷W&6RÒÒv—BfWF6„ÖVF–‚v‡GG3¢òöW†×ÆRæ6öÒ÷brÂ°¢—FFÇ¢²&–ã¢&ö6W72æW†V5F‚Â&Vf—ƒ¢¶f¶TÆ÷uÒÒÂVçc¢‚æVçbÀ¢Ò“°¢76W'BæWVÂ‡6÷W&6RæÖ„f–Æ&ÆRÂ3c“°¢76W'BæFVWWVÂ‡6÷W&6RæFVw&FVBÂ²w6÷W&6RÖÖ‚Ó3cuÒ“°¢76W'BæÖF6‚‡6÷W&6RæWF…v&æ–ærÂöæöç–Ö÷W2ò“°¢Òf–æÆÇ’°¢v—B‚æ6ÆVçW‚“°¢Ğ§Ò“° §FW7B‚w–6µf–FVôf÷&ÖC¢z¹n[şhÈyúŞ‹ë˜ûÈÎKˆŞKÉ®Š*²†V–v‡BXÚhè’ƒƒ“#rÂ‚’Óâ°¢òò—77VR3ûÉ®z¹n[şy¨B†V–v‡BiŠş™[ş‹ëûÈÎyJ‚†V–v‡CÃÓƒKÉ®h¨¢ƒƒ“#hé.™šN8˜X‹CƒƒƒS ¢6öç7Bf÷&ÖG2Ò°¢²f6öFV3¢vƒ#cBrÂv–GFƒ¢3cÂ†V–v‡C¢cCÂF'#¢SÒÀ¢²f6öFV3¢vƒ#cBrÂv–GFƒ¢CƒÂ†V–v‡C¢ƒS"ÂF'#¢ƒÒÀ¢²f6öFV3¢vƒ#cBrÂv–GFƒ¢s#Â†V–v‡C¢#ƒÂF'#¢ƒÒÀ¢²f6öFV3¢vƒ#cBrÂv–GFƒ¢ƒÂ†V–v‡C¢“#ÂF'#¢CÒÀ¢Ó°¢76W'BæWVÂ‡–6µf–FVôf÷&ÖB†f÷&ÖG2Âƒ’çv–GF‚ÂƒÂ~[©N˜X‹ƒƒ“#r“°¢76W'BæWVÂ‡–6µf–FVôf÷&ÖB†f÷&ÖG2ÂCƒ’çv–GF‚ÂCƒ“°§Ò“° §FW7B‚vW‡Æ–å—FFÇW'&÷#¢ScrŠhŠûNkˆ^iŠò>z¹š8îhê~ûÈÎ[›n{¹X{®KŠNiÚX{®‹zòrÂ‚’Óâ°¢6öç7B×6rÒW‡Æ–å—FFÇW'&÷"‚tU%$õ#¢Væ&ÆRFòF÷væÆöBf–FVòFF¢…EEW'&÷"Scs¢r“°¢76W'BæÖF6‚†×6rÂ÷&—6²6öçG&öÂòÂ~[ø^š¾ŠûNkˆ^‹ùKˆŞiŠşhù.K»ny¨N™HRr“°¢76W'BæÖF6‚†×6rÂö6öö¶–W2ö’Â~{¹’6öö¶–W2‹ùiÚ‹zòr“°¢76W'BæÖF6‚†×6rÂöÆö6ÂF‚ö’Â~{¹iÊÎYËih~K»n‹ùiÚ‹zòr“°§Ò“° §FW7B‚vW‡Æ–å—FFÇW'&÷#¢C"iŠş™™kXûÈÎKˆŞiŠşy›¾[Ù^™zîš)‚rÂ‚’Óâ°¢6öç7B×6rÒW‡Æ–å—FFÇW'&÷"‚tU%$õ#¢…EEW'&÷"C#¢&V6öæF—F–öâf–ÆVBr“°¢76W'BæÖF6‚†×6rÂ÷&FRÖÆ–Ö—FVBò“°¢76W'BæFöW4æ÷DÖF6‚†×6rÂóScrò“°§Ò“° ¢ò¢ÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒ™û>‹Ú{Ë®ZKy¨NXŠNhÚîûÈ‚3C>ûÈ’¢ğ §FW7B‚vVF–ôWf–FVæ6S¢ix‹ëyYyØf–FVòãÆ–CâæÓF[iŠşYkXk*‹yûÈKˆŞKéŞ‹Ybf÷&ÖG2˜xÎy¨B6öFV>ûÈ’rÂ7–æ2‚’Óâ°¢6öç7BF—"Òv—BÖ¶GFV×†¦ö–â‡F×F—"‚’ÂvG6‚ÖVF–òÒr’“°¢G'’°¢v—Bw&—FTf–ÆR†¦ö–â†F—"Âwf–FVòæ×Br’Â'VffW"æÆÆö2ƒb’“°¢v—Bw&—FTf–ÆR†¦ö–â†F—"Âwf–FVòæc3#ƒæÓFr’Â'VffW"æÆÆö2ƒb’“°¢6öç7BWbÒv—BVF–ôWf–FVæ6R†F—"Â²Æö6Ä†4VF–ó¢fÇ6RÒ“°¢76W'BæWVÂ†WbæVF–ôÖ—76–ærÂG'VR“°¢76W'BæWVÂ†Wbç&V6öâÂwVæÖW&vVBÖF6‚r“°¢76W'BæFVWWVÂ†Wbæ6ö×æ–öäVF–òÂ²wf–FVòæc3#ƒæÓFuÒ“°¢Òf–æÆÇ’²v—B&Ò†F—"Â²&V7W'6—fS¢G'VRÂf÷&6S¢G'VRÒ“²Ğ§Ò“° §FW7B‚vVF–ôWf–FVæ6S¢h‰Y8iÈZ;[™zŞY‹NûÈjè¾yY™û>‹Úih~K»nKˆŞzé~ŠøhÚîûÈ’rÂ7–æ2‚’Óâ°¢6öç7BF—"Òv—BÖ¶GFV×†¦ö–â‡F×F—"‚’ÂvG6‚ÖVF–òÒr’“°¢G'’°¢v—Bw&—FTf–ÆR†¦ö–â†F—"Âwf–FVòæ×Br’Â'VffW"æÆÆö2ƒb’“°¢v—Bw&—FTf–ÆR†¦ö–â†F—"Âwf–FVòæc3#ƒæÓFr’Â'VffW"æÆÆö2ƒb’“°¢6öç7BWbÒv—BVF–ôWf–FVæ6R†F—"Â²Æö6Ä†4VF–ó¢G'VRÒ“°¢76W'BæWVÂ†WbæVF–ôÖ—76–ærÂfÇ6R“°¢76W'BæWVÂ†Wbç&V6öâÂçVÆÂ“°¢Òf–æÆÇ’²v—B&Ò†F—"Â²&V7W'6—fS¢G'VRÂf÷&6S¢G'VRÒ“²Ğ§Ò“° §FW7B‚vVF–ôWf–FVæ6S¢k©z¹ŠûNiÈ™û>‹ÚKØnk*yYKˆ¾ih~K»b(i"6–ÆVçBÖ6÷ûÈŠú^hÚ"6öö¶–W2şhÚ.k©ûÈ’rÂ7–æ2‚’Óâ°¢6öç7BF—"Òv—BÖ¶GFV×†¦ö–â‡F×F—"‚’ÂvG6‚ÖVF–òÒr’“°¢G'’°¢v—Bw&—FTf–ÆR†¦ö–â†F—"Âwf–FVòæ×Br’Â'VffW"æÆÆö2ƒb’“°¢6öç7BWbÒv—BVF–ôWf–FVæ6R†F—"Â²Æö6Ä†4VF–ó¢fÇ6RÂ6÷W&6T†4VF–ó¢G'VRÒ“°¢76W'BæWVÂ†WbæVF–ôÖ—76–ærÂG'VR“°¢76W'BæWVÂ†Wbç&V6öâÂw6–ÆVçBÖ6÷’r“°¢Òf–æÆÇ’²v—B&Ò†F—"Â²&V7W'6—fS¢G'VRÂf÷&6S¢G'VRÒ“²Ğ§Ò“° §FW7B‚vVF–ôWf–FVæ6S¢k©iÊÎiÚ^k*Z;™û>i{nKˆŞŠhhªR.KŠ.™û2"rÂ7–æ2‚’Óâ°¢6öç7BF—"Òv—BÖ¶GFV×†¦ö–â‡F×F—"‚’ÂvG6‚ÖVF–òÒr’“°¢G'’°¢v—Bw&—FTf–ÆR†¦ö–â†F—"Âwf–FVòæ×Br’Â'VffW"æÆÆö2ƒb’“°¢6öç7BWbÒv—BVF–ôWf–FVæ6R†F—"Â²Æö6Ä†4VF–ó¢fÇ6RÂ6÷W&6T†4VF–ó¢fÇ6RÒ“°¢76W'BæWVÂ†WbæVF–ôÖ—76–ærÂfÇ6R“°¢Òf–æÆÇ’²v—B&Ò†F—"Â²&V7W'6—fS¢G'VRÂf÷&6S¢G'VRÒ“²Ğ§Ò“° §FW7B‚vfWF6„ÖVF–¢YŞKŠŞˆ{É>ZÙK™şŠhŠêNX{¢.™û>‹Úk*Y‹ù¾Xë².ûÈ‚3C2y¨Nxë‹ûÈ’rÂ7–æ2‚’Óâ°¢6öç7B‚Òv—BÖ¶T†&æW72‚“°¢G'’°¢òò˜
-KˆK»Ò.Kˆ®KŠ®x˜iÊÎyYKˆ¾y¨NYØş{É>ZÙ‚.ûÉ§f–FVòæ×Bk*Z;™û2²ix‹ëKˆiÚÓF²ÖWF˜xÎk*iÈ’VF–ôÖ—76–æp¢6öç7BW&ÂÒv‡GG3¢ò÷wwræ&–Æ–&–Æ’æ6öÒ÷f–FVòô%c7FÆRs°¢6öç7BF—"Ò¦ö–â†‚æÖVF–ÂÖVF–¶W’†æ÷&ÖÆ—¦UW&Â‡W&Â’Â3c’“°¢v—BÖ¶F—"†F—"Â²&V7W'6—fS¢G'VRÒ“°¢v—Bw&—FTf–ÆR†¦ö–â†F—"Âwf–FVòæ×Br’Â'VffW"æÆÆö2ƒ#C‚Âr’“°¢v—Bw&—FTf–ÆR†¦ö–â†F—"Âwf–FVòæc3#ƒæÓFr’Â'VffW"æÆÆö2ƒ#C‚Âr’“°¢v—Bw&—FTf–ÆR†¦ö–â†F—"ÂvÖWFæ§6öâr’Â¥4ôâç7G&–æv–g’‡°¢¶–æC¢wW&ÂrÂW&ÂÂ'—FW3¢#C‚Â66ä†V–v‡C¢3cÂÖ„f–Æ&ÆS¢ƒÀ¢f–Æ&ÆT†V–v‡G3¢³3cÂs#ÂƒÒÂ¦ööÕF&vWC¢ƒÂF—FÆS¢w7FÆRrÂGW&F–öã¢cÀ¢WFƒ¢v6öö¶–W2rÂ66†VC¢fÇ6RÀ¢Ò’ÂwWFc‚r“° ¢6öç7B"Òv—BfWF6„ÖVF–‡W&ÂÂ²—FFÇ¢‚ç—FFÇÂVçc¢‚æVçbÂ6öö¶–W3¢‚æ6öö¶–W2Ò“°¢76W'BæWVÂ‡"ç6÷W&6Ræ66†VBÂG'VRÂ~ih~K»nYÊûÈÎ[©NŠú^‹[YŞKŠÒr“°¢76W'BæWVÂ‡"ç6÷W&6RæVF–ôÖ—76–ærÂG'VRÂ~KˆŞˆ;ŞYºK‹¢ÖWF˜xÎk*Xi[hª^h‰.‹ùx˜~ZÙk*Z;™û2"r“°¢76W'BæWVÂ‡"ç6÷W&6RæVF–ôÖ—76–æu&V6öâÂwVæÖW&vVBÖF6‚r“°¢Òf–æÆÇ’°¢v—B‚æ6ÆVçW‚“°¢Ğ§Ò“° ¢ò¢ÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒˆz®[{YkXŠ^™û>‹ÚûÈ‚3C2jYºûÈ’¢ğ ¦6öç7B†4ff×VrÒ‚‚’Óâ°¢G'’²W†V4f–ÆU7–æ2„DTdTÅEôddÕTrÂ²r×fW'6–öâuÒÂ²7FF–ó¢v–væ÷&RrÒ“²&WGW&âG'VS²Ò6F6‚²&WGW&âfÇ6S²Ğ§Ò’‚“° §FW7B‚vfWF6„ÖVF–¢—BÖFÇXú®yYK¨nŠxnš)‹Úi{nûÈÎyJix‹ëy¨BÓFˆz®[{YkXŠ^Y¹îiÚRrÂ²6¶—¢†4ff×VrÒÂ7–æ2‚’Óâ°¢6öç7B‚Òv—BÖ¶T†&æW72‚“°¢G'’°¢6öç7BW&ÂÒv‡GG3¢ò÷wwræ&–Æ–&–Æ’æ6öÒ÷f–FVòô%c7Æ—Bs°¢6öç7BF—"Ò¦ö–â†‚æÖVF–ÂÖVF–¶W’†æ÷&ÖÆ—¦UW&Â‡W&Â’Â3c’“°¢v—BÖ¶F—"†F—"Â²&V7W'6—fS¢G'VRÒ“°¢òòyÉşy¨N˜
-KˆZû’.Xˆnzk¾y¨BD4‚kX.ûÉ®KˆiÚ{ªşyK¾™Ú.y¨B×B²KˆiÚ{ªş™û>š)y¨BÓF¢W†V4f–ÆU7–æ2„DTdTÅEôddÕTrÂ²r×’rÂr×brÂvW'&÷"rÂrÖbrÂvÆff’rÂrÖ’rÂwFW7G7&3#×3ÓcGƒ3c§#Ó¦CÓrÀ¢rÖârÂrÖ3§brÂvÆ–'ƒ#cBrÂr×—…öf×BrÂw—WcC#rÂ¦ö–â†F—"Âwf–FVòæ×Br•Ò“°¢W†V4f–ÆU7–æ2„DTdTÅEôddÕTrÂ²r×’rÂr×brÂvW'&÷"rÂrÖbrÂvÆff’rÂrÖ’rÂw6–æSÖg&WVVæ7“ÓCC¦GW&F–öãÓrÀ¢rÖ3¦rÂv2rÂ¦ö–â†F—"Âwf–FVòæc3#ƒæÓFr•Ò“°¢v—Bw&—FTf–ÆR†¦ö–â†F—"ÂvÖWFæ§6öâr’Â¥4ôâç7G&–æv–g’‡°¢¶–æC¢wW&ÂrÂW&ÂÂ'—FW3¢Â66ä†V–v‡C¢3cÂÖ„f–Æ&ÆS¢ƒÀ¢f–Æ&ÆT†V–v‡G3¢³3cÒÂ¦ööÕF&vWC¢3cÂF—FÆS¢w7Æ—BrÂGW&F–öã¢ÂWFƒ¢v6öö¶–W2rÂ66†VC¢fÇ6RÀ¢Ò’ÂwWFc‚r“° ¢6öç7B"Òv—BfWF6„ÖVF–‡W&ÂÂ²—FFÇ¢‚ç—FFÇÂVçc¢‚æVçbÂ6öö¶–W3¢‚æ6öö¶–W2Ò“°¢76W'BæWVÂ‡"ç6÷W&6Ræ66†VBÂG'VR“°¢76W'BæWVÂ‡"ç6÷W&6RæVF–ôÖW&vVBÂG'VRÂ~[©NŠú^ˆz®[{YkXŠ^Y¹îiÚ^ûÈÎˆÎKˆŞiŠşhªR.‹ùx˜~ZÙk*Z;™û2"r“°¢76W'BæWVÂ‡"ç6÷W&6RæVF–ôÖ—76–ærÂVæFVf–æVB“°¢6öç7BgFW"Òv—B&ö&Uf–FVò‡"çF‚“°¢76W'BæWVÂ†gFW"æ†4VF–òÂG'VRÂ~Š^ZèÎK˜¾Yîh‰Y8[ø^š¾iÈ™û>‹Ú‚r“°¢òòYZèÎh¨®Xùh‰ZÚNXKşy¨N™û>‹Úih~K»nkˆ^hèûÈÎ˜şXXŞKˆ¾jÊXø‚.yÈ¾X‹ÓF[Kº^K‹®k*YKˆ¢ ¢76W'BæWVÂ‚†v—B&VFF—"†F—"’’æ–æ6ÇVFW2‚wf–FVòæc3#ƒæÓFr’ÂfÇ6R“°¢Òf–æÆÇ’°¢v—B‚æ6ÆVçW‚“°¢Ğ§Ò“° §FW7B‚vfWF6„ÖVF–¢&WW6T66†VBZHŞyJYÎKˆ™;îhê^y¨NXŠ¾y¨Nkˆ^i›[ªnXšşiÊÎûÈÎK‹®XYÎ[©^ih~K»n˜xŞKˆ¾iŠòS2y¨NjYºrÂ7–æ2‚’Óâ°¢6öç7B‚Òv—BÖ¶T†&æW72‚“°¢G'’°¢6öç7BW&ÂÒv‡GG3¢ò÷wwræ&–Æ–&–Æ’æ6öÒ÷f–FVòô%c&WW6Rs°¢òòXˆn™YÎXú>[èNZÙKˆK»Òs#(	N(	B‹ùjÚ>iŠò.hš¾høşXšşiÊÎ[{.{¸şYÊ{É>ZÙ˜xÂ.y¨N˜*>zxŞxëYË ¢6öç7B&ö&BÒv—BfWF6„ÖVF–‡W&ÂÂ°¢66ä†V–v‡C¢s#Â—FFÇ¢‚ç—FFÇÂVçc¢‚æVçbÂ6öö¶–W3¢‚æ6öö¶–W2À¢Ò“°¢76W'BæWVÂ†&ö&Bç6÷W&6Rç66ä†V–v‡BÂs#“° ¢òòKˆKŠ¢¢®KˆZé®KÉ®ZK‹JR¢®y¨B—BÖFÇûÉ®Xú®Šh{Ù{¹ÎŠ*¾z+KˆKˆ¾[…EES>ûÈÎY(ÎZéîhª^y¨NxëYË®Kˆˆ{@¢6öç7Bf–ÂÒ¦ö–â†‚ç&ö÷BÂvf–Â×—FFÇæÖ§2r“°¢v—Bw&—FTf–ÆR†f–ÂÂ°¢&6öç6öÆRæW'&÷"‚tU%$õ#¢¶F÷væÆöEÒv÷BW'&÷#¢…EEW'&÷"S3¢6W'f–6RVæf–Æ&ÆRr“²"À¢w&ö6W72æW†—Bƒ“²rÀ¢Òæ¦ö–â‚uÆâr’ÂwWFc‚r“°¢6öç7Bf–Å—FFÇÒ²&–ã¢&ö6W72æW†V5F‚Â&Vf—ƒ¢¶f–ÅÒÓ° ¢òò¦ööÒXú>[èNiŠò3cûÈÎ™Jî[ø^xKnZûKˆŞKˆ¢s#y¨Nyºî[ÙR(	N(	BKˆŞ[È&WW6T66†VB[[é~˜xŞKˆ¾ûÈ‹ù˜xÎKÉ¢S>ûÈ¢v—B76W'Bç&V¦V7G2€¢‚’ÓâfWF6„ÖVF–‡W&ÂÂ²66ä†V–v‡C¢3cÂ—FFÇ¢f–Å—FFÇÂVçc¢‚æVçbÂ6öö¶–W3¢‚æ6öö¶–W2Ò’À¢ô…EES2òÀ¢~KˆŞ[È&WW6T66†VBi{n[ø^š¾xZ~iz~‹[{Ù{¹ÎûÈXˆn™YÎy¨Nkˆ^i›[ªnKˆŞˆ;ŞŠ*¾h(Nh(NhÚ.hèûÈ’rÀ¢“° ¢6öç7B¦ööÒÒv—BfWF6„ÖVF–‡W&ÂÂ°¢66ä†V–v‡C¢3cÂ&WW6T66†VC¢G'VRÂ—FFÇ¢f–Å—FFÇÂVçc¢‚æVçbÂ6öö¶–W3¢‚æ6öö¶–W2À¢Ò“°¢76W'BæWVÂ‡¦ööÒçF‚Â&ö&BçF‚Â~ŠhZHŞyJ™©NZ8˜*>K»ŞXšşiÊÎûÈÎ‹zş[èN[ø^š¾Y(ÎXˆn™YÎ˜*>jÊZèÎXZKˆˆ{Br“°¢76W'BæWVÂ‡¦ööÒç6÷W&6Ræ66†VBÂG'VR“°¢76W'BæWVÂ‡¦ööÒç6÷W&6Rç66ä†V–v‡BÂs#Â~kˆ^XÙ^ŠhxZ~ZéîŠûNiÊÎYËXšşiÊÎiŠòs#ûÈÎKˆŞˆ;Ş‹îhªR3cr“°¢76W'BæWVÂ‡¦ööÒç6÷W&6RæÖ„f–Æ&ÆRÂƒÂvÖWF˜xÎy¨Nk©KúhşŠh‹yşyØKˆ‹[~[ŠnY¹îiÚRr“° ¢òòKˆiÚK¸îk*{É>ZÙ‹ø~y¨N™;îhê^KˆŞKª¾Xù~‹ùKŠ®[è^˜~ûÉ®k*iÈXšşiÊÎ[Xú®ˆ;ŞˆZéîhª^™IûÈÎKˆŞŠë™Ù›¹™˜Ş{ªp¢v—B76W'Bç&V¦V7G2€¢‚’ÓâfWF6„ÖVF–‚v‡GG3¢ò÷wwræ&–Æ–&–Æ’æ6öÒ÷f–FVòô%cæö&öG’rÂ°¢66ä†V–v‡C¢3cÂ&WW6T66†VC¢G'VRÂ—FFÇ¢f–Å—FFÇÂVçc¢‚æVçbÂ6öö¶–W3¢‚æ6öö¶–W2À¢Ò’À¢ô…EES2òÀ¢“°¢Òf–æÆÇ’°¢v—B‚æ6ÆVçW‚“°¢Ğ§Ò“° 
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import { mkdtemp, mkdir, readdir, readFile, rm, stat, utimes, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+
+import { assertFetchableUrl, isHttpUrl, normalizeUrl } from '../src/storyboard/url.js';
+import { discoverYtdlp, explainYtdlpError, formatSelector, loadVideoConfig, resolveAuth, summariseInfo, unwrapSingle } from '../src/storyboard/ytdlp.js';
+import { audioEvidence, fetchMedia } from '../src/storyboard/fetch.js';
+import { freeBytes, mediaDir, mediaKey, mediaMaxBytes, pruneMedia } from '../src/storyboard/media-store.js';
+import { DEFAULT_FFMPEG, probeVideo } from '../src/storyboard/probe.js';
+import { pickVideoFormat, resolveDirectUrl, __clearDirectCache } from '../src/storyboard/direct-url.js';
+
+/* ---------------------------------------------------------------- é“¾æ¥åˆ¤åˆ« */
+
+test('isHttpUrl: åªè®¤ http(s)ï¼Œè£¸è·¯å¾„ä¸ file:// éƒ½ä¸ç®—', () => {
+  assert.equal(isHttpUrl('https://www.bilibili.com/video/BV1xx'), true);
+  assert.equal(isHttpUrl('http://example.com/a.mp4'), true);
+  assert.equal(isHttpUrl('D:/videos/a.mp4'), false);
+  assert.equal(isHttpUrl('C:\\videos\\a.mp4'), false);
+  assert.equal(isHttpUrl('file:///c:/a.mp4'), false);
+  assert.equal(isHttpUrl(undefined), false);
+});
+
+test('assertFetchableUrl: æ‹’ç»å†…ç½‘ä¸å›ç¯ï¼ˆé˜² SSRFï¼‰', () => {
+  for (const bad of [
+    'http://127.0.0.1/a', 'http://localhost/a', 'http://10.0.0.5/a',
+    'http://192.168.1.1/a', 'http://172.16.0.1/a', 'http://169.254.169.254/latest/meta-data',
+  ]) {
+    assert.throws(() => assertFetchableUrl(bad), /private\/loopback|only http/, bad);
+  }
+  assert.equal(assertFetchableUrl('https://www.bilibili.com/video/BV1xx'), 'https://www.bilibili.com/video/BV1xx');
+});
+
+test('normalizeUrl: å»æ‰ç«™å¤–è·Ÿè¸ªå‚æ•°ï¼Œä½†ä¿ç•™åˆ†P', () => {
+  const a = normalizeUrl('https://www.bilibili.com/video/BV1xx?spm_id_from=333.999&vd_source=abc&p=2');
+  assert.ok(!a.includes('spm_id_from'));
+  assert.ok(!a.includes('vd_source'));
+  assert.ok(a.includes('p=2'), 'åˆ†P å¿…é¡»ä¿ç•™ï¼Œå¦åˆ™ä¸åŒ P ä¼šæ’åŒä¸€ä¸ªç¼“å­˜é”®');
+});
+
+test('normalizeUrl: åŒä¸€é“¾æ¥çš„ä¸¤ç§å†™æ³•å¾—åˆ°åŒä¸€ä¸ªé”®', () => {
+  const a = normalizeUrl('https://www.bilibili.com/video/BV1xx?spm_id_from=1');
+  const b = normalizeUrl('https://WWW.bilibili.com/video/BV1xx');
+  assert.equal(mediaKey(a, 360), mediaKey(b, 360));
+});
+
+test('mediaKey: æ¸…æ™°åº¦ä¸åŒ â†’ é”®ä¸åŒ', () => {
+  const u = 'https://example.com/v';
+  assert.notEqual(mediaKey(u, 360), mediaKey(u, 1080));
+});
+
+/* ---------------------------------------------------------------- æ ¼å¼é€‰æ‹© */
+
+test('formatSelector: Cç«™æ˜¯ DASHï¼Œå¿…é¡» bv*+ba è€Œä¸æ˜¯ b', () => {
+  // æ¸è¿›å¼å•æ–‡ä»¶ä¼˜å…ˆï¼ˆå¿«ã€ä¸ç”¨åˆæµï¼‰ï¼Œæ‹¿ä¸åˆ°å†é€€ DASH
+  assert.equal(formatSelector(360), 'b[height<=360][acodec!=none]/bv*[height<=360]+ba/b[height<=360][acodec!=none]/bv*+ba/b');
+  assert.equal(formatSelector(1080, { withAudio: false }), 'b[height<=1080]/bv*[height<=1080]/bv*/b');
+  assert.equal(formatSelector(0), 'bv*+ba/b[acodec!=none]/b');
+});
+
+test('formatSelector: æœ«å°¾å¿…é¡»ç•™æ— ç­›é€‰å…œåº•ï¼ˆç«–å± height æ˜¯é•¿è¾¹ï¼Œä¼šä¸€ä¸ªéƒ½åŒ¹é…ä¸åˆ°ï¼‰', () => {
+  // 9:16 è§†é¢‘åœ¨ yt-dlp é‡Œæ˜¯ 360x640 / 480x852ï¼šheight<=480 åŒ¹é…ä¸åˆ°ä»»ä½•æ ¼å¼
+  assert.ok(formatSelector(480).endsWith('/bv*+ba/b'));
+  assert.ok(formatSelector(480).startsWith('b[height<=480][acodec!=none]'), 'å…ˆè¯•æ¸è¿›å¼ï¼Œä½†å¿…é¡»å¸¦éŸ³è½¨');
+  assert.ok(formatSelector(480, { withAudio: false }).endsWith('/bv*/b'));
+});
+
+test('summariseInfo: åªç»Ÿè®¡æœ‰ç”»é¢çš„è½¨é“ï¼Œé«˜åº¦å»é‡å‡åº', () => {
+  const s = summariseInfo({
+    title: 't', duration: 90.5,
+    formats: [
+      { vcodec: 'none', acodec: 'mp4a', height: null },
+      { vcodec: 'avc1', height: 720 },
+      { vcodec: 'avc1', height: 360 },
+      { vcodec: 'avc1', height: 720 },
+      { vcodec: 'avc1', height: 1080 },
+    ],
+  });
+  assert.deepEqual(s.heights, [360, 720, 1080]);
+  assert.equal(s.maxHeight, 1080);
+  assert.equal(s.title, 't');
+  assert.equal(s.duration, 90.5);
+});
+
+test('summariseInfo: æ²¡æœ‰ä»»ä½•ç”»é¢è½¨é“æ—¶ maxHeight ä¸º nullï¼Œä¸è‡†é€ ', () => {
+  const s = summariseInfo({ formats: [{ vcodec: 'none', acodec: 'mp4a' }] });
+  assert.deepEqual(s.heights, []);
+  assert.equal(s.maxHeight, null);
+});
+
+test('unwrapSingle: æ’­æ”¾åˆ—è¡¨å–ç¬¬ä¸€ä¸ªæ¡ç›®ï¼Œç©ºåˆ—è¡¨æ˜ç¡®æŠ¥é”™', () => {
+  assert.deepEqual(unwrapSingle({ _type: 'playlist', entries: [{ id: 'a' }] }, 'u'), { id: 'a' });
+  assert.deepEqual(unwrapSingle({ id: 'b' }, 'u'), { id: 'b' });
+  assert.throws(() => unwrapSingle({ _type: 'playlist', entries: [] }, 'u'), /no playable entry/);
+});
+
+/* ---------------------------------------------------------------- è®¤è¯ */
+
+test('resolveAuth: æ²¡ cookie ä¸é˜»æ–­ï¼Œè¿”å› anonymous + ä¸€æ¡å‘Šè­¦', async () => {
+  // æ—©æœŸç‰ˆæœ¬åœ¨è¿™é‡Œç›´æ¥æŠ›é”™ã€‚å®æµ‹åä¾‹ï¼šBV1BK411Q7ys åŒ¿åå°±æœ‰ 1080pï¼Œç¡¬æ‹¦åªä¼š
+  // è®©æ¨¡å‹ç™½è·‘å¥½å‡ è½®æ’æŸ¥ã€‚ç°åœ¨æ”¹æˆ"å…ˆæ¢å†åˆ¤æ–­"ã€‚
+  const auth = await resolveAuth({ env: { DSH_HOME: tmpdir() }, config: {} });
+  assert.equal(auth.kind, 'anonymous');
+  assert.equal(auth.cookiesPath, null);
+  assert.match(auth.warning, /not guaranteed/);
+  assert.match(auth.warning, /video\.json/);
+});
+
+test('resolveAuth: allowAnonymous è¡¨ç¤º"æˆ‘çŸ¥é“æ˜¯åŒ¿åï¼Œåˆ«æé†’æˆ‘"', async () => {
+  const auth = await resolveAuth({ env: {}, config: {}, allowAnonymous: true });
+  assert.equal(auth.kind, 'anonymous');
+  assert.equal(auth.warning, null, 'æ˜¾å¼è®¤äº†åŒ¿åå°±ä¸è¯¥å†å” å¨');
+});
+
+test('resolveAuth: æŒ‡å‘ä¸å­˜åœ¨çš„ cookie æ–‡ä»¶æ—¶ç›´æ¥æŠ¥é”™ï¼Œä¸æ‚„æ‚„è½¬åŒ¿å', async () => {
+  await assert.rejects(() => resolveAuth({ cookies: join(tmpdir(), 'no-such-cookies.txt'), env: {}, config: {} }),
+    /cookies file not found/);
+});
+
+test('loadVideoConfig: è¯»ä¸åˆ°æ—¶è¿”å›ç©ºå¯¹è±¡ï¼Œä¸æŠ›é”™', async () => {
+  const config = await loadVideoConfig({ env: { DSH_HOME: join(tmpdir(), 'definitely-no-dsh-home') } });
+  assert.deepEqual(config, {});
+});
+
+test('resolveAuth: ~/.dsh/video.json é‡Œçš„ cookies ä¼šè¢«ç”¨ä¸Šï¼ˆæ¡Œé¢ç‰ˆè¯»ä¸åˆ° setx å˜é‡ï¼‰', async () => {
+  const root = await mkdtemp(join(tmpdir(), 'dsh-cfg-'));
+  try {
+    const cookies = join(root, 'ck.txt');
+    await writeFile(cookies, '# Netscape\n', 'utf8');
+    await writeFile(join(root, 'video.json'), JSON.stringify({ cookies }), 'utf8');
+    const auth = await resolveAuth({ env: { DSH_HOME: root } });
+    assert.equal(auth.kind, 'cookies');
+    assert.equal(auth.cookiesPath, cookies);
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});
+
+test('resolveAuth: ç¯å¢ƒå˜é‡ä¼˜å…ˆäºé…ç½®æ–‡ä»¶', async () => {
+  const root = await mkdtemp(join(tmpdir(), 'dsh-cfg2-'));
+  try {
+    const fromFile = join(root, 'a.txt');
+    const fromEnv = join(root, 'b.txt');
+    await writeFile(fromFile, '# Netscape\n', 'utf8');
+    await writeFile(fromEnv, '# Netscape\n', 'utf8');
+    await writeFile(join(root, 'video.json'), JSON.stringify({ cookies: fromFile }), 'utf8');
+    const auth = await resolveAuth({ env: { DSH_HOME: root, DSH_VIDEO_COOKIES: fromEnv } });
+    assert.equal(auth.cookiesPath, fromEnv);
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});
+
+/* ---------------------------------------------------------------- é”™è¯¯ç¿»è¯‘ */
+
+test('explainYtdlpError: å››ç§å¸¸è§å¤±è´¥å„è‡ªç»™å‡ºå¯æ‰§è¡Œçš„ç»“è®º', () => {
+  assert.match(explainYtdlpError('ERROR: Failed to decrypt with DPAPI'), /App-Bound/);
+  assert.match(explainYtdlpError('ERROR: Sign in to confirm you are not a bot'), /SESSDATA may also have expired/);
+  assert.match(explainYtdlpError('ERROR: HTTP Error 412: Precondition Failed'), /rate-limited/);
+  assert.match(explainYtdlpError('ERROR: Requested format is not available'), /DASH tracks/);
+});
+
+test('explainYtdlpError: è®¤ä¸å‡ºçš„é”™è¯¯ä¿ç•™æœ€åä¸‰è¡Œï¼Œä¸å', () => {
+  const msg = explainYtdlpError('line1\nline2\nline3\nline4', 3);
+  assert.match(msg, /exited 3/);
+  assert.match(msg, /line4/);
+});
+
+/* ---------------------------------------------------------------- ç«¯åˆ°ç«¯ï¼ˆå‡ yt-dlpï¼‰ */
+
+const FAKE_SOURCE = `
+import { mkdirSync, writeFileSync } from 'node:fs';
+import { dirname } from 'node:path';
+const args = process.argv.slice(2);
+if (process.env.FAKE_ARGS_FILE) writeFileSync(process.env.FAKE_ARGS_FILE, JSON.stringify(args));
+if (args.includes('--version')) { console.log('9999.01.01'); process.exit(0); }
+if (process.env.FAKE_FAIL === '1') {
+  console.error('ERROR: Sign in to confirm you are not a bot');
+  process.exit(1);
+}
+if (args.includes('-J')) {
+  console.log(JSON.stringify({
+    title: 'fake video', duration: 60,
+    filesize_approx: 1024 * 1024,
+    formats: [
+      { vcodec: 'none', acodec: 'mp4a', url: 'https://cdn/audio.m4a' },
+      { vcodec: 'avc1', height: 360, tbr: 300, url: 'https://cdn/v360.mp4', http_headers: { Referer: 'https://www.bilibili.com/' } },
+      { vcodec: 'avc1', height: 720, tbr: 900, url: 'https://cdn/v720.mp4' },
+      { vcodec: 'avc1', height: 1080, tbr: 1500, url: 'https://cdn/v1080.mp4?deadline=1793121239' },
+    ],
+  }));
+  process.exit(0);
+}
+const outAt = args.indexOf('-o');
+if (outAt !== -1) {
+  const real = args[outAt + 1].replace('%(ext)s', process.env.FAKE_EXT || 'mp4');
+  mkdirSync(dirname(real), { recursive: true });
+  writeFileSync(real, Buffer.alloc(2048, 7));
+}
+console.log('[download] 100%');
+`;
+
+async function makeHarness() {
+  // ç›´é“¾ç¼“å­˜æ˜¯æ¨¡å—çº§çš„ï¼Œæµ‹è¯•ä¹‹é—´å¿…é¡»éš”ç¦» â€”â€” å¦åˆ™ä¸Šä¸€æ¡ç”¨ä¾‹è®°ä½çš„ URL ä¼šè¢«ä¸‹ä¸€æ¡å‘½ä¸­
+  __clearDirectCache();
+  const root = await mkdtemp(join(tmpdir(), 'dsh-fetch-'));
+  const fake = join(root, 'fake-ytdlp.mjs');
+  await writeFile(fake, FAKE_SOURCE, 'utf8');
+  const media = join(root, 'media');
+  const cookies = join(root, 'cookies.txt');
+  await writeFile(cookies, '# Netscape HTTP Cookie File\n.bilibili.com\tTRUE\t/\tFALSE\t1\tSESSDATA\tx\n', 'utf8');
+  const ytdlp = { bin: process.execPath, prefix: [fake] };
+  // DSH_HOME æŒ‡å‘ä¸´æ—¶ç›®å½•ï¼šå¦åˆ™ resolveAuth ä¼šå»è¯»çœŸå®çš„ ~/.dsh/video.jsonï¼Œ
+  // è®©æµ‹è¯•ç»“æœä¾èµ–è¿™å°æœºå™¨ä¸Šé…äº†ä»€ä¹ˆ
+  const env = { DSH_VIDEO_MEDIA_DIR: media, DSH_VIDEO_MEDIA_MAX_MB: '300', DSH_HOME: root };
+  return { root, media, cookies, ytdlp, env, fake, cleanup: () => rm(root, { recursive: true, force: true }) };
+}
+
+test('fetchMedia: è§£æ â†’ ä¸‹è½½ â†’ ç¬¬äºŒæ¬¡å‘½ä¸­ç¼“å­˜', async () => {
+  const h = await makeHarness();
+  try {
+    const first = await fetchMedia('https://www.bilibili.com/video/BV1xx', {
+      ytdlp: h.ytdlp, env: h.env, cookies: h.cookies,
+    });
+    assert.equal(first.source.cached, false);
+    assert.equal(first.source.maxAvailable, 1080);
+    assert.deepEqual(first.source.availableHeights, [360, 720, 1080]);
+    assert.equal(first.source.auth, 'cookies');
+    assert.equal(first.source.scanActual, 360);
+    assert.equal(first.source.zoomTarget, 1080);
+    assert.equal(first.source.degraded, undefined, 'èƒ½æ‹¿åˆ° 1080 å°±ä¸è¯¥æ ‡é™çº§');
+    assert.equal((await stat(first.path)).size, 2048);
+
+    const second = await fetchMedia('https://www.bilibili.com/video/BV1xx', {
+      ytdlp: h.ytdlp, env: h.env, cookies: h.cookies,
+    });
+    assert.equal(second.source.cached, true, 'åŒä¸€æ¡é“¾æ¥ç¬¬äºŒæ¬¡å¿…é¡»å‘½ä¸­ï¼Œå¦åˆ™ä¸‹æ¸¸ç¼“å­˜å…¨éƒ¨å¤±æ•ˆ');
+    assert.equal(second.path, first.path, 'è·¯å¾„å¿…é¡»ç¨³å®š');
+    // meta.json æ˜¯â€œè¿™æ¡é“¾æ¥èƒ½æ‹¿åˆ°ä»€ä¹ˆâ€çš„å”¯ä¸€å‰¯æœ¬ï¼šå‘½ä¸­æ—¶è¯»ä¸åˆ°å®ƒï¼Œ
+    // maxAvailable/zoomTarget ä¼šå‡­ç©ºæ¶ˆå¤±ï¼Œä¸‹æ¸¸ä¼šæŠŠ 1080p æºå½“æˆæœªçŸ¥æ¡£ã€‚
+    assert.equal(second.source.maxAvailable, 1080, 'ç¼“å­˜å‘½ä¸­å¿…é¡»ä¿ç•™ meta é‡Œçš„æœ€é«˜æ¡£');
+    assert.deepEqual(second.source.availableHeights, [360, 720, 1080], 'ç¼“å­˜å‘½ä¸­å¿…é¡»ä¿ç•™å¯é€‰æ¸…æ™°åº¦');
+    assert.equal(second.source.zoomTarget, 1080, 'ç¼“å­˜å‘½ä¸­å¿…é¡»ä¿ç•™ zoom ç›®æ ‡æ¡£');
+  } finally {
+    await h.cleanup();
+  }
+});
+
+test('fetchMedia: æŠŠ ffmpeg è·¯å¾„ä¼ ç»™ yt-dlp ç”¨äº DASH åˆæµ', async () => {
+  const h = await makeHarness();
+  const argsFile = join(h.root, 'args.json');
+  const prev = process.env.FAKE_ARGS_FILE;
+  process.env.FAKE_ARGS_FILE = argsFile;
+  try {
+    const ffmpegPath = join(h.root, process.platform === 'win32' ? 'ffmpeg.exe' : 'ffmpeg');
+    await fetchMedia('https://www.bilibili.com/video/BV1dash-ffmpeg', {
+      ytdlp: h.ytdlp, env: h.env, cookies: h.cookies, scanHeight: 360, ffmpegPath,
+    });
+    const args = JSON.parse(await readFile(argsFile, 'utf8'));
+    const at = args.indexOf('--ffmpeg-location');
+    assert.ok(at >= 0, 'å¿…é¡»æŠŠ ffmpeg ä½ç½®ä¼ ç»™ yt-dlpï¼Œå¦åˆ™ DASH åˆæµä¼šé™é»˜å¤±è´¥');
+    assert.equal(args[at + 1], ffmpegPath);
+  } finally {
+    if (prev === undefined) delete process.env.FAKE_ARGS_FILE; else process.env.FAKE_ARGS_FILE = prev;
+    await h.cleanup();
+  }
+});
+
+test('fetchMedia: DASH äº§å‡º video.f100022.mp4 æ—¶æ”¶æ•›åˆ° video.mp4', async () => {
+  const h = await makeHarness();
+  const prev = process.env.FAKE_EXT;
+  process.env.FAKE_EXT = 'f100022.mp4';
+  try {
+    const r = await fetchMedia('https://www.bilibili.com/video/BV1dash', {
+      ytdlp: h.ytdlp, env: h.env, cookies: h.cookies, scanHeight: 360,
+    });
+    assert.equal(r.path.endsWith('video.mp4'), true, 'æœ€ç»ˆè·¯å¾„å¿…é¡»æ˜¯ç¨³å®šçš„ video.mp4');
+    assert.equal((await stat(r.path)).size, 2048);
+    assert.equal(r.source.bytes, 2048);
+    assert.ok(!(await readdir(h.media, { recursive: true })).some((n) => String(n).includes('f100022')));
+  } finally {
+    if (prev === undefined) delete process.env.FAKE_EXT; else process.env.FAKE_EXT = prev;
+    await h.cleanup();
+  }
+});
+
+test('fetchMedia: åªæœ‰éŸ³é¢‘è½¨æ—¶æŠ¥æ¸…æ¥šçš„é”™ï¼Œä¸æŠŠ m4a æ”¹åæˆ video.mp4', async () => {
+  const h = await makeHarness();
+  const prev = process.env.FAKE_EXT;
+  process.env.FAKE_EXT = 'm4a';
+  try {
+    await assert.rejects(
+      () => fetchMedia('https://www.bilibili.com/video/BV1audio', {
+        ytdlp: h.ytdlp, env: h.env, cookies: h.cookies, scanHeight: 360,
+      }),
+      /audio only.*video\.m4a/s,
+    );
+    // ç¼“å­˜ç›®å½•é‡Œä¸èƒ½ç•™ä¸‹ä¸€ä¸ªå‡çš„ video.mp4
+    const left = await readdir(h.media, { recursive: true }).catch(() => []);
+    assert.equal(left.some((n) => String(n).endsWith('video.mp4')), false);
+  } finally {
+    if (prev === undefined) delete process.env.FAKE_EXT; else process.env.FAKE_EXT = prev;
+    await h.cleanup();
+  }
+});
+
+test('fetchMedia: æºæœ€é«˜åªæœ‰ 720 æ—¶ï¼Œæ ‡ source-max-720p è€Œä¸æ˜¯å‡è£…æˆåŠŸ', async () => {
+  const h = await makeHarness();
+  try {
+    const fake720 = join(h.root, 'fake720.mjs');
+    await writeFile(fake720, FAKE_SOURCE.replace(
+      /\{ vcodec: 'avc1', height: 1080[^}]*\},?\s*/,
+      '',
+    ), 'utf8');
+    const { source } = await fetchMedia('https://example.com/v', {
+      ytdlp: { bin: process.execPath, prefix: [fake720] }, env: h.env, cookies: h.cookies, zoomHeight: 1080,
+    });
+    assert.equal(source.maxAvailable, 720);
+    assert.equal(source.zoomTarget, 720);
+    assert.deepEqual(source.degraded, ['source-max-720p']);
+  } finally {
+    await h.cleanup();
+  }
+});
+
+test('fetchMedia: yt-dlp å¤±è´¥æ—¶æ¸…ç†åŠæˆå“ç›®å½•ï¼Œä¸ç•™ç©ºå£³', async () => {
+  const h = await makeHarness();
+  try {
+    const failing = join(h.root, 'fail.mjs');
+    await writeFile(failing, FAKE_SOURCE, 'utf8');
+    const prev = process.env.FAKE_FAIL;
+    process.env.FAKE_FAIL = '1';
+    try {
+      await assert.rejects(
+        () => fetchMedia('https://example.com/v', {
+          ytdlp: { bin: process.execPath, prefix: [failing] }, env: h.env, cookies: h.cookies,
+        }),
+        /SESSDATA may also have expired/,
+      );
+    } finally {
+      if (prev === undefined) delete process.env.FAKE_FAIL; else process.env.FAKE_FAIL = prev;
+    }
+    const left = await readdir(h.media).catch(() => []);
+    assert.deepEqual(left, [], 'å¤±è´¥åä¸è¯¥ç•™ä¸‹åŠä¸ªè§†é¢‘ç›®å½•');
+  } finally {
+    await h.cleanup();
+  }
+});
+
+test('fetchMedia: é http é“¾æ¥ç›´æ¥æ‹’ç»', async () => {
+  await assert.rejects(() => fetchMedia('D:/a.mp4', {}), /only http\(s\) links/);
+});
+
+/* ---------------------------------------------------------------- ç›´é“¾ */
+
+test('resolveDirectUrl: åªè¦ç”»é¢ã€æŒ‰ä¸Šé™å–æœ€é«˜æ¡£ã€è§£æ deadline', async () => {
+  const h = await makeHarness();
+  try {
+    const direct = await resolveDirectUrl('https://example.com/v', {
+      ytdlp: h.ytdlp, env: h.env, cookies: h.cookies, height: 1080,
+    });
+    assert.equal(direct.url, 'https://cdn/v1080.mp4?deadline=1793121239');
+    assert.equal(direct.height, 1080);
+    assert.equal(direct.expiresAt, 1793121239 * 1000);
+    assert.ok(direct.userAgent.includes('Mozilla'), 'ä¸å¸¦ UA ä¼šè¢« CDN 403');
+  } finally {
+    await h.cleanup();
+  }
+});
+
+test('resolveDirectUrl: ä¸Šé™ 720 æ—¶ä¸ä¼šè¶Šçº§æ‹¿ 1080', async () => {
+  const h = await makeHarness();
+  try {
+    const direct = await resolveDirectUrl('https://example.com/v', {
+      ytdlp: h.ytdlp, env: h.env, cookies: h.cookies, height: 720,
+    });
+    assert.equal(direct.height, 720);
+    assert.equal(direct.url, 'https://cdn/v720.mp4');
+  } finally {
+    await h.cleanup();
+  }
+});
+
+/* ---------------------------------------------------------------- ç¼“å­˜æ·˜æ±° */
+
+test('pruneMedia: è¶…é™æ—¶æŒ‰ mtime ä»æ—§åˆ ï¼Œä¸”æ•´ä¸ªç›®å½•ä¸€èµ·åˆ ', async () => {
+  const root = await mkdtemp(join(tmpdir(), 'dsh-prune-'));
+  try {
+    const dir = join(root, 'media');
+    const old = join(dir, 'old');
+    const fresh = join(dir, 'fresh');
+    await mkdir(old, { recursive: true });
+    await mkdir(fresh, { recursive: true });
+    await writeFile(join(old, 'video.mp4'), Buffer.alloc(1024, 1));
+    await writeFile(join(old, 'extra.bin'), Buffer.alloc(1024, 1));
+    await writeFile(join(fresh, 'video.mp4'), Buffer.alloc(1024, 2));
+
+    const past = new Date(Date.now() - 86_400_000);
+    await utimes(join(old, 'video.mp4'), past, past);
+    await utimes(join(old, 'extra.bin'), past, past);
+
+    // ä¸Šé™ 1.5KBï¼šä¸¤ä¸ªç›®å½•å…± 3KBï¼Œå¿…é¡»åˆ æ‰æœ€æ—§çš„é‚£ä¸ª
+    const result = await pruneMedia({ dir, maxBytes: 1536 });
+    assert.equal(result.removed, 1);
+    const left = await readdir(dir);
+    assert.deepEqual(left, ['fresh'], 'æ—§ç›®å½•åº”è¢«æ•´ä¸ªåˆ æ‰ï¼Œä¸èƒ½åªåˆ é‡Œé¢çš„æ–‡ä»¶');
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});
+
+test('pruneMedia: ä¸Šé™å¤Ÿç”¨æ—¶ä¸€ä¸ªéƒ½ä¸åˆ ', async () => {
+  const root = await mkdtemp(join(tmpdir(), 'dsh-prune2-'));
+  try {
+    const dir = join(root, 'media');
+    await mkdir(join(dir, 'a'), { recursive: true });
+    await writeFile(join(dir, 'a', 'video.mp4'), Buffer.alloc(100, 1));
+    const result = await pruneMedia({ dir, maxBytes: 1024 * 1024 });
+    assert.equal(result.removed, 0);
+    assert.deepEqual(await readdir(dir), ['a']);
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});
+
+test('freeBytes: æŒ‰åª’ä½“ç›®å½•æ‰€åœ¨çš„ç›˜ç®—ï¼Œç›®å½•è¿˜æ²¡å»ºä¹Ÿæ‰¾æœ€è¿‘çš„ç¥–å…ˆ', async () => {
+  const root = await mkdtemp(join(tmpdir(), 'dsh-free-'));
+  try {
+    const seen = [];
+    const statfs = async (path) => {
+      seen.push(path);
+      return { bavail: 2, bsize: 1024 };
+    };
+    // ç›®æ ‡ç›®å½•è¿˜ä¸å­˜åœ¨ï¼šåº”è¯¥é€€åˆ°å·²ç»å­˜åœ¨çš„ rootï¼Œè€Œä¸æ˜¯ç³»ç»Ÿ tmpdir
+    const bytes = await freeBytes(join(root, 'not-created', 'media'), { statfs });
+    assert.equal(bytes, 2048);
+    assert.deepEqual(seen, [root]);
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});
+
+test('mediaDir: ç¯å¢ƒå˜é‡ > video.json > é»˜è®¤ tmpdir', async () => {
+  const home = await mkdtemp(join(tmpdir(), 'dsh-home-'));
+  try {
+    const env = { DSH_HOME: home };
+    // æ²¡æœ‰é…ç½®æ–‡ä»¶ï¼šè½åˆ°ç³»ç»Ÿä¸´æ—¶ç›®å½•ï¼ˆè€è¡Œä¸ºä¸å˜ï¼‰
+    assert.equal(mediaDir(env), join(tmpdir(), 'dsh-video-storyboard', 'media'));
+    // æ¡Œé¢ç‰ˆè¯»ä¸åˆ° setx ç¯å¢ƒå˜é‡ï¼Œé…ç½®åªèƒ½èµ° ~/.dsh/video.json â€”â€” è¿™æ¡å¿…é¡»ç”Ÿæ•ˆï¼Œ
+    // å¦åˆ™ #74/#75 ä¿®çš„"åª’ä½“ç›®å½•æ¢ç›˜"åœ¨æ¡Œé¢ç‰ˆé‡Œæ ¹æœ¬èµ°ä¸åˆ°ã€‚
+    await writeFile(join(home, 'video.json'),
+      JSON.stringify({ mediaDir: 'D:/dsh-media', mediaMaxMb: 800 }));
+    assert.equal(mediaDir(env), 'D:/dsh-media');
+    // ç¯å¢ƒå˜é‡ä»ç„¶ä¼˜å…ˆçº§æœ€é«˜
+    assert.equal(mediaDir({ ...env, DSH_VIDEO_MEDIA_DIR: 'E:/from-env' }), 'E:/from-env');
+    assert.equal(mediaMaxBytes(env), 800 * 1024 * 1024);
+  } finally {
+    await rm(home, { recursive: true, force: true });
+  }
+});
+
+test('mediaDir: é…ç½®æ–‡ä»¶åäº†æŒ‰é»˜è®¤èµ°ï¼Œä¸å› ä¸ºä¸€ä¸ªè£…é¥°æ€§æ–‡ä»¶æ‹’ç»å¹²æ´»', async () => {
+  const home = await mkdtemp(join(tmpdir(), 'dsh-home-'));
+  try {
+    await writeFile(join(home, 'video.json'), '{ è¿™ä¸æ˜¯ json');
+    assert.equal(mediaDir({ DSH_HOME: home }), join(tmpdir(), 'dsh-video-storyboard', 'media'));
+  } finally {
+    await rm(home, { recursive: true, force: true });
+  }
+});
+
+/* ---------------------------------------------------------------- å‘ç° */
+
+test('discoverYtdlp: å…¨éƒ½æ²¡æœ‰æ—¶æŠ›å¸¦å®‰è£…æŒ‡å¼•çš„é”™', async () => {
+  await assert.rejects(
+    () => discoverYtdlp({ env: { PATH: join(tmpdir(), 'definitely-empty-dir') }, run: async () => { throw new Error('nope'); } }),
+    (error) => {
+      assert.equal(error.code, 'YTDLP_MISSING');
+      assert.match(error.message, /pip install --user -U yt-dlp/);
+      return true;
+    },
+  );
+});
+
+test('discoverYtdlp: æ–‡ä»¶å­˜åœ¨ä½†è·‘ä¸èµ·æ¥ä¸ç®—æ‰¾åˆ°ï¼ˆè­¦æƒ•æ®‹ç¼ºå®‰è£…ï¼‰', async () => {
+  const dir = await mkdtemp(join(tmpdir(), 'dsh-disc-'));
+  try {
+    const bin = join(dir, 'yt-dlp');
+    await writeFile(bin, 'not really an executable', 'utf8');
+    await assert.rejects(
+      () => discoverYtdlp({ env: { DSH_YTDLP_PATH: bin, PATH: dir }, run: async () => { throw new Error('bad'); } }),
+      /yt-dlp not found/,
+    );
+  } finally {
+    await rm(dir, { recursive: true, force: true });
+  }
+});
+
+test('fetchMedia: åŒ¿åä½†æºæœ¬æ¥å°±æœ‰ 1080p æ—¶ï¼Œä¸äº§ç”Ÿä»»ä½•å‘Šè­¦ï¼ˆDSH è¸©è¿‡çš„å‡è­¦æŠ¥ï¼‰', async () => {
+  const h = await makeHarness();
+  try {
+    const { source } = await fetchMedia('https://www.bilibili.com/video/BV1xx', {
+      ytdlp: h.ytdlp, env: h.env,           // æ•…æ„ä¸ç»™ cookies
+    });
+    assert.equal(source.auth, 'anonymous');
+    assert.equal(source.maxAvailable, 1080);
+    assert.equal(source.authWarning, undefined, 'åŒ¿åå¤Ÿé«˜æ¸…å°±ä¸€ä¸ªå­—éƒ½ä¸è¯¥å¤šè¯´');
+    assert.equal(source.degraded, undefined);
+  } finally {
+    await h.cleanup();
+  }
+});
+
+test('fetchMedia: åŒ¿åä¸”æºåªåˆ° 360p æ—¶ï¼Œæ—¢æ ‡ degraded ä¹Ÿè¯´æ˜æ˜¯åŒ¿åæ‰€è‡´', async () => {
+  const h = await makeHarness();
+  try {
+    const fakeLow = join(h.root, 'fake-low.mjs');
+    await writeFile(fakeLow, FAKE_SOURCE.replace(
+      /\{ vcodec: 'avc1', height: (720|1080)[^}]*\},?\s*/g,
+      '',
+    ), 'utf8');
+    const { source } = await fetchMedia('https://example.com/v', {
+      ytdlp: { bin: process.execPath, prefix: [fakeLow] }, env: h.env,
+    });
+    assert.equal(source.maxAvailable, 360);
+    assert.deepEqual(source.degraded, ['source-max-360p']);
+    assert.match(source.authWarning, /anonymous/);
+  } finally {
+    await h.cleanup();
+  }
+});
+
+test('pickVideoFormat: ç«–å±æŒ‰çŸ­è¾¹é€‰ï¼Œä¸ä¼šè¢« height å¡æ‰ 1080x1920', () => {
+  // issue #9ï¼šç«–å±çš„ height æ˜¯é•¿è¾¹ï¼Œç”¨ height<=1080 ä¼šæŠŠ 1080x1920 æ’é™¤ã€é€€åˆ° 480x852
+  const formats = [
+    { vcodec: 'h264', width: 360, height: 640, tbr: 500 },
+    { vcodec: 'h264', width: 480, height: 852, tbr: 800 },
+    { vcodec: 'h264', width: 720, height: 1280, tbr: 1800 },
+    { vcodec: 'h264', width: 1080, height: 1920, tbr: 4000 },
+  ];
+  assert.equal(pickVideoFormat(formats, 1080).width, 1080, 'åº”é€‰åˆ° 1080x1920');
+  assert.equal(pickVideoFormat(formats, 480).width, 480);
+});
+
+test('explainYtdlpError: 567 è¦è¯´æ¸…æ˜¯ Cç«™é£æ§ï¼Œå¹¶ç»™å‡ºä¸¤æ¡å‡ºè·¯', () => {
+  const msg = explainYtdlpError('ERROR: unable to download video data: HTTP Error 567: ');
+  assert.match(msg, /risk control/, 'å¿…é¡»è¯´æ¸…è¿™ä¸æ˜¯æ’ä»¶çš„é”…');
+  assert.match(msg, /cookies/i, 'ç»™ cookies è¿™æ¡è·¯');
+  assert.match(msg, /local path/i, 'ç»™æœ¬åœ°æ–‡ä»¶è¿™æ¡è·¯');
+});
+
+test('explainYtdlpError: 412 æ˜¯é™æµï¼Œä¸æ˜¯ç™»å½•é—®é¢˜', () => {
+  const msg = explainYtdlpError('ERROR: HTTP Error 412: Precondition Failed');
+  assert.match(msg, /rate-limited/);
+  assert.doesNotMatch(msg, /567/);
+});
+
+/* ---------------------------------------------------------------- éŸ³è½¨ç¼ºå¤±çš„åˆ¤æ®ï¼ˆ#43ï¼‰ */
+
+test('audioEvidence: æ—è¾¹ç•™ç€ video.<id>.m4a å°±æ˜¯åˆæµæ²¡è·‘ï¼ˆä¸ä¾èµ– formats é‡Œçš„ acodecï¼‰', async () => {
+  const dir = await mkdtemp(join(tmpdir(), 'dsh-audio-'));
+  try {
+    await writeFile(join(dir, 'video.mp4'), Buffer.alloc(16));
+    await writeFile(join(dir, 'video.f30280.m4a'), Buffer.alloc(16));
+    const ev = await audioEvidence(dir, { localHasAudio: false });
+    assert.equal(ev.audioMissing, true);
+    assert.equal(ev.reason, 'unmerged-dash');
+    assert.deepEqual(ev.companionAudio, ['video.f30280.m4a']);
+  } finally { await rm(dir, { recursive: true, force: true }); }
+});
+
+test('audioEvidence: æˆå“æœ‰å£°å°±é—­å˜´ï¼ˆæ®‹ç•™éŸ³è½¨æ–‡ä»¶ä¸ç®—è¯æ®ï¼‰', async () => {
+  const dir = await mkdtemp(join(tmpdir(), 'dsh-audio-'));
+  try {
+    await writeFile(join(dir, 'video.mp4'), Buffer.alloc(16));
+    await writeFile(join(dir, 'video.f30280.m4a'), Buffer.alloc(16));
+    const ev = await audioEvidence(dir, { localHasAudio: true });
+    assert.equal(ev.audioMissing, false);
+    assert.equal(ev.reason, null);
+  } finally { await rm(dir, { recursive: true, force: true }); }
+});
+
+test('audioEvidence: æºç«™è¯´æœ‰éŸ³è½¨ä½†æ²¡ç•™ä¸‹æ–‡ä»¶ â†’ silent-copyï¼ˆè¯¥æ¢ cookies/æ¢æºï¼‰', async () => {
+  const dir = await mkdtemp(join(tmpdir(), 'dsh-audio-'));
+  try {
+    await writeFile(join(dir, 'video.mp4'), Buffer.alloc(16));
+    const ev = await audioEvidence(dir, { localHasAudio: false, sourceHasAudio: true });
+    assert.equal(ev.audioMissing, true);
+    assert.equal(ev.reason, 'silent-copy');
+  } finally { await rm(dir, { recursive: true, force: true }); }
+});
+
+test('audioEvidence: æºæœ¬æ¥æ²¡å£°éŸ³æ—¶ä¸è¦æŠ¥"ä¸¢éŸ³"', async () => {
+  const dir = await mkdtemp(join(tmpdir(), 'dsh-audio-'));
+  try {
+    await writeFile(join(dir, 'video.mp4'), Buffer.alloc(16));
+    const ev = await audioEvidence(dir, { localHasAudio: false, sourceHasAudio: false });
+    assert.equal(ev.audioMissing, false);
+  } finally { await rm(dir, { recursive: true, force: true }); }
+});
+
+test('fetchMedia: å‘½ä¸­è€ç¼“å­˜ä¹Ÿè¦è®¤å‡º"éŸ³è½¨æ²¡åˆè¿›å»"ï¼ˆ#43 çš„ç°è±¡ï¼‰', async () => {
+  const h = await makeHarness();
+  try {
+    // é€ ä¸€ä»½"ä¸Šä¸ªç‰ˆæœ¬ç•™ä¸‹çš„åç¼“å­˜"ï¼švideo.mp4 æ²¡å£°éŸ³ + æ—è¾¹ä¸€æ¡ m4a + meta é‡Œæ²¡æœ‰ audioMissing
+    const url = 'https://www.bilibili.com/video/BV1stale';
+    const dir = join(h.media, mediaKey(normalizeUrl(url), 360));
+    await mkdir(dir, { recursive: true });
+    await writeFile(join(dir, 'video.mp4'), Buffer.alloc(2048, 7));
+    await writeFile(join(dir, 'video.f30280.m4a'), Buffer.alloc(2048, 7));
+    await writeFile(join(dir, 'meta.json'), JSON.stringify({
+      kind: 'url', url, bytes: 2048, scanHeight: 360, maxAvailable: 1080,
+      availableHeights: [360, 720, 1080], zoomTarget: 1080, title: 'stale', duration: 60,
+      auth: 'cookies', cached: false,
+    }), 'utf8');
+
+    const r = await fetchMedia(url, { ytdlp: h.ytdlp, env: h.env, cookies: h.cookies });
+    assert.equal(r.source.cached, true, 'æ–‡ä»¶åœ¨ï¼Œåº”è¯¥èµ°å‘½ä¸­');
+    assert.equal(r.source.audioMissing, true, 'ä¸èƒ½å› ä¸º meta é‡Œæ²¡å†™å°±æŠ¥æˆ"è¿™ç‰‡å­æ²¡å£°éŸ³"');
+    assert.equal(r.source.audioMissingReason, 'unmerged-dash');
+  } finally {
+    await h.cleanup();
+  }
+});
+
+/* ---------------------------------------------------------------- è‡ªå·±åˆæµè¡¥éŸ³è½¨ï¼ˆ#43 æ ¹å› ï¼‰ */
+
+const hasFfmpeg = (() => {
+  try { execFileSync(DEFAULT_FFMPEG, ['-version'], { stdio: 'ignore' }); return true; } catch { return false; }
+})();
+
+test('fetchMedia: yt-dlp åªç•™äº†è§†é¢‘è½¨æ—¶ï¼Œç”¨æ—è¾¹çš„ m4a è‡ªå·±åˆæµè¡¥å›æ¥', { skip: !hasFfmpeg }, async () => {
+  const h = await makeHarness();
+  try {
+    const url = 'https://www.bilibili.com/video/BV1split';
+    const dir = join(h.media, mediaKey(normalizeUrl(url), 360));
+    await mkdir(dir, { recursive: true });
+    // çœŸçš„é€ ä¸€å¯¹"åˆ†ç¦»çš„ DASH æµ"ï¼šä¸€æ¡çº¯ç”»é¢çš„ mp4 + ä¸€æ¡çº¯éŸ³é¢‘çš„ m4a
+    execFileSync(DEFAULT_FFMPEG, ['-y', '-v', 'error', '-f', 'lavfi', '-i', 'testsrc2=s=64x36:r=10:d=1',
+      '-an', '-c:v', 'libx264', '-pix_fmt', 'yuv420p', join(dir, 'video.mp4')]);
+    execFileSync(DEFAULT_FFMPEG, ['-y', '-v', 'error', '-f', 'lavfi', '-i', 'sine=frequency=440:duration=1',
+      '-c:a', 'aac', join(dir, 'video.f30280.m4a')]);
+    await writeFile(join(dir, 'meta.json'), JSON.stringify({
+      kind: 'url', url, bytes: 1, scanHeight: 360, maxAvailable: 1080,
+      availableHeights: [360], zoomTarget: 360, title: 'split', duration: 1, auth: 'cookies', cached: false,
+    }), 'utf8');
+
+    const r = await fetchMedia(url, { ytdlp: h.ytdlp, env: h.env, cookies: h.cookies });
+    assert.equal(r.source.cached, true);
+    assert.equal(r.source.audioMerged, true, 'åº”è¯¥è‡ªå·±åˆæµè¡¥å›æ¥ï¼Œè€Œä¸æ˜¯æŠ¥"è¿™ç‰‡å­æ²¡å£°éŸ³"');
+    assert.equal(r.source.audioMissing, undefined);
+    const after = await probeVideo(r.path);
+    assert.equal(after.hasAudio, true, 'è¡¥å®Œä¹‹åæˆå“å¿…é¡»æœ‰éŸ³è½¨');
+    // åˆå®ŒæŠŠå˜æˆå­¤å„¿çš„éŸ³è½¨æ–‡ä»¶æ¸…æ‰ï¼Œé¿å…ä¸‹æ¬¡åˆ"çœ‹åˆ° m4a å°±ä»¥ä¸ºæ²¡åˆä¸Š"
+    assert.equal((await readdir(dir)).includes('video.f30280.m4a'), false);
+  } finally {
+    await h.cleanup();
+  }
+});
+
+test('fetchMedia: reuseCached å¤ç”¨åŒä¸€é“¾æ¥çš„åˆ«çš„æ¸…æ™°åº¦å‰¯æœ¬ï¼Œä¸ºå…œåº•æ–‡ä»¶é‡ä¸‹æ˜¯ 503 çš„æ ¹å› ', async () => {
+  const h = await makeHarness();
+  try {
+    const url = 'https://www.bilibili.com/video/BV1reuse';
+    // åˆ†é•œå£å¾„å­˜ä¸€ä»½ 720 â€”â€” è¿™æ­£æ˜¯"æ‰«æå‰¯æœ¬å·²ç»åœ¨ç¼“å­˜é‡Œ"çš„é‚£ç§ç°åœº
+    const board = await fetchMedia(url, {
+      scanHeight: 720, ytdlp: h.ytdlp, env: h.env, cookies: h.cookies,
+    });
+    assert.equal(board.source.scanHeight, 720);
+
+    // ä¸€ä¸ª**ä¸€å®šä¼šå¤±è´¥**çš„ yt-dlpï¼šåªè¦ç½‘ç»œè¢«ç¢°ä¸€ä¸‹å°± HTTP 503ï¼Œå’Œå®æŠ¥çš„ç°åœºä¸€è‡´
+    const fail = join(h.root, 'fail-ytdlp.mjs');
+    await writeFile(fail, [
+      "console.error('ERROR: [download] Got error: HTTP Error 503: Service Unavailable');",
+      'process.exit(1);',
+    ].join('\n'), 'utf8');
+    const failYtdlp = { bin: process.execPath, prefix: [fail] };
+
+    // zoom å£å¾„æ˜¯ 360ï¼Œé”®å¿…ç„¶å¯¹ä¸ä¸Š 720 çš„ç›®å½• â€”â€” ä¸å¼€ reuseCached å°±å¾—é‡ä¸‹ï¼ˆè¿™é‡Œä¼š 503ï¼‰
+    await assert.rejects(
+      () => fetchMedia(url, { scanHeight: 360, ytdlp: failYtdlp, env: h.env, cookies: h.cookies }),
+      /HTTP 503/,
+      'ä¸å¼€ reuseCached æ—¶å¿…é¡»ç…§æ—§èµ°ç½‘ç»œï¼ˆåˆ†é•œçš„æ¸…æ™°åº¦ä¸èƒ½è¢«æ‚„æ‚„æ¢æ‰ï¼‰',
+    );
+
+    const zoom = await fetchMedia(url, {
+      scanHeight: 360, reuseCached: true, ytdlp: failYtdlp, env: h.env, cookies: h.cookies,
+    });
+    assert.equal(zoom.path, board.path, 'è¦å¤ç”¨éš”å£é‚£ä»½å‰¯æœ¬ï¼Œè·¯å¾„å¿…é¡»å’Œåˆ†é•œé‚£æ¬¡å®Œå…¨ä¸€è‡´');
+    assert.equal(zoom.source.cached, true);
+    assert.equal(zoom.source.scanHeight, 720, 'æ¸…å•è¦ç…§å®è¯´æœ¬åœ°å‰¯æœ¬æ˜¯ 720pï¼Œä¸èƒ½è°æŠ¥ 360');
+    assert.equal(zoom.source.maxAvailable, 1080, 'meta é‡Œçš„æºä¿¡æ¯è¦è·Ÿç€ä¸€èµ·å¸¦å›æ¥');
+
+    // ä¸€æ¡ä»æ²¡ç¼“å­˜è¿‡çš„é“¾æ¥ä¸äº«å—è¿™ä¸ªå¾…é‡ï¼šæ²¡æœ‰å‰¯æœ¬å°±åªèƒ½è€å®æŠ¥é”™ï¼Œä¸è®¸é™é»˜é™çº§
+    await assert.rejects(
+      () => fetchMedia('https://www.bilibili.com/video/BV1nobody', {
+        scanHeight: 360, reuseCached: true, ytdlp: failYtdlp, env: h.env, cookies: h.cookies,
+      }),
+      /HTTP 503/,
+    );
+  } finally {
+    await h.cleanup();
+  }
+});

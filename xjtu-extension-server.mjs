@@ -1,0 +1,682 @@
+#!/usr/bin/env node
+/** Local HTTP bridge for the MV3 extension. It never accepts credentials. */
+import { createServer } from 'node:http';
+import { mkdir, readFile, writeFile, stat, readdir, realpath } from 'node:fs/promises';
+import { createReadStream } from 'node:fs';
+import { resolve, relative, isAbsolute, sep, dirname, basename } from 'node:path';
+import { validateSampling } from '../src/course/sampling.js';
+import { commitFile } from '../src/course/file-commit.js';
+import { randomUUID } from 'node:crypto';
+import { spawn, spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+import { mergeableCourseLessons } from '../src/course/course-manifest.js';
+import { normalizeParallel } from '../src/course/parallel.js';
+import { selectionMode } from '../src/course/lesson-selection.js';
+import { buildCourseIndex, generateSummaryArtifacts, normalizeSummaryConfig, writeSummaryPdf } from '../src/course/course-summary.js';
+import { addReviewPages, createReviewManifest, excludeReviewPages, loadReviewManifest, reorderReviewPages, restoreReviewPages, saveReviewManifest, selectReviewExport, setReviewExportSelection } from '../src/course/review-manifest.js';
+
+const ROOT = resolve(fileURLToPath(new URL('..', import.meta.url)));
+const args = process.argv.slice(2);
+const value = (flag, fallback) => { const i = args.indexOf(flag); return i >= 0 && args[i + 1] ? args[i + 1] : fallback; };
+const port = Number(value('--port', 8765));
+const cdpPort = Number(value('--cdp-port', 9333));
+const outRoot = resolve(value('--out', './xjtu-course-output'));
+const cacheRoot = resolve(value('--cache', './xjtu-course-cache'));
+const jobsPath = resolve(value('--jobs', resolve(outRoot, 'jobs.json')));
+const jobs = new Map();
+const summarySecrets = new Map();
+const runtimeLayout = 'portable-v1';
+// Bump this when the detached backend protocol or bundled runtime changes.
+// The desktop client uses it to avoid silently reusing an older server that
+// happens to share the same port and output directory.
+const serviceRevision = '2026-11-16-r3';
+function dependency(name, args) {
+  const probeArgs = args ?? (/(?:ffmpeg|ffprobe)(?:\.exe)?$/i.test(name) ? ['-version'] : ['--version']);
+  const result = spawnSync(name, probeArgs, { stdio: 'ignore', windowsHide: true });
+  return result.status === 0;
+}
+const dependencies = { node: true, python: dependency(process.env.PYTHON || 'python'), ffmpeg: dependency(process.env.FFMPEG || 'ffmpeg'), ffprobe: dependency(process.env.FFPROBE || 'ffprobe') };
+
+let persistQueue = Promise.resolve();
+async function persistJobs() {
+  const data = JSON.stringify({ version: 1, jobs: [...jobs.values()].map(({ pid, child, summaryKey, ...job }) => ({
+    ...job,
+    summaries: Array.isArray(job.summaries) ? job.summaries.map(({ apiKey, ...summary }) => summary) : job.summaries,
+  })) }, null, 2);
+  persistQueue = persistQueue.catch(() => {}).then(async () => {
+    const temporary = `${jobsPath}.tmp`;
+    await writeFile(temporary, data, 'utf8');
+    await commitFile(temporary, jobsPath);
+  });
+  return persistQueue;
+}
+async function restoreJobs() {
+  let recovered = false;
+  try {
+    const data = JSON.parse(await readFile(jobsPath, 'utf8'));
+    for (const job of data.jobs ?? []) {
+      // A service restart ends the old child process, but the batch runner is
+      // resumable from its persisted lesson state. Requeue those jobs so a
+      // desktop restart continues work without requiring a manual retry.
+      if (job.status === 'running' || job.status === 'queued') {
+        job.recoveredFrom = job.status;
+        job.recoveredAt = new Date().toISOString();
+        job.status = 'queued';
+        recovered = true;
+      }
+      if (Array.isArray(job.summaries)) {
+        for (const summary of job.summaries) {
+          if (summary.status === 'running' || summary.status === 'queued') {
+            summary.status = 'failed';
+            summary.error = '后台服务重启，课程笔记任务已停止；可点击重试';
+            summary.failedAt = new Date().toISOString();
+          }
+        }
+      }
+      jobs.set(job.id, job);
+    }
+  } catch { /* first launch */ }
+  return recovered;
+}
+async function preferredLessonOutputs() {
+  const managed = new Set();
+  const selected = new Map();
+  const published = new Map();
+  const publishedCourses = new Set();
+  try {
+    const state = JSON.parse(await readFile(resolve(outRoot, 'batch-state.json'), 'utf8'));
+    for (const [stateKey, lesson] of Object.entries(state.lessons || {})) {
+      if (!lesson.courseId || !lesson.lessonId || !lesson.out) continue;
+      managed.add(String(lesson.courseId));
+      if (lesson.status !== 'completed') continue;
+      const key = `${lesson.courseId}/${lesson.lessonId}`;
+      const changed = Date.parse(lesson.completedAt || lesson.lastStartedAt || lesson.createdAt || '') || 0;
+      const priority = stateKey.split('/').length > 2 ? 1 : 0;
+      const previous = selected.get(key);
+      if (!previous || changed > previous.changed || (changed === previous.changed && priority >= previous.priority)) selected.set(key, { out: lesson.out, changed, priority });
+    }
+  } catch { /* standalone PDF folders have no batch state */ }
+  try {
+    const manifest = JSON.parse(await readFile(resolve(outRoot, 'published-courses.json'), 'utf8'));
+    for (const course of manifest.courses || []) {
+      if (course.status !== 'verified' || !course.lessons?.length || course.lessons.length !== course.expectedLessons || new Set(course.lessons.map((lesson) => lesson.lessonId)).size !== course.lessons.length) continue;
+      const entries = [...course.lessons.map((lesson) => ({ ...lesson, kind: 'lesson' })), { path: course.mergedPath, displayName: `${course.title || '课程'}_整门课程.pdf`, kind: 'course' }];
+      if (!(await Promise.all(entries.map((entry) => stat(resolve(outRoot, entry.path)).then((file) => file.isFile() && file.size > 0, () => false)))).every(Boolean)) continue;
+      publishedCourses.add(String(course.courseId));
+      for (const entry of entries) published.set(resolve(outRoot, entry.path), entry);
+    }
+  } catch { /* no verified course has been published yet */ }
+  return { managed, paths: new Set([...selected.values()].map((item) => resolve(item.out, 'course.pdf'))), published, publishedCourses };
+}
+async function pdfFiles(dir = outRoot, prefix = '', selection = null) {
+  selection ||= await preferredLessonOutputs();
+  const entries = await readdir(dir, { withFileTypes: true }).catch(() => []);
+  const result = [];
+  for (const entry of entries) {
+    const rel = prefix ? `${prefix}/${entry.name}` : entry.name;
+    if (entry.isDirectory()) result.push(...await pdfFiles(resolve(dir, entry.name), rel, selection));
+    else if (/\.pdf$/i.test(entry.name) && !/^slides\.pdf$/i.test(entry.name)) {
+      const segments = rel.split('/');
+      const publication = selection.published.get(resolve(dir, entry.name));
+      if (selection.publishedCourses.has(segments[0]) && !publication) continue;
+      if (!publication && /^course\.pdf$/i.test(entry.name) && selection.managed.has(segments[0]) && !selection.paths.has(resolve(dir, entry.name))) continue;
+      const ancestors = segments.slice(0, -1);
+      const lessonSegment = ancestors.find((segment) => /^\d{2,}-/.test(segment)) || ancestors.at(-1);
+      const lessonTitle = lessonSegment?.replace(/^\d{2,}-/, '').trim();
+      const isCourseSummary = publication?.kind === 'course' || /^course-all\.pdf$/i.test(entry.name);
+      const isLessonFinal = publication?.kind === 'lesson' || /^course\.pdf$/i.test(entry.name);
+      const displayName = publication?.displayName || (isCourseSummary ? '课程汇总.pdf' : isLessonFinal ? `${lessonTitle || '课次最终'}.pdf` : entry.name);
+      result.push({ path: rel, name: entry.name, displayName, kind: isCourseSummary ? 'course' : isLessonFinal ? 'lesson' : 'other', absolutePath: resolve(dir, entry.name), url: `http://127.0.0.1:${port}/v1/files/${encodeURIComponent(rel)}` });
+    }
+  }
+  return result;
+}
+const lessonStagePercent = { scan: 5, open: 12, capture: 28, download: 45, frames: 62, ocr: 78, pdf: 90, audit: 98 };
+function lessonPercent(lesson) {
+  if (lesson.status === 'completed') return 100;
+  if (lesson.status === 'skipped') return 100;
+  const stages = lesson.stages ?? {};
+  const completed = Object.entries(lessonStagePercent).filter(([stage]) => stages[stage] === 'completed').map(([, value]) => value);
+  const running = Object.entries(lessonStagePercent).find(([stage]) => stages[stage] === 'running');
+  return running ? running[1] : Math.max(0, ...completed);
+}
+function normalizeJobLessons(job) {
+  if (!Array.isArray(job.lessons)) return job;
+  job.lessons = job.lessons.map((lesson) => {
+    if (lesson.status === 'failed') return lesson;
+    const { error, ...clean } = lesson;
+    return clean;
+  });
+  const failed = job.lessons.filter((lesson) => lesson.status === 'failed').length;
+  const completed = job.lessons.filter((lesson) => lesson.status === 'completed').length;
+  const skipped = job.lessons.filter((lesson) => lesson.status === 'skipped').length;
+  const processing = job.lessons.filter((lesson) => ['opening', 'capturing', 'downloading', 'processing', 'auditing'].includes(lesson.status)).length;
+  const waiting = job.lessons.filter((lesson) => ['discovered', 'pending'].includes(lesson.status)).length;
+  job.progress = { ...(job.progress || {}), total: job.lessons.length, completed, skipped, failed, processing, waiting, percent: job.lessons.length ? Math.round(job.lessons.reduce((sum, lesson) => sum + lessonPercent(lesson), 0) / job.lessons.length) : 0 };
+  if (job.status === 'completed' && completed !== job.lessons.length) {
+    job.status = 'failed';
+    job.error = job.error || `有 ${job.lessons.length - completed} 节课尚未完成，可重试课次`;
+  }
+  return job;
+}
+async function withLessonState(job, force = false) {
+  if (!force && !['queued', 'running'].includes(job.status) && job.lessons) return normalizeJobLessons(job);
+  try {
+    const state = JSON.parse(await readFile(resolve(job.outputRoot || outRoot, 'batch-state.json'), 'utf8'));
+    const selected = new Map();
+    for (const [key, lesson] of Object.entries(state.lessons ?? {})) {
+      if (String(lesson.courseId) !== String(job.request?.courseId) || (job.request?.lessonId && String(lesson.lessonId) !== String(job.request.lessonId)) || !Object.entries(job.request?.sampling || {}).every(([name, value]) => Number(lesson.sampling?.[name]) === Number(value))) continue;
+      const id = String(lesson.lessonId);
+      const previous = selected.get(id);
+      const priority = key.split('/').length > 2 ? 1 : 0;
+      const changed = Date.parse(lesson.lastStartedAt || lesson.completedAt || lesson.createdAt || '') || 0;
+      if (!previous || priority > previous.priority || (priority === previous.priority && changed >= previous.changed)) selected.set(id, { lesson, priority, changed });
+    }
+    const lessons = [...selected.values()].map((entry) => entry.lesson).sort((a, b) => String(a.title).localeCompare(String(b.title)));
+    job.lessons = lessons.map((lesson) => ({ courseId: lesson.courseId, lessonId: lesson.lessonId, title: lesson.title, status: lesson.status, stages: lesson.stages, stageTimes: lesson.stageTimes, createdAt: lesson.createdAt, completedAt: lesson.completedAt, failedAt: lesson.failedAt, skippedAt: lesson.skippedAt, skipReason: lesson.skipReason, percent: lessonPercent(lesson), out: lesson.out, videoPath: lesson.videoPath, videoBytes: lesson.videoBytes, downloadBytes: lesson.downloadBytes, downloadTotalBytes: lesson.downloadTotalBytes, ...(lesson.mediaManifest ? { mediaManifest: lesson.mediaManifest } : {}), ...(lesson.mediaCandidates ? { mediaCandidates: lesson.mediaCandidates } : {}), ...(lesson.audio ? { audio: lesson.audio } : {}), ...(lesson.audioPath ? { audioPath: lesson.audioPath } : {}), ...(lesson.storyboardManifest ? { storyboardManifest: lesson.storyboardManifest } : {}), ...(lesson.storyboard ? { storyboard: lesson.storyboard } : {}), ...(lesson.status === 'failed' && lesson.error ? { error: lesson.error } : {}), sampling: lesson.sampling }));
+    job.progress = { ...(job.progress || {}), total: lessons.length, completed: lessons.filter((x) => x.status === 'completed').length, failed: lessons.filter((x) => x.status === 'failed').length, processing: lessons.filter((x) => ['opening','capturing','downloading','processing','auditing'].includes(x.status)).length, waiting: lessons.filter((x) => ['discovered','pending'].includes(x.status)).length, percent: lessons.length ? Math.round(lessons.reduce((sum, lesson) => sum + lessonPercent(lesson), 0) / lessons.length) : 0 };
+    normalizeJobLessons(job);
+  } catch { /* state file appears after batch initialization */ }
+  return job;
+}
+
+function json(res, status, body) {
+  res.writeHead(status, { 'content-type': 'application/json; charset=utf-8' });
+  res.end(JSON.stringify(body));
+}
+function runCommand(command, argv) {
+  return new Promise((resolveRun, rejectRun) => {
+    const child = spawn(command, argv, { cwd: ROOT, windowsHide: true, stdio: ['ignore', 'pipe', 'pipe'], env: process.env });
+    let stderr = '';
+    child.stderr.on('data', (chunk) => { stderr += String(chunk); });
+    child.on('error', rejectRun);
+    child.on('close', (code) => code === 0 ? resolveRun() : rejectRun(new Error(`${command} exited ${code}: ${stderr.slice(-1200)}`)));
+  });
+}
+function stateLessonEntry(state, job, lessonId) {
+  const selected = [];
+  for (const [key, lesson] of Object.entries(state.lessons || {})) {
+    if (String(lesson.courseId) !== String(job.request?.courseId) || String(lesson.lessonId) !== String(lessonId)) continue;
+    if (!Object.entries(job.request?.sampling || {}).every(([name, value]) => Number(lesson.sampling?.[name]) === Number(value))) continue;
+    selected.push({ key, lesson, priority: key.split('/').length > 2 ? 1 : 0, changed: Date.parse(lesson.lastStartedAt || lesson.completedAt || lesson.createdAt || '') || 0 });
+  }
+  selected.sort((a, b) => b.priority - a.priority || b.changed - a.changed);
+  return selected[0] || null;
+}
+async function updateLessonDecision(job, lessonId, decision) {
+  const statePath = resolve(job.outputRoot || outRoot, 'batch-state.json');
+  const state = JSON.parse(await readFile(statePath, 'utf8'));
+  const entry = stateLessonEntry(state, job, lessonId);
+  if (!entry) throw new Error('找不到对应课次状态');
+  if (decision === 'skipped') {
+    if (entry.lesson.status !== 'failed') throw new Error('只有失败课次可以跳过');
+    entry.lesson.status = 'skipped';
+    entry.lesson.skippedAt = new Date().toISOString();
+    entry.lesson.skipReason = '用户选择跳过';
+  } else {
+    if (entry.lesson.status !== 'skipped') throw new Error('该课次当前没有被跳过');
+    entry.lesson.status = 'failed';
+    delete entry.lesson.skippedAt;
+    delete entry.lesson.skipReason;
+  }
+  const temporary = `${statePath}.tmp`;
+  await writeFile(temporary, JSON.stringify(state, null, 2), 'utf8');
+  await commitFile(temporary, statePath);
+  await withLessonState(job, true);
+  await persistJobs();
+  return job;
+}
+async function mergeCourseJob(job) {
+  const statePath = resolve(job.outputRoot || outRoot, 'batch-state.json');
+  const state = JSON.parse(await readFile(statePath, 'utf8'));
+  const cid = String(job.request?.courseId || '');
+  const roster = state.courses?.[cid]?.lessons;
+  const keyFor = (lessonId) => {
+    const entry = stateLessonEntry(state, job, lessonId);
+    return entry?.key || `${cid}/${lessonId}`;
+  };
+  const selected = mergeableCourseLessons(roster, state.lessons || {}, keyFor, { allowSkipped: true });
+  const outputs = selected.completed.map((lesson) => resolve(lesson.out));
+  const courseRoot = dirname(outputs[0]);
+  if (outputs.some((output) => dirname(output) !== courseRoot)) throw new Error('已完成课次的输出目录不一致，无法合并');
+  if (!insideOutputRoot(courseRoot)) throw new Error('合并目录不在当前输出目录内');
+  const merged = resolve(courseRoot, 'course-all.pdf');
+  const manifest = resolve(courseRoot, 'merge-lessons.json');
+  await mkdir(courseRoot, { recursive: true });
+  await writeFile(manifest, JSON.stringify(outputs), 'utf8');
+  await runCommand(process.env.PYTHON || 'python', [resolve(ROOT, 'src/course/merge_course.py'), courseRoot, merged, '--lessons-json', manifest]);
+  const result = { mergedPath: merged, completed: selected.completed.map((lesson) => String(lesson.lessonId)), skipped: selected.skipped.map((lesson) => String(lesson.lessonId)) };
+  job.partialMerge = result;
+  job.status = result.skipped.length ? 'partial' : 'completed';
+  job.error = undefined;
+  await withLessonState(job, true);
+  await persistJobs();
+  return result;
+}
+
+function summaryConfig(value = {}) {
+  const config = normalizeSummaryConfig(value);
+  return { ...config, endpoint: config.endpoint || '' };
+}
+
+function completedLessonRecords(job, lessonIds = null) {
+  const wanted = lessonIds == null ? null : new Set(lessonIds.map(String));
+  return (job.lessons || [])
+    .filter((lesson) => lesson.status === 'completed' && lesson.out && (!wanted || wanted.has(String(lesson.lessonId))))
+    .map((lesson) => ({ lessonId: String(lesson.lessonId), title: lesson.title || `课次-${lesson.lessonId}`, out: resolve(lesson.out), courseFile: resolve(lesson.out, 'course.json') }));
+}
+
+async function ensureReviewManifest(lesson) {
+  if (!lesson?.out) throw new Error('课次没有输出目录');
+  const output = resolve(lesson.out);
+  if (!insideOutputRoot(output)) throw new Error('校对目录不在当前输出目录内');
+  const target = resolve(output, 'review-manifest.json');
+  try { return { path: target, manifest: await loadReviewManifest(target) }; } catch {
+    const courseFile = resolve(output, 'course.json');
+    const course = JSON.parse(await readFile(courseFile, 'utf8'));
+    const manifest = createReviewManifest(course, { courseId: lesson.courseId, title: lesson.title, source: course.source });
+    await saveReviewManifest(target, manifest);
+    return { path: target, manifest };
+  }
+}
+
+async function startSummaryJob(job, request) {
+  await withLessonState(job, true);
+  if (['running', 'queued'].includes(job.status)) throw new Error('任务仍在处理中，完成后再生成课程笔记');
+  const scope = ['lesson', 'selected', 'course'].includes(String(request.scope)) ? String(request.scope) : 'selected';
+  const requestedIds = request.lessonIds == null ? null : (Array.isArray(request.lessonIds) ? request.lessonIds : String(request.lessonIds).split(','));
+  const ids = scope === 'lesson' ? requestedIds?.slice(0, 1) : requestedIds;
+  const records = completedLessonRecords(job, ids);
+  if (!records.length) throw new Error('没有可用于总结的已完成课次，请先完成或跳过失败课次');
+  const config = summaryConfig(request.config || {});
+  const id = randomUUID();
+  const record = { id, scope, status: 'queued', createdAt: new Date().toISOString(), lessonIds: records.map((item) => item.lessonId), config: { ...config, apiKeyConfigured: Boolean(request.apiKey) }, lessons: [], files: [] };
+  job.summaries = Array.isArray(job.summaries) ? job.summaries : [];
+  job.summaries.push(record);
+  summarySecrets.set(id, String(request.apiKey || ''));
+  await persistJobs();
+  void runSummaryJob(job, record, records, config, String(request.apiKey || ''));
+  return record;
+}
+
+async function runSummaryJob(job, record, records, config, apiKey) {
+  record.status = 'running';
+  record.startedAt = new Date().toISOString();
+  record.progress = { phase: 'running', totalLessons: records.length, completedLessons: 0, currentLessonId: null, currentLessonTitle: null, chapter: null, chapterIndex: 0, chapterCount: 0, chunkIndex: 0, chunkCount: 0 };
+  await persistJobs();
+  try {
+    for (const item of records) {
+      if (!insideOutputRoot(resolve(item.out)) || !insideOutputRoot(resolve(item.courseFile))) throw new Error('总结输入不在当前输出目录内');
+      const result = await generateSummaryArtifacts(item.courseFile, {
+        ...config,
+        apiKey,
+        outputDir: resolve(item.out, 'notes'),
+        onProgress: async (progress) => {
+          record.progress = {
+            ...(record.progress || {}),
+            ...progress,
+            currentLessonId: item.lessonId,
+            currentLessonTitle: item.title,
+          };
+          await persistJobs();
+        },
+      });
+      const lessonFiles = result.entries.flatMap((entry) => [entry.path, ...(entry.pdfPath ? [entry.pdfPath] : [])]);
+      record.lessons.push({ lessonId: item.lessonId, title: item.title, index: result.index, pdf: result.pdf, files: lessonFiles, configured: result.configured });
+      record.files.push(result.index, ...(result.pdf ? [result.pdf] : []), ...lessonFiles);
+      record.progress = { ...(record.progress || {}), phase: 'lesson-complete', completedLessons: (record.progress?.completedLessons || 0) + 1, currentLessonId: item.lessonId, currentLessonTitle: item.title };
+      await persistJobs();
+    }
+    if (record.scope !== 'lesson') {
+      const courseDir = resolve(dirname(records[0].out), 'course-notes');
+      await mkdir(courseDir, { recursive: true });
+      const courseIndex = resolve(courseDir, 'course-summary.md');
+      await writeFile(courseIndex, buildCourseIndex({
+        title: job.request?.page?.title || '课程笔记',
+        entries: record.lessons.map((lesson) => ({ title: lesson.title, path: lesson.index, pdfPath: lesson.pdf })),
+        baseDir: courseDir,
+      }), 'utf8');
+      record.files.push(courseIndex);
+      if (config.includePdf) {
+        const coursePdf = await writeSummaryPdf(courseIndex, resolve(courseDir, 'course-summary.pdf'), { title: job.request?.page?.title || '课程笔记' });
+        record.coursePdf = coursePdf;
+        record.files.push(coursePdf);
+      }
+    }
+    record.status = 'completed';
+    record.completedAt = new Date().toISOString();
+    record.progress = { ...(record.progress || {}), phase: 'completed', completedLessons: records.length, currentLessonId: null, currentLessonTitle: null };
+  } catch (error) {
+    record.status = 'failed';
+    record.error = error.message;
+    record.failedAt = new Date().toISOString();
+    record.progress = { ...(record.progress || {}), phase: 'failed' };
+  } finally {
+    summarySecrets.delete(record.id);
+    await persistJobs();
+  }
+}
+async function body(req) {
+  let raw = ''; for await (const chunk of req) { raw += chunk; if (Buffer.byteLength(raw) > 1_000_000) throw new Error('request body too large'); }
+  try { return raw ? JSON.parse(raw) : {}; } catch { throw new Error('invalid JSON body'); }
+}
+const sampling = validateSampling;
+function normalizeVideoTrack(value) {
+  const track = String(value ?? '2').toLowerCase();
+  if (!['auto', '0', '1', '2'].includes(track)) throw new Error('视频轨道必须选择自动、0、1 或 2');
+  return track;
+}
+function normalizeProcessingStrategy(value) {
+  const strategy = String(value ?? 'legacy').toLowerCase();
+  if (!['legacy', 'storyboard'].includes(strategy)) throw new Error('处理策略必须选择传统采样或 storyboard 分镜');
+  return strategy;
+}
+function normalizeRoi(value) {
+  const raw = String(value ?? '').trim();
+  if (!raw) return '';
+  const values = raw.split(',').map(Number);
+  if (values.length !== 8 || values.some((item) => !Number.isFinite(item) || item < 0 || item > 1)) throw new Error('ROI 必须是 8 个 0～1 之间的坐标');
+  return values.map((item) => Number(item.toFixed(6))).join(',');
+}
+function normalizeSelectedIds(value) {
+  if (value == null || value === '') return null;
+  const ids = Array.isArray(value) ? value : String(value).split(',').map((item) => item.trim()).filter(Boolean);
+  if (!ids.length) throw new Error('至少选择一节课');
+  if (ids.some((id) => !/^\d+$/.test(String(id)))) throw new Error('选择的课次编号无效');
+  return [...new Set(ids.map(String))];
+}
+function requestPage(request) {
+  if (request.page) return request.page;
+  const courseId = String(request.courseId ?? '');
+  const lessonId = request.lessonId == null ? null : String(request.lessonId);
+  return {
+    kind: request.mode === 'activity' ? 'activity' : 'lessons',
+    courseId,
+    lessonId,
+    title: request.title || (lessonId ? `课次-${lessonId}` : `课程-${courseId}`),
+    url: request.mode === 'activity'
+      ? `https://lms.xjtu.edu.cn/course/${courseId}/learning-activity#/${lessonId}`
+      : `https://lms.xjtu.edu.cn/course/${courseId}/lesson#/`,
+  };
+}
+function argsForJob(request, roots = {}) {
+  const page = requestPage(request);
+  const cid = String(page.courseId ?? '');
+  if (!/^\d+$/.test(cid)) throw new Error('page.courseId is required');
+  const sourceUrl = new URL(String(page.url));
+  if (sourceUrl.origin !== 'https://lms.xjtu.edu.cn') throw new Error('只允许学校 LMS 课程页面');
+  const s = sampling(request.sampling);
+  const videoTrack = normalizeVideoTrack(request.videoTrack);
+  const strategy = normalizeProcessingStrategy(request.strategy);
+  const reviewMode = selectionMode(request.reviewMode);
+  const selectedLessonIds = normalizeSelectedIds(request.selectedLessonIds);
+  const roi = normalizeRoi(request.roi);
+  const parallel = normalizeParallel(request.parallel ?? 2);
+  const argv = ['bin/xjtu-course-batch.mjs', '--port', String(cdpPort), '--course', cid,
+    '--out', roots.outputRoot || outRoot, '--cache', roots.cacheRoot || cacheRoot, '--interval', String(s.interval), '--threshold', String(s.threshold),
+    '--version-visual', String(s.versionVisual), '--version-text', String(s.versionText), '--parallel', String(parallel),
+    '--slide-visual', String(s.slideVisual), '--slide-text', String(s.slideText),
+    '--max-retries', '3', '--track', videoTrack, '--strategy', strategy, '--review-mode', reviewMode,
+    ...(selectedLessonIds ? ['--lesson-ids', selectedLessonIds.join(',')] : []), ...(roi ? ['--roi', roi] : [])];
+  if (request.mode === 'activity') {
+    if (!/^\d+$/.test(String(page.lessonId ?? ''))) throw new Error('page.lessonId is required for an activity');
+  } else if (request.mode !== 'course') throw new Error('mode must be course or activity');
+  if (request.mode === 'course' && !request.allPages) throw new Error('course tasks require allPages');
+  if (request.allPages && request.mode === 'activity') throw new Error('activity tasks cannot scan all pages');
+  if (request.mode === 'course' && (page.kind !== 'lessons' || !new RegExp(`^/course/${cid}/lesson/?$`).test(sourceUrl.pathname))) throw new Error('请从所选课程的录播教材页面启动整门课程任务');
+  if (request.mode === 'activity' && (page.kind !== 'activity' || !new RegExp(`^/course/${cid}/learning-activity/?$`).test(sourceUrl.pathname) || sourceUrl.hash !== `#/${page.lessonId}`)) throw new Error('请从所选课次的播放页面启动单节任务');
+  if (request.allPages) argv.push('--all-pages');
+  if (request.deleteVideo) argv.push('--delete-video');
+  if (request.retryFailed) argv.push('--retry-failed');
+  if (request.mode === 'activity' && /^\d+$/.test(String(page.lessonId ?? ''))) argv.push('--lesson', String(page.lessonId), '--lesson-title', String(page.title || `课次-${page.lessonId}`).slice(0, 200), '--current-page');
+  return argv;
+}
+let activeJob = null;
+function startJob(request) {
+  argsForJob(request); // Reject invalid work before it enters the persistent queue.
+  const page = requestPage(request);
+  const parallel = normalizeParallel(request.parallel ?? 2);
+  const id = randomUUID();
+  const parallelStatus = { requested: parallel, effective: null };
+  const job = { id, status: 'queued', createdAt: new Date().toISOString(), outputRoot: outRoot, cacheRoot, parallel: parallelStatus, request: { retryFailed: Boolean(request.retryFailed), mode: request.mode, allPages: Boolean(request.allPages), deleteVideo: Boolean(request.deleteVideo), videoTrack: normalizeVideoTrack(request.videoTrack), strategy: normalizeProcessingStrategy(request.strategy), reviewMode: selectionMode(request.reviewMode), selectedLessonIds: normalizeSelectedIds(request.selectedLessonIds), roi: normalizeRoi(request.roi), sampling: sampling(request.sampling), courseId: page.courseId, lessonId: page.lessonId ?? null, page, parallel, ...(request.parentJobId ? { parentJobId: String(request.parentJobId) } : {}), ...(request.retryLessonId ? { retryLessonId: String(request.retryLessonId) } : {}) }, logs: [], progress: { completed: 0, skipped: 0, failed: 0, parallel: parallelStatus } };
+  jobs.set(id, job);
+  persistJobs().then(pumpQueue).catch((error) => { job.status = 'failed'; job.error = `任务保存失败：${error.message}`; });
+  return { jobId: id, status: job.status };
+}
+function pumpQueue() {
+  if (activeJob) return;
+  const job = [...jobs.values()].find((item) => item.status === 'queued');
+  if (!job) return;
+  activeJob = job;
+  const child = spawn(process.execPath, argsForJob(job.request, job), { cwd: ROOT, windowsHide: true, stdio: ['ignore', 'pipe', 'pipe'] });
+  job.pid = child.pid; job.status = 'running'; job.startedAt = new Date().toISOString(); persistJobs().catch(() => {});
+  let buffers = { out: '', err: '' };
+  const append = (chunk, stream) => {
+    const lines = (buffers[stream] + String(chunk)).split(/\r?\n/); buffers[stream] = lines.pop();
+    for (const raw of lines) {
+      const line = raw.trim(); if (!line) continue;
+      job.logs.push(line); if (job.logs.length > 100) job.logs.shift();
+      const done = line.match(/^\[done\]\s+(\S+)\s*(.*)$/);
+      const failed = line.match(/^\[failed\]\s+(\S+)\s*:\s*(.*)$/);
+      const stage = line.match(/^\[stage\]\s+(\S+)\s+(.+)$/);
+      const parallelStatus = line.match(/^\[parallel\]\s+requested=(\S+)\s+effective=(\d+)$/);
+      if (done) { job.progress.completed += 1; job.current = { key: done[1], title: done[2] }; }
+      if (failed) { job.progress.failed += 1; job.current = { key: failed[1], error: failed[2] }; }
+      if (stage) job.current = { key: stage[1], stage: stage[2] };
+      if (parallelStatus) { job.progress.parallel = { requested: parallelStatus[1], effective: Number(parallelStatus[2]) }; job.parallel = job.progress.parallel; }
+      if (/^\[merged\]/.test(line)) job.progress.merged = true;
+    }
+  };
+  child.stdout.on('data', (chunk) => append(chunk, 'out')); child.stderr.on('data', (chunk) => append(chunk, 'err'));
+  child.on('error', (error) => { job.error = error.message; });
+  child.on('close', async (code, signal) => {
+    for (const stream of ['out','err']) if (buffers[stream]) append('\n', stream);
+    await withLessonState(job, true);
+    if (job.status !== 'cancelled') job.status = code === 0 && job.lessons?.length > 0 && job.progress.completed === job.lessons.length && (job.request.mode !== 'course' || job.progress.merged) ? 'completed' : 'failed';
+    job.exitCode = code; job.signal = signal; job.completedAt = new Date().toISOString();
+    if (job.status === 'failed' && !job.error) job.error = job.logs.slice(-5).join('\n') || `后台进程退出（${code}）`;
+    activeJob = null; persistJobs().then(pumpQueue).catch(() => {});
+  });
+}
+async function cancelJob(job) {
+  if (!['queued','running'].includes(job.status)) return;
+  const wasRunning = job.status === 'running';
+  job.status = 'cancelled'; job.cancelledAt = new Date().toISOString();
+  await persistJobs();
+  if (wasRunning && job.pid) {
+    // Terminate processing children as well as the batch process on Windows.
+    if (process.platform === 'win32') {
+      await new Promise((resolve, reject) => {
+        const killer = spawn('taskkill', ['/pid', String(job.pid), '/T', '/F'], { windowsHide: true, stdio: 'ignore' });
+        killer.on('error', reject); killer.on('close', resolve);
+      });
+    } else process.kill(job.pid, 'SIGTERM');
+  }
+}
+
+await mkdir(outRoot, { recursive: true }); await mkdir(cacheRoot, { recursive: true }); await mkdir(resolve(jobsPath, '..'), { recursive: true });
+const canonicalOutputRoot = await realpath(outRoot);
+function insideOutputRoot(path) {
+  const rel = relative(canonicalOutputRoot, path);
+  return Boolean(rel) && rel !== '..' && !rel.startsWith(`..${sep}`) && !isAbsolute(rel);
+}
+const recoveredJobs = await restoreJobs();
+const server = createServer(async (req, res) => {
+  const origin = req.headers.origin;
+  // Browser extensions use this API; websites must not enqueue local work or
+  // read exported courses. Node/Electron IPC calls have no Origin header.
+  if ((req.headers.host !== `127.0.0.1:${port}` && req.headers.host !== `localhost:${port}`) || (origin && !/^chrome-extension:\/\/[a-p]{32}$/.test(origin))) { json(res, 403, { error: 'origin or host is not allowed' }); return; }
+  if (origin) { res.setHeader('access-control-allow-origin', origin); res.setHeader('vary', 'Origin'); }
+  res.setHeader('access-control-allow-headers', 'content-type');
+  res.setHeader('access-control-allow-methods', 'GET,POST,OPTIONS');
+  if (req.method === 'OPTIONS') { json(res, 204, {}); return; }
+  try {
+    const url = new URL(req.url || '/', `http://${req.headers.host || '127.0.0.1'}`);
+    if (req.method === 'GET' && url.pathname === '/health') { json(res, 200, { ok: true, service: 'xjtu-extension-server', version: 2, serviceRevision, runtimeLayout, jobs: jobs.size, activeJobs: [...jobs.values()].filter((job) => ['queued', 'running'].includes(job.status)).length, dependencies, cdpPort, outputRoot: outRoot, cacheRoot, jobsPath }); return; }
+    if (req.method === 'POST' && url.pathname === '/shutdown') {
+      if ([...jobs.values()].some((job) => ['queued', 'running'].includes(job.status))) { json(res, 409, { error: 'cannot shut down while jobs are running' }); return; }
+      await persistJobs();
+      json(res, 202, { ok: true });
+      setImmediate(() => server.close(() => process.exit(0)));
+      return;
+    }
+    if (req.method === 'GET' && url.pathname === '/v1/jobs') { json(res, 200, { jobs: await Promise.all([...jobs.values()].map((job) => withLessonState(job))) }); return; }
+    if (req.method === 'GET' && url.pathname === '/v1/files') { json(res, 200, { files: await pdfFiles() }); return; }
+    if (req.method === 'POST' && url.pathname === '/v1/jobs') { json(res, 202, startJob(await body(req))); return; }
+    const summaries = url.pathname.match(/^\/v1\/jobs\/([^/]+)\/summaries$/);
+    if (req.method === 'GET' && summaries) {
+      const job = jobs.get(summaries[1]);
+      if (!job) { json(res, 404, { error: 'job not found' }); return; }
+      json(res, 200, { summaries: (job.summaries || []).map(({ apiKey, ...item }) => item) }); return;
+    }
+    if (req.method === 'POST' && summaries) {
+      const job = jobs.get(summaries[1]);
+      if (!job) { json(res, 404, { error: 'job not found' }); return; }
+      try { json(res, 202, { summary: await startSummaryJob(job, await body(req)) }); } catch (error) { json(res, 409, { error: error.message }); }
+      return;
+    }
+    const summaryRetry = url.pathname.match(/^\/v1\/summaries\/([^/]+)\/retry$/);
+    if (req.method === 'POST' && summaryRetry) {
+      let owner = null; let previous = null;
+      for (const job of jobs.values()) {
+        const item = (job.summaries || []).find((summary) => summary.id === summaryRetry[1]);
+        if (item) { owner = job; previous = item; break; }
+      }
+      if (!owner || !previous) { json(res, 404, { error: 'summary not found' }); return; }
+      if (['queued', 'running'].includes(previous.status)) { json(res, 409, { error: 'summary is still running' }); return; }
+      try {
+        const request = await body(req);
+        const config = summaryConfig(request.config || previous.config || {});
+        const records = completedLessonRecords(owner, previous.lessonIds);
+        if (!records.length) throw new Error('没有可重试的已完成课次');
+        // A retry may deliberately use a different endpoint, model, or wire
+        // protocol. Persist the effective config immediately so the UI and
+        // later retries show the request that is actually being executed.
+        previous.config = { ...config, apiKeyConfigured: Boolean(request.apiKey) };
+        previous.status = 'queued'; delete previous.error; delete previous.failedAt;
+        previous.lessons = []; previous.files = [];
+        delete previous.progress;
+        summarySecrets.set(previous.id, String(request.apiKey || ''));
+        void runSummaryJob(owner, previous, records, config, String(request.apiKey || ''));
+        await persistJobs();
+        json(res, 202, { summary: previous });
+      } catch (error) { json(res, 409, { error: error.message }); }
+      return;
+    }
+    const match = url.pathname.match(/^\/v1\/jobs\/([^/]+)$/);
+    if (req.method === 'GET' && match) { const job = jobs.get(match[1]); if (!job) { json(res, 404, { error: 'job not found' }); return; } json(res, 200, await withLessonState(job)); return; }
+    const review = url.pathname.match(/^\/v1\/jobs\/([^/]+)\/lessons\/([^/]+)\/review$/);
+    if (review) {
+      const job = jobs.get(review[1]);
+      if (!job) { json(res, 404, { error: 'job not found' }); return; }
+      await withLessonState(job, true);
+      const lesson = (job.lessons || []).find((item) => String(item.lessonId) === String(decodeURIComponent(review[2])));
+      if (!lesson) { json(res, 404, { error: 'lesson not found' }); return; }
+      try {
+        const current = await ensureReviewManifest(lesson);
+        if (req.method === 'POST') {
+          const request = await body(req); const op = String(request.op || 'save'); let next = current.manifest;
+          if (op === 'export') {
+            const exportDir = resolve(lesson.out, 'review-export');
+            await runCommand(process.execPath, [resolve(ROOT, 'bin/course-review-export.mjs'), current.path, '--out', exportDir, '--layout', request.layout === 'a4' ? 'a4' : 'original']);
+            json(res, 202, { path: resolve(exportDir, 'course.pdf'), layout: request.layout === 'a4' ? 'a4' : 'original' }); return;
+          }
+          if (op === 'add-from-video') {
+            const time = Number(request.time);
+            if (!Number.isFinite(time) || time < 0) throw new Error('补页时间必须是大于等于 0 的秒数');
+            if (!lesson.videoPath) throw new Error('该课次没有可回看的原视频，无法补页');
+            const pagesDir = resolve(lesson.out, 'review-pages'); await mkdir(pagesDir, { recursive: true });
+            const fileName = `manual-${Date.now()}-${Math.round(time * 1000)}.jpg`; const image = resolve(pagesDir, fileName);
+            await runCommand(process.env.FFMPEG || 'ffmpeg', ['-y', '-ss', String(time), '-i', lesson.videoPath, '-frames:v', '1', '-q:v', '2', image]);
+            next = addReviewPages(next, [{ id: `review-pages/${fileName}`, image: `review-pages/${fileName}`, chapter: request.chapter || '人工补页', firstSeen: time, occurrences: [time], ocrText: '', added: true }], { index: request.index });
+          } else if (op === 'add') next = addReviewPages(next, request.pages || (request.page ? [request.page] : []), { index: request.index, chapter: request.chapter, chapterIndex: request.chapterIndex });
+          else if (op === 'exclude') next = excludeReviewPages(next, request.pageIds || [], request.reason || '');
+          else if (op === 'restore') next = restoreReviewPages(next, request.pageIds || []);
+          else if (op === 'reorder') next = reorderReviewPages(next, request.orderedIds || []);
+          else if (op === 'select') next = setReviewExportSelection(next, request.pageIds ?? null);
+          else if (op !== 'save') throw new Error(`未知校对操作：${op}`);
+          const saved = await saveReviewManifest(current.path, next);
+          json(res, 202, { path: current.path, manifest: saved, exportPages: selectReviewExport(saved) }); return;
+        }
+        json(res, 200, { path: current.path, manifest: current.manifest, exportPages: selectReviewExport(current.manifest) });
+      } catch (error) { json(res, 409, { error: error.message }); }
+      return;
+    }
+    const cancel = url.pathname.match(/^\/v1\/jobs\/([^/]+)\/cancel$/);
+    if (req.method === 'POST' && cancel) {
+      const job = jobs.get(cancel[1]);
+      if (!job) { json(res, 404, { error: 'job not found' }); return; }
+      await cancelJob(job);
+      json(res, 202, job); return;
+    }
+    const retry = url.pathname.match(/^\/v1\/jobs\/([^/]+)\/retry$/);
+    if (req.method === 'POST' && retry) {
+      const previous = jobs.get(retry[1]);
+      if (!previous) { json(res, 404, { error: 'job not found' }); return; }
+      await withLessonState(previous);
+      if (['running', 'queued'].includes(previous.status)) { json(res, 409, { error: 'job is still running' }); return; }
+      const hasFailedLessons = (previous.lessons || []).some((lesson) => lesson.status === 'failed');
+      if (previous.status === 'completed' && !hasFailedLessons) { json(res, 409, { error: '没有失败课次可重试' }); return; }
+      json(res, 202, startJob({ ...previous.request, retryFailed: true })); return;
+    }
+    const retryLesson = url.pathname.match(/^\/v1\/jobs\/([^/]+)\/lessons\/([^/]+)\/retry$/);
+    if (req.method === 'POST' && retryLesson) {
+      const previous = jobs.get(retryLesson[1]);
+      if (!previous) { json(res, 404, { error: 'job not found' }); return; }
+      await withLessonState(previous);
+      if (['running', 'queued'].includes(previous.status)) { json(res, 409, { error: 'job is still running' }); return; }
+      const lessonId = decodeURIComponent(retryLesson[2]);
+      const lesson = (previous.lessons || []).find((item) => String(item.lessonId) === String(lessonId));
+      if (!lesson) { json(res, 404, { error: 'lesson not found' }); return; }
+      if (lesson.status !== 'failed') { json(res, 409, { error: '该课次没有失败，不能单独重试' }); return; }
+      const courseId = String(lesson.courseId || previous.request?.courseId || '');
+      const page = { kind: 'activity', courseId, lessonId: String(lesson.lessonId), title: lesson.title || `课次-${lesson.lessonId}`, url: `https://lms.xjtu.edu.cn/course/${courseId}/learning-activity#/${lesson.lessonId}` };
+      json(res, 202, startJob({
+        ...previous.request,
+        mode: 'activity', allPages: false, page, courseId, lessonId: String(lesson.lessonId),
+        title: page.title, retryFailed: true, parentJobId: previous.id, retryLessonId: String(lesson.lessonId),
+      })); return;
+    }
+    const lessonDecision = url.pathname.match(/^\/v1\/jobs\/([^/]+)\/lessons\/([^/]+)\/(skip|unskip)$/);
+    if (req.method === 'POST' && lessonDecision) {
+      const previous = jobs.get(lessonDecision[1]);
+      if (!previous) { json(res, 404, { error: 'job not found' }); return; }
+      await withLessonState(previous);
+      if (['running', 'queued'].includes(previous.status)) { json(res, 409, { error: 'job is still running' }); return; }
+      const lessonId = decodeURIComponent(lessonDecision[2]);
+      const lesson = (previous.lessons || []).find((item) => String(item.lessonId) === String(lessonId));
+      if (!lesson) { json(res, 404, { error: 'lesson not found' }); return; }
+      const decision = lessonDecision[3] === 'skip' ? 'skipped' : 'failed';
+      try { await updateLessonDecision(previous, lessonId, decision); } catch (error) { json(res, 409, { error: error.message }); return; }
+      json(res, 202, await withLessonState(previous, true)); return;
+    }
+    const merge = url.pathname.match(/^\/v1\/jobs\/([^/]+)\/merge$/);
+    if (req.method === 'POST' && merge) {
+      const previous = jobs.get(merge[1]);
+      if (!previous) { json(res, 404, { error: 'job not found' }); return; }
+      await withLessonState(previous);
+      if (['running', 'queued'].includes(previous.status)) { json(res, 409, { error: 'job is still running' }); return; }
+      try {
+        const result = await mergeCourseJob(previous);
+        json(res, 202, { ...previous, merge: result });
+      } catch (error) { json(res, 409, { error: error.message }); }
+      return;
+    }
+    const file = url.pathname.match(/^\/v1\/files\/(.+)$/);
+    if (req.method === 'GET' && file) {
+      const rel = decodeURIComponent(file[1]).replaceAll('\\', '/');
+      const target = resolve(outRoot, rel);
+      const canonical = await realpath(target).catch(() => target);
+      if (!target.toLowerCase().endsWith('.pdf') || !canonical.toLowerCase().endsWith('.pdf') || !insideOutputRoot(canonical)) { json(res, 403, { error: 'file outside output root' }); return; }
+      const info = await stat(target).catch(() => null);
+      if (!info?.isFile()) { json(res, 404, { error: 'file not found' }); return; }
+      res.writeHead(200, { 'content-type': 'application/pdf', 'content-length': info.size, 'content-disposition': `attachment; filename="download.pdf"; filename*=UTF-8''${encodeURIComponent(target.split(/[\\/]/).pop())}` });
+      createReadStream(target).pipe(res); return;
+    }
+    json(res, 404, { error: 'not found' });
+  } catch (error) { json(res, 400, { error: error.message }); }
+});
+server.listen(port, '127.0.0.1', () => {
+  console.log(JSON.stringify({ service: 'xjtu-extension-server', port, cdpPort, out: outRoot, cache: cacheRoot }));
+  if (recoveredJobs) persistJobs().then(pumpQueue).catch(() => {});
+});

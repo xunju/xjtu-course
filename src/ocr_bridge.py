@@ -91,12 +91,20 @@ def _rows(res):
 
 def _make(RapidOCR, engine_name, read_only=False):
     """read_only 只是少算一步检测；3.x 用 per-call 参数，1.x 只能走构造参数。"""
+    raw_threads = os.environ.get("XJTU_WORKER_THREADS", "")
+    threads = max(1, min(8, int(raw_threads))) if raw_threads.isdigit() else None
+    if threads and engine_name == "rapidocr":
+        return RapidOCR(params={
+            "EngineConfig.onnxruntime.intra_op_num_threads": threads,
+            "EngineConfig.onnxruntime.inter_op_num_threads": 1,
+        })
+    legacy_threads = {"intra_op_num_threads": threads, "inter_op_num_threads": 1} if threads else {}
     if read_only and engine_name == "rapidocr-onnxruntime":
         try:
-            return RapidOCR(use_det=False, use_cls=False, use_rec=True)
+            return RapidOCR(use_det=False, use_cls=False, use_rec=True, **legacy_threads)
         except Exception:               # noqa: BLE001
-            return RapidOCR()
-    return RapidOCR()
+            return RapidOCR(**legacy_threads)
+    return RapidOCR(**legacy_threads)
 
 
 def _run(ocr, engine_name, path, read_only=False):

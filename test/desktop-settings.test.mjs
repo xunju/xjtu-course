@@ -1,0 +1,255 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import { resolve, join, delimiter, basename, sep } from 'node:path';
+import { runInNewContext, runInContext, createContext } from 'node:vm';
+import { samplingFields, samplingPresets, validateSampling } from '../src/course/sampling.js';
+import { normalizeParallel } from '../src/course/parallel.js';
+import { parseSystemProxy, redactProxy } from '../src/course/network.js';
+
+const withoutImports = (source) => source.split('\n').filter((line) => !line.startsWith('import ')).join('\n');
+const mainSource = withoutImports(await readFile(new URL('../desktop/main.mjs', import.meta.url), 'utf8')).replaceAll('import.meta.url', JSON.stringify(import.meta.url));
+const rendererSource = withoutImports(await readFile(new URL('../desktop/renderer.js', import.meta.url), 'utf8')).replace('run(init);', '');
+const html = await readFile(new URL('../desktop/index.html', import.meta.url), 'utf8');
+
+function mainHarness() {
+  const handlers = new Map();
+  const files = new Map();
+  const directories = [];
+  const state = { root: resolve('desktop-test-data', 'data', 'output'), cache: resolve('desktop-test-data', 'data', 'cache'), jobs: [], shutdowns: 0, failNextStartup: false };
+  const settingsPath = join('desktop-test-data', 'data', 'settings.json');
+  const response = (body) => ({ ok: true, json: async () => body });
+  const entrypoints = runInNewContext(mainSource + '\n({ startService })', {
+    app: { isPackaged: true, getAppPath: () => 'desktop-test-app', getPath: () => 'desktop-test-data', requestSingleInstanceLock: () => true, on() {}, commandLine: { appendSwitch() {} }, whenReady: () => ({ then() {} }) },
+    ipcMain: { handle: (name, handler) => handlers.set(name, handler) },
+    createRequire: () => () => { throw new Error('optional keytar unavailable'); },
+    DEFAULT_CDP_PORTS: [9344], pickFreePortSync: () => ({ port: 9344, probed: true }), parseSystemProxy, redactProxy,
+    process: { ...process, resourcesPath: 'desktop-test-resources' }, resolve, join, delimiter, basename, sep, Buffer, AbortSignal,
+    existsSync: () => false,
+    readFile: async (path) => { if (!files.has(path)) throw new Error('ENOENT'); return files.get(path); },
+    writeFile: async (path, value) => { files.set(path, value); },
+    mkdir: async (path) => { directories.push(path); },
+    commitFile: async (source, target) => { files.set(target, files.get(source)); files.delete(source); },
+    validateSampling, samplingPresets, normalizeParallel,
+    setTimeout: (fn) => { fn(); },
+    fetch: async (url) => {
+      if (url.endsWith('/health')) {
+        if (state.root === null) throw new Error('ECONNREFUSED');
+        return response({ service: 'xjtu-extension-server', cdpPort: state.badPort ? 1 : 9344, outputRoot: state.root, ...(state.legacy ? {} : { cacheRoot: state.cache, serviceRevision: '2026-11-30-r11', runtimeLayout: state.runtimeLayout || 'portable-v1' }) });
+      }
+      if (url.endsWith('/v1/jobs')) return response({ jobs: state.jobs });
+      if (url.endsWith('/shutdown')) { state.shutdowns++; state.root = null; return response({}); }
+      throw new Error('unexpected request');
+    },
+    spawn: (_node, args) => {
+      state.root = args[args.indexOf('--out') + 1];
+      state.cache = args[args.indexOf('--cache') + 1];
+      state.legacy = false;
+      state.runtimeLayout = 'portable-v1';
+      state.badPort = state.failNextStartup; state.failNextStartup = false;
+      return { unref() {} };
+    },
+    dialog: { showOpenDialog: async () => ({ canceled: true, filePaths: [] }) },
+  });
+  return { state, directories, handlers, start: entrypoints.startService, saved: () => JSON.parse(files.get(settingsPath) || '{}'), write: (settings) => handlers.get('settings-write')(null, { parallel: 2, sampling: samplingPresets.balanced, ...settings }) };
+}
+
+test('desktop output directory is editable and has an explicit folder picker', () => {
+  const input = html.match(/<input\b[^>]*id="outputDir"[^>]*>/)?.[0];
+  assert.ok(input);
+  assert.doesNotMatch(input, /\b(?:readonly|disabled)\b/i);
+  assert.match(html, /id="chooseOutputDir"/);
+});
+
+test('desktop exposes and persists the selected video track', async () => {
+  assert.match(html, /id="videoTrack"/);
+  assert.match(html, /value="1">轨道 1/);
+  const harness = mainHarness();
+  const saved = await harness.write({ videoTrack: '1' });
+  assert.equal(saved.videoTrack, '1');
+  assert.equal(harness.saved().videoTrack, '1');
+  assert.equal((await harness.handlers.get('settings-read')()).videoTrack, '1');
+});
+
+test('desktop exposes and persists the storyboard processing strategy', async () => {
+  assert.match(html, /id="strategy"/);
+  const harness = mainHarness();
+  const saved = await harness.write({ strategy: 'storyboard' });
+  assert.equal(saved.strategy, 'storyboard');
+  assert.equal(harness.saved().strategy, 'storyboard');
+  assert.equal((await harness.handlers.get('settings-read')()).strategy, 'storyboard');
+});
+
+test('desktop output path is persisted and supplied to the restarted service', async () => {
+  const harness = mainHarness();
+  const outputDir = resolve('new-pdf-output');
+  const saved = await harness.write({ outputDir });
+  assert.equal(saved.outputDir, outputDir);
+  assert.equal(harness.saved().outputDir, outputDir);
+  assert.equal(harness.state.root, outputDir);
+  assert.equal(harness.state.shutdowns, 1);
+  assert.equal((await harness.handlers.get('settings-read')()).outputDir, outputDir);
+});
+
+test('desktop output switch cannot persist or restart active tasks', async () => {
+  const harness = mainHarness();
+  const originalRoot = harness.state.root;
+  harness.state.jobs = [{ status: 'running' }];
+  await assert.rejects(harness.write({ outputDir: resolve('do-not-create') }), /任务运行期间不能切换输出目录/);
+  assert.deepEqual(harness.saved(), {});
+  assert.equal(harness.state.root, originalRoot);
+  assert.equal(harness.state.shutdowns, 0);
+  assert.equal(harness.directories.length, 0);
+});
+
+test('desktop rolls back failed output service changes and accepts the next save', async () => {
+  const harness = mainHarness();
+  const originalRoot = harness.state.root;
+  await harness.write({ outputDir: originalRoot, parallel: 1 });
+  harness.state.failNextStartup = true;
+  await assert.rejects(harness.write({ outputDir: resolve('failed-output') }), /8765/);
+  assert.equal(harness.saved().outputDir, originalRoot);
+  assert.equal(harness.saved().parallel, 1);
+  assert.equal(harness.state.root, originalRoot);
+  await harness.write({ outputDir: resolve('recovered-output') });
+  assert.equal(harness.state.root, resolve('recovered-output'));
+});
+
+test('desktop cache directory is saved and passed to the backend without changing output', async () => {
+  const harness = mainHarness();
+  const originalRoot = harness.state.root;
+  const cacheDir = resolve('new-video-cache');
+  const saved = await harness.write({ outputDir: originalRoot, cacheDir });
+  assert.equal(saved.cacheDir, cacheDir);
+  assert.equal(harness.saved().cacheDir, cacheDir);
+  assert.equal(harness.state.cache, cacheDir);
+  assert.equal(harness.state.root, originalRoot);
+  assert.equal((await harness.handlers.get('settings-read')()).cacheDir, cacheDir);
+});
+
+test('desktop rejects cache changes while queued tasks exist', async () => {
+  const harness = mainHarness();
+  harness.state.jobs = [{ status: 'queued' }];
+  await assert.rejects(harness.write({ outputDir: harness.state.root, cacheDir: resolve('blocked-cache') }), /缓存目录/);
+  assert.equal(harness.state.shutdowns, 0);
+  assert.equal(harness.directories.length, 0);
+  assert.deepEqual(harness.saved(), {});
+});
+
+test('desktop restores old cache after failed startup and preserves it for older clients', async () => {
+  const harness = mainHarness();
+  const originalRoot = harness.state.root;
+  const cacheDir = resolve('original-video-cache');
+  await harness.write({ outputDir: originalRoot, cacheDir });
+  harness.state.failNextStartup = true;
+  await assert.rejects(harness.write({ outputDir: originalRoot, cacheDir: resolve('failed-cache') }), /8765/);
+  assert.equal(harness.saved().cacheDir, cacheDir);
+  assert.equal(harness.state.cache, cacheDir);
+  await harness.write({ outputDir: originalRoot, parallel: 1 });
+  assert.equal(harness.saved().cacheDir, cacheDir);
+  assert.equal(harness.state.cache, cacheDir);
+});
+
+test('desktop upgrades an idle legacy service but never interrupts its live tasks', async () => {
+  const idle = mainHarness();
+  idle.state.legacy = true;
+  await idle.start();
+  assert.equal(idle.state.shutdowns, 1);
+  assert.equal(idle.state.legacy, false);
+  const busy = mainHarness();
+  busy.state.legacy = true;
+  busy.state.jobs = [{ status: 'running' }];
+  await assert.rejects(busy.start(), /旧版后台仍有任务运行/);
+  assert.equal(busy.state.shutdowns, 0);
+});
+
+test('desktop upgrades an idle service with an incompatible portable runtime', async () => {
+  const idle = mainHarness();
+  idle.state.runtimeLayout = 'conda-v0';
+  await idle.start();
+  assert.equal(idle.state.shutdowns, 1);
+  assert.equal(idle.state.runtimeLayout, 'portable-v1');
+  const busy = mainHarness();
+  busy.state.runtimeLayout = 'conda-v0';
+  busy.state.jobs = [{ status: 'running' }];
+  await assert.rejects(busy.start(), /旧版后台仍有任务运行/);
+  assert.equal(busy.state.shutdowns, 0);
+});
+
+test('desktop replaces an idle service that points at different output and cache roots', async () => {
+  const idle = mainHarness();
+  idle.state.root = resolve('old-output-root');
+  idle.state.cache = resolve('old-cache-root');
+  await idle.start();
+  assert.equal(idle.state.shutdowns, 1);
+  assert.equal(idle.state.root, join('desktop-test-data', 'data', 'output'));
+  assert.equal(idle.state.cache, join('desktop-test-data', 'data', 'cache'));
+
+  const busy = mainHarness();
+  busy.state.root = resolve('old-output-root');
+  busy.state.cache = resolve('old-cache-root');
+  busy.state.jobs = [{ status: 'running' }];
+  await assert.rejects(busy.start(), /旧版后台仍有任务运行/);
+  assert.equal(busy.state.shutdowns, 0);
+});
+
+function rendererHarness(writeSettings) {
+  const nodes = new Map([...html.matchAll(/id="([^"]+)"/g)].map(([, id]) => [id, { value: '', checked: false, disabled: false, textContent: '', dataset: {}, addEventListener() {}, reportValidity: () => true, classList: { add() {}, remove() {}, toggle() {} } }]));
+  const original = { outputDir: resolve('original-output'), cacheDir: resolve('original-cache'), parallel: 2, deleteVideo: false, sampling: samplingPresets.balanced };
+  nodes.get('outputDir').value = resolve('requested-output');
+  nodes.get('cacheDir').value = resolve('requested-cache');
+  nodes.get('parallel').value = '2';
+  for (const field of samplingFields) nodes.get('sampling-' + field).value = String(samplingPresets.balanced[field]);
+  const context = createContext({
+    document: { getElementById: (id) => nodes.get(id), querySelectorAll: () => [] },
+    window: { xjtu: { writeSettings } }, samplingFields, samplingPresets, validateSampling, setTimeout() {},
+  });
+  runInContext(rendererSource, context);
+  context.originalSettings = original;
+  runInContext('settings = originalSettings', context);
+  return { nodes, context, save: () => runInContext('saveSettings()', context) };
+}
+
+test('desktop renderer preserves saved settings and reports a failed save inline', async () => {
+  const harness = rendererHarness(async () => { throw new Error('任务运行期间不能切换输出目录'); });
+  await assert.rejects(harness.save(), /任务运行期间/);
+  assert.equal(runInContext('settings.outputDir', harness.context), resolve('original-output'));
+  assert.equal(runInContext('settings.cacheDir', harness.context), resolve('original-cache'));
+  assert.match(harness.nodes.get('settingsHint').textContent, /保存失败/);
+  assert.equal(harness.nodes.get('saveSettings').disabled, false);
+});
+
+test('desktop renderer reflects the normalized output path returned after saving', async () => {
+  const harness = rendererHarness(async (incoming) => ({ ...incoming, outputDir: resolve('normalized-output') }));
+  await harness.save();
+  assert.equal(harness.nodes.get('outputDir').value, resolve('normalized-output'));
+  assert.equal(runInContext('settings.outputDir', harness.context), resolve('normalized-output'));
+  assert.equal(harness.nodes.get('cacheDir').value, resolve('requested-cache'));
+  assert.match(harness.nodes.get('settingsHint').textContent, /设置已保存/);
+  assert.equal(harness.nodes.get('saveSettings').disabled, false);
+});
+
+test('desktop shows frame extraction, OCR, and PDF export as distinct active stages', () => {
+  const harness = rendererHarness(async (value) => value);
+  for (const [stage, expected] of [['frames', '抽取视频帧'], ['ocr', 'OCR'], ['pdf', '生成 PDF']]) {
+    harness.context.stageLesson = { status: 'processing', stages: { [stage]: 'running' } };
+    assert.equal(runInContext('lessonStageText(stageLesson)', harness.context), expected);
+    assert.equal(runInContext('lessonProgressText(stageLesson)', harness.context), '处理中');
+  }
+});
+
+test('desktop names the failed lesson stage instead of hiding it in a generic badge', () => {
+  const harness = rendererHarness(async (value) => value);
+  for (const [stage, expected] of [['capture', '捕获视频'], ['frames', '抽取视频帧'], ['ocr', 'OCR'], ['pdf', '生成 PDF']]) {
+    harness.context.stageLesson = { status: 'failed', stages: { [stage]: 'failed' } };
+    assert.equal(runInContext('lessonStageText(stageLesson)', harness.context), `失败（${expected}）`);
+  }
+});
+
+test('desktop replaces an idle backend that drives a different debugging port', async () => {
+  const harness = mainHarness();
+  harness.state.badPort = true;
+  await harness.start();
+  assert.equal(harness.state.shutdowns, 1);
+  assert.equal(harness.state.badPort, false);
+});

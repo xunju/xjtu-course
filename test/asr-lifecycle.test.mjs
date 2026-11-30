@@ -142,6 +142,19 @@ test('ensureAsr: 数组形式按 [exe, ...args] 起进程，且隐藏窗口', as
   assert.equal(calls[0].opts.windowsHide, true, '必须隐藏窗口，否则会弹一个 cmd 黑框');
 });
 
+test('ensureAsr: 组件启动时使用组件工作目录解析相对脚本参数', async () => {
+  __resetLifecycle();
+  const calls = [];
+  let n = 0;
+  await ensureAsr({
+    baseUrl: 'http://127.0.0.1:8000/v1',
+    config: { manage: { start: ['C:/node.exe', 'server.mjs'], cwd: 'C:/component', waitMs: 3000 } },
+    fetchImpl: async () => { n += 1; if (n <= 2) throw new Error('down'); return { ok: true }; },
+    spawnImpl: (cmd, args, opts) => { calls.push({ cmd, args, opts }); return { pid: 100, unref() {} }; },
+  });
+  assert.equal(calls[0].opts.cwd, 'C:/component');
+});
+
 test('lifecycleConfig: start 直接写成 .py 时自动补解释器（否则 spawn 什么也不会发生）', () => {
   const c = lifecycleConfig({ manage: { start: 'D:/asr-local/server-sherpa.py' } });
   assert.ok(Array.isArray(c.start), '.py 应该被包成 [python, script]');

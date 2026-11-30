@@ -1,8 +1,8 @@
 /** Transcript acquisition for course videos: embedded subtitles first, ASR hook second. */
 
 import { spawn } from 'node:child_process';
-import { probeVideo } from '../storyboard/probe.js';
-import { transcribeLong } from '../storyboard/asr.js';
+import { probeMediaDuration } from '../storyboard/probe.js';
+import { transcribeLongWithFallback } from '../storyboard/asr.js';
 
 export function parseSrt(text) {
   const out = [];
@@ -55,13 +55,18 @@ export function transcriptStatus(result, { asrConfigured = false } = {}) {
 /** Use the repository's chunked ASR client when no embedded subtitles exist. */
 export async function transcribeCourse(input, {
   ffmpegPath, baseUrl, model, apiKey, language, maxChunk = 45,
+  fallback, fallbackApiKey,
 } = {}) {
-  const info = await probeVideo(input, { ffmpegPath });
-  if (!(info.duration > 0)) throw new Error('cannot determine course video duration');
-  const result = await transcribeLong({
+  // Input may be the lesson video or an extracted audio-only track (.m4a).
+  const info = await probeMediaDuration(input);
+  if (!info.hasAudio) return { source: 'no-audio', segments: [], reason: '该文件没有音轨' };
+  if (!(info.duration > 0)) throw new Error('cannot determine course media duration');
+  const result = await transcribeLongWithFallback({
     input, start: 0, end: info.duration, ffmpegPath, baseUrl, model, apiKey, language, maxChunk,
+    fallbackConfig: fallback, fallbackKey: fallbackApiKey,
   });
   if (!result) return { source: 'asr', segments: [], reason: 'ASR endpoint not configured or unavailable' };
   return { source: 'asr', segments: result.segments ?? [], model: result.model, language: result.language,
-    chunks: result.chunks, reason: result.empty ? 'ASR returned no speech' : null };
+    chunks: result.chunks, fallbackUsed: result.fallbackUsed === true,
+    reason: result.empty ? 'ASR returned no speech' : null };
 }

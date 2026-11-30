@@ -6,6 +6,7 @@ import argparse
 import json
 import shutil
 import sys
+import zipfile
 from pathlib import Path
 
 from PIL import Image, ImageDraw
@@ -21,7 +22,7 @@ def safe_name(value: str, fallback: str) -> str:
     return text.strip(" .") or fallback
 
 
-def export(slides_file: Path, out: Path) -> dict:
+def export(slides_file: Path, out: Path, layout: str = "original", image_zip: bool = False) -> dict:
     payload = json.loads(slides_file.read_text(encoding="utf-8"))
     slides = payload.get("slides", payload if isinstance(payload, list) else [])
     out.mkdir(parents=True, exist_ok=True)
@@ -31,7 +32,13 @@ def export(slides_file: Path, out: Path) -> dict:
         chapters.setdefault(chapter, []).append(slide)
 
     chapter_rows = []
+    # The preview is only a manual QA aid. Long recordings sampled at a
+    # short interval can contain thousands of pages; putting every page in a
+    # single contact sheet creates an enormous JPEG and can make Pillow fail
+    # while encoding it. Keep the full page set for the PDFs and cap only the
+    # optional preview sheet.
     preview_items = []
+    max_preview_items = 240
     all_pdf_images = []
     for chapter_index, (chapter, items) in enumerate(chapters.items(), 1):
         chapter_dir = out / f"{chapter_index:02d}-{safe_name(chapter, 'chapter')}"
@@ -45,12 +52,20 @@ def export(slides_file: Path, out: Path) -> dict:
                     continue
                 name = f"{slide_index:03d}-v{version_index}.jpg"
                 target = chapter_dir / name
-                if source.resolve() != target.resolve(): shutil.copy2(source, target)
+                if layout == "a4":
+                    canvas = Image.new("RGB", (1240, 1754), "white")
+                    with Image.open(source) as original:
+                        image = original.convert("RGB")
+                        image.thumbnail((1160, 1674))
+                        canvas.paste(image, ((1240 - image.width) // 2, (1754 - image.height) // 2))
+                    canvas.save(target, quality=95)
+                elif source.resolve() != target.resolve(): shutil.copy2(source, target)
                 pages.append({"slideId": slide.get("slideId"), "versionId": version.get("versionId"),
                               "image": name, "firstSeen": version.get("firstSeen"),
                               "occurrences": version.get("occurrences", []),
                               "ocrText": version.get("ocrText", "")})
-                preview_items.append((target, f"{chapter} · {slide.get('slideId')}"))
+                if len(preview_items) < max_preview_items:
+                    preview_items.append((target, f"{chapter} · {slide.get('slideId')}"))
         images = [Image.open(chapter_dir / p["image"]).convert("RGB") for p in pages]
         if images:
             images[0].save(chapter_dir / "slides.pdf", save_all=True, append_images=images[1:])
@@ -90,7 +105,19 @@ def export(slides_file: Path, out: Path) -> dict:
                 continue
         sheet.save(out / "preview.jpg", quality=90)
 
-    result = {"source": payload.get("source"), "chapters": chapter_rows}
+    if image_zip:
+        # Image package in final page order: 0001-<chapter>-<page>.jpg
+        target = out / "images.zip"
+        temporary = out / ".images.zip.tmp"
+        number = 0
+        with zipfile.ZipFile(temporary, "w", compression=zipfile.ZIP_STORED) as archive:
+            for row in chapter_rows:
+                for page in row["pages"]:
+                    number += 1
+                    archive.write(out / row["directory"] / page["image"], f"{number:04d}-{row['directory']}-{page['image']}")
+        temporary.replace(target)
+
+    result = {"source": payload.get("source"), "layout": layout, "chapters": chapter_rows}
     (out / "course.json").write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
     return result
 
@@ -99,8 +126,10 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("slides", type=Path)
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--layout", choices=["original", "a4"], default="original")
+    parser.add_argument("--zip", action="store_true", help="also write images.zip in final page order")
     args = parser.parse_args()
-    print(json.dumps(export(args.slides, args.out), ensure_ascii=False))
+    print(json.dumps(export(args.slides, args.out, args.layout, args.zip), ensure_ascii=False))
 
 
 if __name__ == "__main__":

@@ -1,14 +1,34 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { clusterSlideVersions, pixelSimilarity, textSimilarity } from '../src/course/slide-versions.js';
+import { clusterSlideVersions, pixelSimilarity, serializeSlideClusters, textSimilarity } from '../src/course/slide-versions.js';
 
 const s = (...values) => Uint8Array.from(values);
+
+test('skipped OCR does not equate similar slides with unknown text', () => {
+  const slides = clusterSlideVersions([
+    { time: 0, sample: s(100, 100, 100, 100), ocrSkipped: true },
+    { time: 1, sample: s(100, 100, 100, 101), ocrSkipped: true },
+  ]);
+  assert.equal(slides.flatMap((slide) => slide.versions).length, 2);
+});
 
 test('similarity helpers handle identical and changed evidence', () => {
   assert.equal(pixelSimilarity(s(0, 10), s(0, 10)), 1);
   assert.ok(pixelSimilarity(s(0, 10), s(0, 20)) > 0.9);
   assert.equal(textSimilarity('第一章 线性表', '第一章 线性表'), 1);
   assert.ok(textSimilarity('第一章 线性表', '第二章 栈') < 0.5);
+});
+
+test('serializes slide clusters without transient pixel samples', () => {
+  const text = serializeSlideClusters([{
+    slideId: 'slide-001',
+    firstSeen: 0,
+    versions: [{ versionId: 'slide-001-v1', image: 'page.jpg', sample: new Uint8Array(1_000_000), occurrences: [0] }],
+  }], { source: 'lesson.mp4' });
+  const payload = JSON.parse(text);
+  assert.equal(payload.source, 'lesson.mp4');
+  assert.equal(payload.slides[0].versions[0].sample, undefined);
+  assert.ok(text.length < 10_000, `临时 sample 不应进入 slides.json，实际 ${text.length} 字节`);
 });
 
 test('keeps progressive versions and merges a later revisit', () => {

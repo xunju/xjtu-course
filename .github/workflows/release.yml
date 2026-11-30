@@ -3,37 +3,82 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: Release version
-        required: true
-        default: 1.0.0
-  push:
-    tags: ['v*']
+        description: Optional package.json version to validate (no v prefix)
+        required: false
+      runtime_url:
+        description: HTTPS URL of the prepared portable runtime ZIP
+        required: false
+      runtime_sha256:
+        description: SHA-256 of the portable runtime ZIP
+        required: false
 jobs:
   build:
     runs-on: windows-latest
+    timeout-minutes: 40
     permissions:
       contents: write
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 24
+      - name: Validate release version
+        shell: pwsh
+        env:
+          REQUESTED_VERSION: ${{ inputs.version }}
+        run: |
+          $metadata = Get-Content package.json -Raw | ConvertFrom-Json
+          if ($env:REQUESTED_VERSION -and $env:REQUESTED_VERSION -ne $metadata.version) { throw 'Dispatch version differs from package.json' }
+          if ($env:GITHUB_REF_TYPE -eq 'tag' -and $env:GITHUB_REF_NAME -ne "v$($metadata.version)") { throw 'Release tag differs from package.json' }
       - name: Install Node dependencies
-        run: npm ci --omit=dev
+        run: npm ci
+      - name: Restore verified portable runtime
+        shell: pwsh
+        env:
+          RUNTIME_URL: ${{ inputs.runtime_url || vars.DESKTOP_RUNTIME_URL }}
+          RUNTIME_SHA256: ${{ inputs.runtime_sha256 || vars.DESKTOP_RUNTIME_SHA256 }}
+        run: |
+          if (-not $env:RUNTIME_URL -or $env:RUNTIME_SHA256 -notmatch '^[a-fA-F0-9]{64}$') { throw 'Provide a prepared runtime ZIP URL and SHA-256; incomplete installers are forbidden' }
+          $uri = [uri]$env:RUNTIME_URL
+          if ($uri.Scheme -ne 'https' -or $uri.UserInfo) { throw 'Runtime ZIP must use HTTPS without embedded credentials' }
+          $archive = Join-Path $env:RUNNER_TEMP 'xjtu-portable-runtime.zip'
+          Invoke-WebRequest -Uri $uri -OutFile $archive
+          if ((Get-FileHash -LiteralPath $archive -Algorithm SHA256).Hash -ne $env:RUNTIME_SHA256) { throw 'Runtime ZIP SHA-256 mismatch' }
+          $runtimeRoot = [IO.Path]::GetFullPath((Join-Path $env:GITHUB_WORKSPACE 'runtime'))
+          Add-Type -AssemblyName System.IO.Compression.FileSystem
+          $zip = [IO.Compression.ZipFile]::OpenRead($archive)
+          try {
+            foreach ($entry in $zip.Entries) {
+              $target = [IO.Path]::GetFullPath((Join-Path $runtimeRoot $entry.FullName))
+              if (-not $target.StartsWith($runtimeRoot + [IO.Path]::DirectorySeparatorChar, [StringComparison]::OrdinalIgnoreCase)) { throw 'Unsafe runtime ZIP entry' }
+            }
+          } finally { $zip.Dispose() }
+          Expand-Archive -LiteralPath $archive -DestinationPath $runtimeRoot -Force
+          npm run verify-runtime
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Run checks
-        run: npm test
+        shell: pwsh
+        run: |
+          npm run check
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          npm test
+          exit $LASTEXITCODE
       - name: Install Inno Setup
         run: choco install innosetup --no-progress -y
       - name: Build installer
-        shell: powershell
-        run: .\scripts\build-installer.ps1 -Iscc "$env:ProgramFiles(x86)\Inno Setup 6\ISCC.exe" -Version "${{ inputs.version || github.ref_name }}"
+        shell: pwsh
+        run: |
+          $env:INNO_SETUP_ISCC = Join-Path ${env:ProgramFiles(x86)} 'Inno Setup 6\ISCC.exe'
+          npm run desktop:package
+          exit $LASTEXITCODE
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
           name: xjtu-course-pdf-installer
-          path: release/*.exe
+          path: dist/XJTU-Course-PDF-Setup-*.exe
+          if-no-files-found: error
       - name: Publish release
         if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
-          files: release/*.exe
+          files: dist/XJTU-Course-PDF-Setup-*.exe

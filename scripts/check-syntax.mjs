@@ -10,8 +10,8 @@ import { promisify } from 'node:util';
 
 const run = promisify(execFile);
 
-const DIRS = ['src', 'lib', 'bin', 'scripts', 'examples'];
-const EXT = /\.(mjs|js)$/;
+const DIRS = ['src', 'lib', 'bin', 'scripts', 'examples', 'desktop'];
+const EXT = /\.(mjs|js|cjs)$/;
 
 // **必须递归**：src/tools/ 这种子目录里的文件不扫，等于给自己留了个"语法错了但 check 通过"的洞。
 async function walk(dir) {

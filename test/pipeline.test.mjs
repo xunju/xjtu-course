@@ -1,264 +1,740 @@
-YªçŠx-®éÜj×¢ëiºÚ+Š§j[h‘éÜ¢éí×n|í:-jZ.¶›­–)Ş³Rò¢ ¢¢—VÆ–æRçFW7BæÖ§2(	BzºşX‹zºşûÉ®yÉòff×Vrxë˜
-x˜~ZÙ(i"'Vå7F÷'–&ö&B(i"ijŞŠˆKª~xš8 ¢¢š®[Šnš¨ÎŠøÇ’‚’y¨Nhê^{«şûÈk:XhÎKˆjÊ8YŞZÙ~jÚ>zîûÈûÈÎKˆŞKéŞ‹YnyÉşZéâE4‚ZëşK‹¾8 ¢¢ğ¦–×÷'BFW7Bg&öÒvæöFS§FW7Bs°¦–×÷'B76W'Bg&öÒvæöFS¦76W'B÷7G&–7Bs°¦–×÷'B²W†V4f–ÆRÒg&öÒvæöFS¦6†–ÆE÷&ö6W72s°¦–×÷'B²W†—7G57–æ2Òg&öÒvæöFS¦g2s°¦–×÷'B²Ö¶GFV×Â&ÒÂw&—FTf–ÆRÒg&öÒvæöFS¦g2÷&öÖ—6W2s°¦–×÷'B²†öÖVF—"ÂF×F—"Òg&öÒvæöFS¦÷2s°¦–×÷'B²¦ö–âÒg&öÒvæöFS§F‚s°¦–×÷'B²&öÖ—6–g’Òg&öÒvæöFS§WF–Âs° ¦–×÷'B°¢'Vå7F÷'–&ö&BÂf÷&ÖDÖæ–fW7BÂf÷&ÖEÆå&Wf–WrÂ6fU7F÷'–&ö&G2À§Òg&öÒrââ÷7&2÷7F÷'–&ö&B÷—VÆ–æRæ§2s°¦–×÷'B²–ÖvUFö¶Vç2Òg&öÒrââ÷7&2÷7F÷'–&ö&B÷F–W'2æ§2s°¦–×÷'B²Æöö·W6VÆÂÒg&öÒrââ÷7&2÷7F÷'–&ö&Bö6VÆÇ2æ§2s°¦–×÷'B²DTdTÅEôddÕTrÒg&öÒrââ÷7&2÷7F÷'–&ö&B÷&ö&Ræ§2s° ¦6öç7B'VâÒ&öÖ—6–g’†W†V4f–ÆR“°¦ÆWB†4ff×VrÒfÇ6S°§G'’²v—B'Vâ„DTdTÅEôddÕTrÂ²r×fW'6–öâuÒ“²†4ff×VrÒG'VS²Ò6F6‚²ò¢iz¢òĞ ¢ò¢¢bKŠ®™YÎZKNYB>ûÈÎX[nKŠŞKˆKŠ®[ŠbãW2y¨NjŠ{8®ûÈkX²6†'Xùn[Š~ûÈ’¢ğ¦7–æ2gVæ7F–öâÖ¶Tf—‡GW&R†F—"’°¢6öç7B÷WBÒ¦ö–â†F—"Âvbæ×Br“°¢6öç7B6öÆ÷'2Ò²s†fcrÂsƒfcrÂsƒfbrÂs†fffcrÂs†fcfbrÂsƒfffbuÓ°¢6öç7B&w2Ò²rÖ†–FUö&ææW"rÂr×brÂvW'&÷"rÂr×’uÓ°¢f÷"†6öç7B2öb6öÆ÷'2’&w2çW6‚‚rÖbrÂvÆff’rÂrÖ’rÂ6öÆ÷#Ö3ÒG¶7Ó§3Ó3#ƒƒ§#Ó#S¦CÓ“°¢&w2çW6‚€¢rÖf–ÇFW%ö6ö×ÆW‚rÂG¶6öÆ÷'2æÖ‚…òÂ’’Óâ²G¶—ÕÖ’æ¦ö–â‚rr—Ö6öæ6CÖãÓc§cÓ¦Ó·eÖÀ¢rÖÖrÂu·eÒrÂrÖ3§brÂvÆ–'ƒ#cBrÂr×&W6WBrÂwVÇG&f7BrÂr×—…öf×BrÂw—WcC#rÂ÷WBÀ¢“°¢v—B'Vâ„DTdTÅEôddÕTrÂ&w2“°¢&WGW&â÷WC°§Ğ §FW7B‚vS&S¢'Vå7F÷'–&ö&BX{®Kˆ[ÊY»â²ZèÎi[Nkˆ^XÙRrÂ7–æ2‡B’Óâ°¢–b‚†4ff×Vr’&WGW&âBç6¶—‚vff×Vræ÷BöâD‚r“°¢6öç7BF—"Òv—BÖ¶GFV×†¦ö–â‡F×F—"‚’ÂvG6‚×—RÒr’“°¢BægFW"‚‚’Óâ&Ò†F—"Â²&V7W'6—fS¢G'VRÂf÷&6S¢G'VRÒ’“°¢6öç7Bf–ÆRÒv—BÖ¶Tf—‡GW&R†F—"“° ¢6öç7B"Òv—B'Vå7F÷'–&ö&B‡²–çWC¢f–ÆRÂÖ„g&ÖW3¢BÂ–6³¢w6†'rÂ6÷W&6T†6ƒ¢G'VRÒ“°¢76W'BæWVÂ‡"ç6†VWG2æÆVæwF‚Â“°¢6öç7B6†VWBÒ"ç6†VWG5³Ó°¢76W'BæWVÂ‡6†VWBæ'VffW"æÆVæwF‚Â6†VWBçv–GF‚¢6†VWBæ†V–v‡B¢2“°¢76W'BæWVÂ‡6†VWBæ6VÆÇ2æÆVæwF‚ÂB“°¢76W'Bæö²‡6†VWBçv–GF‚¢6†VWBæ†V–v‡BÃÒcCóÂ~KˆŞŠú^‹h^X8ş{Jš(Nzérr“° ¢òòi{n™{NzXÙ^‹>8šin[îy»hê^8‰ŞYÊz©~Xú>XhP¢f÷"†ÆWB’Ò²’Â6†VWBæ6VÆÇ2æÆVæwFƒ²’²²’°¢76W'BæWVÂ‡6†VWBæ6VÆÇ5¶•ÒçE÷7F'BÂ6†VWBæ6VÆÇ5¶’ÒÒçEöVæB“°¢76W'Bæö²‡6†VWBæ6VÆÇ5¶•ÒçEög&ÖRâ6†VWBæ6VÆÇ5¶’ÒÒçEög&ÖR“°¢76W'Bæö²‡6†VWBæ6VÆÇ5¶•ÒçF–W"ãÒbb6†VWBæ6VÆÇ5¶•ÒçF–W"ÃÒ‚Â~jøşjÎ˜;ŞŠhiÈj>KØÒr“°¢Ğ¢76W'BæWVÂ‡6†VWBæ6VÆÇ5³ÒçE÷7F'BÂ“°¢76W'Bæö²„ÖF‚æ'2‡"çv–æF÷rçFòÒb’Âã"“° ¢6öç7BFW‡BÒf÷&ÖDÖæ–fW7B‡"“°¢òòkˆ^XÙ^hª^y¨NiŠò¢®iÈ[şjÂ¢®ûÈjŠYè¾yÈ¾X‹y¨NiÈ{8®˜*>[ÊûÈûÈÎKˆŞiŠş[›>YØ~XÀ¢76W'BæÖF6‚‡FW‡BÂæWr&VtW‡†6VÆÃãÒG·6†VWBæ6VÆÅw×‚G·6†VWBæ6VÆÄ‡Ö’“°¢òòFö¶Vâ[ø^š¾hÈ’¢®Zéî™˜^X8ş{J¢®zé~ûÈX8ş{J;scSûÈÎYËiÛòSCL+.ûÈÎ[šb#NûÈûÈÎKˆŞiŠşKˆKŠ®[‹i[8 ¢òò‹ù˜xÎKˆŞXijÛ¾i[ZÙ~ûÉ®Y»îš¹KÉ®™¨ò.šn˜:i{n™{NhªÎZKB.‹ù{¾Š8^š[[ŠnXùXÉnûÈÎXijÛ¾K¨njøşjÊ˜;Ş[é~‹[~iK8 ¢6öç7BW‡V7EFö¶Vç2Ò–ÖvUFö¶Vç2‡6†VWBçv–GF‚Â6†VWBæ†V–v‡B“°¢76W'Bæö²†W‡V7EFö¶Vç2âbbW‡V7EFö¶Vç2ÃÒ#B“°¢76W'BæÖF6‚‡FW‡BÂæWr&VtW‡†Fö¶Vç3Ò"G¶W‡V7EFö¶Vç7Ò&’À¢Kˆ[ÊY»îŠhhÈ’G·6†VWBçv–GF‡×‚G·6†VWBæ†V–v‡GÒy¨NZéî™˜^X8ş{Jhª^ûÈÎZéî[érG¶W‡V7EFö¶Vç7Ö“°¢76W'BæÖF6‚‡FW‡BÂöff×VsÒ%µâ%Ò²"ò“°¢76W'BæÖF6‚‡FW‡BÂ÷6†#ScÒ%³Ó–Öe×³cGÒ"ò“°¢76W'BæÖF6‚‡FW‡BÂ÷Æã¢7G&FVw“Ö6ö×7Bò“°¢76W'BæÖF6‚‡FW‡BÂ÷F–W'2òÂ~j>KØŞXˆn[ˆ>ŠhXi‹ù¾kˆ^XÙRr“°§Ò“° §FW7B‚vS&S¢KªN{¹™˜NK»ny¨N[ø^š¾iŠşyÉòä~ûÈŠ;‚$t"KÉ®Š*¾XŠBÖÆf÷&ÖVNûÈ’rÂ7–æ2‡B’Óâ°¢–b‚†4ff×Vr’&WGW&âBç6¶—‚vff×Vræ÷BöâD‚r“°¢6öç7BF—"Òv—BÖ¶GFV×†¦ö–â‡F×F—"‚’ÂvG6‚×—RÒr’“°¢BægFW"‚‚’Óâ&Ò†F—"Â²&V7W'6—fS¢G'VRÂf÷&6S¢G'VRÒ’“°¢6öç7Bf–ÆRÒv—BÖ¶Tf—‡GW&R†F—"“° ¢6öç7B"Òv—B'Vå7F÷'–&ö&B‡²–çWC¢f–ÆRÂÖ„g&ÖW3¢BÒ“°¢6öç7B²ærÂ'VffW"Âv–GF‚Â†V–v‡BÒÒ"ç6†VWG5³Ó°¢76W'Bæö²‡ærbbæræÆVæwF‚âÂ~[ø^š¾[ŠbärZÙ~ˆ¨"r“°¢76W'BæWVÂ‡ærç7V&'&’ƒÂ‚’çFõ7G&–ær‚v†W‚r’Âsƒ“SFSCsCrÂuäršÙNi[r“°¢76W'BæWVÂ‡ærç&VET–çC3$$Rƒb’Âv–GF‚Ât”„E"ZëŞ[ªn[©NKˆîyK¾[ˆ>Kˆˆ{Br“°¢76W'BæWVÂ‡ærç&VET–çC3$$Rƒ#’Â†V–v‡BÂt”„E"š¹[ªn[©NKˆîyK¾[ˆ>Kˆˆ{Br“°¢76W'Bæö²‡æræÆVæwF‚Â'VffW"æÆVæwF‚Âuär[©NjùNŠ;‚$t"[şûÈŠûNiˆîyÉşy¨N{Énz‹ø~ûÈ’r“°§Ò“° §FW7B‚vS&S¢Væ6öFSÖfÇ6Ri{nKˆŞKª~yIòä~ûÈ„4Ä’ˆz®[{‰Şy¹ûÈ’rÂ7–æ2‡B’Óâ°¢–b‚†4ff×Vr’&WGW&âBç6¶—‚vff×Vræ÷BöâD‚r“°¢6öç7BF—"Òv—BÖ¶GFV×†¦ö–â‡F×F—"‚’ÂvG6‚×—RÒr’“°¢BægFW"‚‚’Óâ&Ò†F—"Â²&V7W'6—fS¢G'VRÂf÷&6S¢G'VRÒ’“°¢6öç7Bf–ÆRÒv—BÖ¶Tf—‡GW&R†F—"“°¢6öç7B"Òv—B'Vå7F÷'–&ö&B‡²–çWC¢f–ÆRÂÖ„g&ÖW3¢BÂVæ6öFS¢fÇ6RÒ“°¢76W'BæWVÂ‡"ç6†VWG5³ÒçærÂVæFVf–æVB“°§Ò“° §FW7B‚vS&S¢i{n™{Nz©~Xú®Šhny¹nz©~Xú>Xh^ûÈÎkˆ^XÙ^šinŠÎXiiˆâv–æF÷rrÂ7–æ2‡B’Óâ°¢–b‚†4ff×Vr’&WGW&âBç6¶—‚vff×Vræ÷BöâD‚r“°¢6öç7BF—"Òv—BÖ¶GFV×†¦ö–â‡F×F—"‚’ÂvG6‚×—RÒr’“°¢BægFW"‚‚’Óâ&Ò†F—"Â²&V7W'6—fS¢G'VRÂf÷&6S¢G'VRÒ’“°¢6öç7Bf–ÆRÒv—BÖ¶Tf—‡GW&R†F—"“° ¢6öç7B"Òv—B'Vå7F÷'–&ö&B‡²–çWC¢f–ÆRÂg&öÓ¢"ÂFó¢BÂÖ„g&ÖW3¢BÒ“°¢76W'Bæö²‡"çv–æF÷ræg&öÒãÒã“’bb"çv–æF÷ræg&öÒÃÒ"ã“°¢f÷"†6öç7B2öb"ç6†VWG5³Òæ6VÆÇ2’°¢76W'Bæö²†2çEög&ÖRãÒã’bb2çEög&ÖRÃÒBãÂ[ŠrG¶2çEög&ÖWÒ‹yX{®z©~Xú6“°¢Ğ¢6öç7BFW‡BÒf÷&ÖDÖæ–fW7B‡"“°¢76W'BæÖF6‚‡FW‡BÂ÷v–æF÷sÒ#%ÂãÓEÂã"ò“°¢òòXÙ^Y»îi{nKˆŞXhŞXi’&–ÖvR.ûÈ{ªşXi~KÙûÈûÈÎZI®Y»îi{nh˜Ş[Š`¢76W'BæÖF6‚‡FW‡BÂö6VÆÂÒò“°¢76W'BæÖF6‚‡FW‡BÂö³ÕÆBò“°¢76W'BæÖF6‚‡FW‡BÂ÷VæÆ&VÆVB6VÆÇ2&RFF–ærò“°§Ò“° §FW7B‚vS&S¢6fU7F÷'–&ö&G2‰Şy¹ûÈZI®[Êi{n[Šn[¨şXû~ûÈ’rÂ7–æ2‡B’Óâ°¢–b‚†4ff×Vr’&WGW&âBç6¶—‚vff×Vræ÷BöâD‚r“°¢6öç7BF—"Òv—BÖ¶GFV×†¦ö–â‡F×F—"‚’ÂvG6‚×—RÒr’“°¢BægFW"‚‚’Óâ&Ò†F—"Â²&V7W'6—fS¢G'VRÂf÷&6S¢G'VRÒ’“°¢6öç7Bf–ÆRÒv—BÖ¶Tf—‡GW&R†F—"“° ¢òò[Êi[KˆŞXhŞyKXø.i[Xk>Zé®ûÈÎiŠşhé.[ˆ>Yšzé~X{®iÚ^y¨NûÉ¾‹ù˜xÎXú®š¨ÎŠø.‰Şy¹i[˜xòÒ[Êi[ ¢6öç7B"Òv—B'Vå7F÷'–&ö&B‡²–çWC¢f–ÆRÂÖ„g&ÖW3¢3Â7G&FVw“¢vgVÆÂrÒ“°¢76W'Bæö²‡"ç6†VWG2æÆVæwF‚ãÒ“°¢6öç7BF‡2Òv—B6fU7F÷'–&ö&G2‡"Â¦ö–â†F—"Âv÷WBçærr’“°¢76W'BæWVÂ‡F‡2æÆVæwF‚Â"ç6†VWG2æÆVæwF‚“°¢–b‡F‡2æÆVæwF‚â’76W'Bæö²‡F‡5³ÒæVæG5v—F‚‚v÷WBÓ"çærr’“°¢VÇ6R76W'Bæö²‡F‡5³ÒæVæG5v—F‚‚v÷WBçærr’“°§Ò“° §FW7B‚vS&S¢zÊÎK¨ÎjÊ‹>yJYŞKŠŞ{É>ZÙûÈXˆ~x+KˆŞ˜xŞhš¾ûÈ’rÂ7–æ2‡B’Óâ°¢–b‚†4ff×Vr’&WGW&âBç6¶—‚vff×Vræ÷BöâD‚r“°¢6öç7BF—"Òv—BÖ¶GFV×†¦ö–â‡F×F—"‚’ÂvG6‚×—RÒr’“°¢6öç7B66†TF—"Òv—BÖ¶GFV×†¦ö–â‡F×F—"‚’ÂvG6‚Ö66†RÒr’“°¢6öç7B&WbÒ&ö6W72æVçbäE4…õd”DTõô44„UôD•#°¢&ö6W72æVçbäE4…õd”DTõô44„UôD•"Ò66†TF—#°¢BægFW"†7–æ2‚’Óâ°¢–b‡&WbÓÓÒVæFVf–æVB’FVÆWFR&ö6W72æVçbäE4…õd”DTõô44„UôD•#°¢VÇ6R&ö6W72æVçbäE4…õd”DTõô44„UôD•"Ò&Wc°¢v—B&Ò†F—"Â²&V7W'6—fS¢G'VRÂf÷&6S¢G'VRÒ“°¢v—B&Ò†66†TF—"Â²&V7W'6—fS¢G'VRÂf÷&6S¢G'VRÒ“°¢Ò“°¢6öç7Bf–ÆRÒv—BÖ¶Tf—‡GW&R†F—"“° ¢6öç7Bf—'7BÒv—B'Vå7F÷'–&ö&B‡²–çWC¢f–ÆRÂÖ„g&ÖW3¢BÂVæ6öFS¢fÇ6RÒ“°¢6öç7B6V6öæBÒv—B'Vå7F÷'–&ö&B‡²–çWC¢f–ÆRÂÖ„g&ÖW3¢BÂVæ6öFS¢fÇ6RÒ“°¢76W'BæWVÂ†f—'7Bæ66†VBÂfÇ6R“°¢76W'BæWVÂ‡6V6öæBæ66†VBÂG'VRÂ~zÊÎK¨ÎjÊ[©NYŞKŠŞ{É>ZÙ‚r“°¢76W'BæFVWWVÂ†f—'7Bæ7WG2æÖ‚†2’Óâ2çB’Â6V6öæBæ7WG2æÖ‚†2’Óâ2çB’Â~KŠNjÊXˆ~x+[ø^š¾Kˆˆ{Br“°§Ò“° §FW7B‚vS&S¢66†SÖfÇ6Ri{nKˆŞŠû¾Xi{É>ZÙ‚rÂ7–æ2‡B’Óâ°¢–b‚†4ff×Vr’&WGW&âBç6¶—‚vff×Vræ÷BöâD‚r“°¢6öç7BF—"Òv—BÖ¶GFV×†¦ö–â‡F×F—"‚’ÂvG6‚×—RÒr’“°¢BægFW"‚‚’Óâ&Ò†F—"Â²&V7W'6—fS¢G'VRÂf÷&6S¢G'VRÒ’“°¢6öç7Bf–ÆRÒv—BÖ¶Tf—‡GW&R†F—"“°¢6öç7B#Òv—B'Vå7F÷'–&ö&B‡²–çWC¢f–ÆRÂÖ„g&ÖW3¢BÂVæ6öFS¢fÇ6RÂ66†S¢fÇ6RÒ“°¢6öç7B#"Òv—B'Vå7F÷'–&ö&B‡²–çWC¢f–ÆRÂÖ„g&ÖW3¢BÂVæ6öFS¢fÇ6RÂ66†S¢fÇ6RÒ“°¢76W'BæWVÂ‡#æ66†VBÂfÇ6R“°¢76W'BæWVÂ‡#"æ66†VBÂfÇ6R“°§Ò“° §FW7B‚vS&S¢™Ùîk9R–6²z¸¾X‹¾h©¾™IûÈKˆŞ‹yff×V~ûÈ’rÂ7–æ2‚’Óâ°¢v—B76W'Bç&V¦V7G2‚‚’Óâ'Vå7F÷'–&ö&B‡²–çWC¢w‚æ×BrÂ–6³¢v&ÇW''’rÒ’Â&ævTW'&÷"“°§Ò“° §FW7B‚~hù.K»nhê^{«ó¢Ç’‚’k:XhÎKˆKŠ®Xú²f–FVõ÷7F÷'–&ö&By¨N[z^X[rrÂ7–æ2‡B’Óâ°¢6öç7B†÷7BÒ¦ö–â††öÖVF—"‚’ÂræG6‚÷&öf–ÆW2öæöFUöÖöGVÆW2ôFVW6VV²Ö’öG6‚×FööÇ2öÆ–"ö–æFW‚æ§2r“°¢òò4’Kˆ®k*iÈ’E4‚ZëşK‹¾XÈ^ûÈÆÇ’‚’KÉ®h©²&6ææ÷B&W6öÇfR"(	N(	B˜*>iŠşiÈhHşK‹®K˜¾ûÈÎ‹{>‹ø~XÛ>Xúğ¢–b‚W†—7G57–æ2††÷7B’’&WGW&âBç6¶—‚væòÆö6ÂE4‚–ç7FÆÂ„FVW6VV²Ö’öG6‚×FööÇ2’r“°¢–b‚&ö6W72æVçbäE4…õDôôÅ5õD‚’&ö6W72æVçbäE4…õDôôÅ5õD‚Ò†÷7C°¢6öç7B²Ç’ÂæÖS¢ÇVv–äæÖRÂ–æ¦V7BÒÒv—B–×÷'B‚rââ÷7&2ö–æFW‚æ§2r“°¢76W'BæWVÂ‡ÇVv–äæÖRÂvG6‚×f–FVò×7F÷'–&ö&Br“°¢òò¢®KˆŞˆ;ŞZ;iˆâGF6†ÖVçG2¢®ûÉ¦6÷&F—2y¨B–æ¦V7BiŠşzÎKéŞ‹YnûÈÎiÈŞXª{Ë®ZKi{bÇ’kKˆŞŠ*¾‹>yJûÈÀ¢òòhù.K»n[k‹ùÎXÎYÊ‚.Xª‹ÛŞKŠÒ.ûÈyJh‹~Kê~ŠxëûÉ®Š8^ZèÎhù.K»bE4‚XÚjÛ¾ûÈ8.Šx7&2ö–æFW‚æ§>8 ¢76W'BæFVWWVÂ†–æ¦V7BÂ²wFööÇ2uÒ“° ¢6öç7B&Vv—7FW&VBÒµÓ°¢ÆWBF—7÷6VBÒ°¢6öç7B6fVBÒµÓ°¢6öç7B7G‚Ò°¢FööÇ3¢²&Vv—7FW#¢‡FööÂ’Óâ²&Vv—7FW&VBçW6‚‡FööÂ“²&WGW&â‚’Óâ²F—7÷6VB³Ò²Ó²ÒÒÀ¢GF6†ÖVçG3¢°¢6fT–ÖvS¢7–æ2†–çWB’Óâ°¢6fVBçW6‚†–çWB“°¢&WGW&â²GF6†ÖVçD–C¢w7GV"rÂÖVF–G—S¢–çWBæÖVF–G—RÂ'—FW3¢–çWBæFFæÆVæwF‚Ó°¢ÒÀ¢ÒÀ¢Ó°¢G'’°¢6öç7BF—7÷6W"Òv—BÇ’†7G‚“°¢76W'BæFVWWVÂ‡&Vv—7FW&VBæÖ‚‡B’ÓâBææÖR’ç6÷'B‚’À¢²wf–FVõöÆö6FRrÂwf–FVõ÷&ö&RrÂwf–FVõ÷7F÷'–&ö&BrÂwf–FVõ÷7V'F—FÆW2rÂwf–FVõ÷¦ööÒuÒ“°¢76W'BæWVÂ‡G—VöbF—7÷6W"ÂvgVæ7F–öârÂvÇ’[ø^š¾‹ùNY¹âF—7÷6W"r“°¢F—7÷6W"‚“°¢76W'BæWVÂ†F—7÷6VBÂRÂ~K©NKŠ®[z^X[~˜;Ş[©NŠ*¾˜x®iKâr“°¢òòyÉş‹yKˆjÊW†V7WF^ûÈÎzîKùŞKªN{¹™˜NK»ny¨NiŠşyÉòä~ûÈ‹ùKˆiÚˆ;Şh©>KØş{«şKˆ®˜*>KŠ¢ÖÆf÷&ÖVBK¨¾iX^ûÈ¢6öç7BF—#"Òv—BÖ¶GFV×†¦ö–â‡F×F—"‚’ÂvG6‚ÖW†V2Òr’“°¢BægFW"‚‚’Óâ&Ò†F—#"Â²&V7W'6—fS¢G'VRÂf÷&6S¢G'VRÒ’“°¢6öç7Bf—‡GW&RÒv—BÖ¶Tf—‡GW&R†F—#"“°¢6öç7B7F÷'–&ö&BÒ&Vv—7FW&VBæf–æB‚‡B’ÓâBææÖRÓÓÒwf–FVõ÷7F÷'–&ö&Br“°¢6öç7BfÇVRÒv—B7F÷'–&ö&BæW†V7WFR‡²–çWC¢f—‡GW&RÂÖ„g&ÖW3¢BÒ“°¢76W'BæWVÂ‡6fVBæÆVæwF‚ÂÂ~[©NhùKªNKˆ[ÊY»âr“°¢76W'BæWVÂ‡6fVE³ÒæÖVF–G—RÂv–ÖvR÷ærr“°¢76W'BæWVÂ‡6fVE³ÒæFFç7V&'&’ƒÂ‚’çFõ7G&–ær‚v†W‚r’Âsƒ“SFSCsCrÂ~[ø^š¾iŠòäršÙNi[r“°¢76W'BæÖF6‚‡fÇVRçFW‡BÂóÇ7F÷'–&ö&EµÇ5Å5Ò¦6VÆÂò“°¢76W'BæWVÂ‡fÇVRæ–ÖvW2æÆVæwF‚Â“° ¢òòÆö6FRK™şŠhyÉş‹yKˆjÊûÉ®‹ùiÚkX¾Šù^[iŠò—77VR˜xÎ˜*>KŠ¢&VfW&Væ6TW'&÷"y¨NY¹î[Ù.ZèXÚ°¢òòûÈƒãBãkÈşK¨b–×÷'Bâââg&öÒrâöÆö6FRæ§2vûÈÎ[z^X[~Kˆ‹>[[JûÈÎˆÎkX¾Šù^[Ù>i{nk*Šhny¹nX‹ûÈ¢6öç7BÆö6FRÒ&Vv—7FW&VBæf–æB‚‡B’ÓâBææÖRÓÓÒwf–FVõöÆö6FRr“°¢6öç7BÇbÒv—BÆö6FRæW†V7WFR‡²–çWC¢f—‡GW&RÂVW'“¢~kX¾ŠùRrÒ“°¢76W'BæWVÂ‡G—VöbÇbçFW‡BÂw7G&–ærr“°¢76W'Bæö²†ÇbçFW‡BæÆVæwF‚âÂvÆö6FR[ø^š¾‹ùNY¹îKˆjë^XúşŠû¾ih~iÊÂr“° ¢òò¦ööÒK™şŠhyÉş‹yKˆjÊûÉ®z©~Xú>iKnz¨N8XÙ^Y»î8jÎi[›¹ŠêB`¢6fVBæÆVæwF‚Ò°¢6öç7B¦ööÒÒ&Vv—7FW&VBæf–æB‚‡B’ÓâBææÖRÓÓÒwf–FVõ÷¦ööÒr“°¢6öç7B¢Òv—B¦ööÒæW†V7WFR‡²–çWC¢f—‡GW&RÂg&öÓ¢ÂFó¢2Ò“°¢76W'BæWVÂ‡6fVBæÆVæwF‚Â“°¢76W'BæWVÂ‡6fVE³ÒæFFç7V&'&’ƒÂ‚’çFõ7G&–ær‚v†W‚r’Âsƒ“SFSCsCr“°¢76W'BæÖF6‚‡¢çFW‡BÂ÷v–æF÷sÒ#ÂãÓ5Âã"ò“° ¢òò&ö&RK™şyÉş‹yKˆjÊûÉ®KˆŞXùn[Š~8KˆŞˆ«™+ûÈÎXú®Šû¾ZëYšZK@¢6öç7B&ö&RÒ&Vv—7FW&VBæf–æB‚‡B’ÓâBææÖRÓÓÒwf–FVõ÷&ö&Rr“°¢6öç7BÒv—B&ö&RæW†V7WFR‡²–çWC¢f—‡GW&RÒ“°¢76W'BæÖF6‚‡çFW‡BÂóÇf–FVõµãåÒ¦GW&F–öãÒ#eÂãò“°¢òò‹ùKŠ¢f—‡GW&RXú®iÈŠxnš)kXûÈÎjÚ>Z[ŞŠhny¹b.k*™û>‹Ú‚.y¨NXˆniJğ¢76W'BæÖF6‚‡çFW‡BÂöVF–óÒ&æò"ò“°¢76W'BæÖF6‚‡çFW‡BÂöæòVF–òG&6²ò“°¢Ò6F6‚†W'&÷"’°¢–b‚ô6ææ÷Bf–æB6¶vWÄ6ææ÷Bf–æBÖöGVÆRòçFW7B…7G&–ær†W'&÷"’’’°¢&WGW&âBç6¶—‚v†÷7BFVW6VV²Ö’öG6‚×FööÇ2æ÷B&W6öÇf&ÆR†W&Rr“°¢Ğ¢F‡&÷rW'&÷#°¢Ğ§Ò“° ¢ò¢ÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒÒh›˜xşZHŞyJhš¾høò¢ğ §FW7B‚vS&S¢KÊXZR&V6ö×WFVBi{nKˆŞXhŞˆz®[{hš¾høòrÂ7–æ2‡B’Óâ°¢–b‚†4ff×Vr’&WGW&âBç6¶—‚vff×Vræ÷BöâD‚r“°¢6öç7BF—"Òv—BÖ¶GFV×†¦ö–â‡F×F—"‚’ÂvG6‚×—RÒr’“°¢BægFW"‚‚’Óâ&Ò†F—"Â²&V7W'6—fS¢G'VRÂf÷&6S¢G'VRÒ’“°¢6öç7Bf–ÆRÒv—BÖ¶Tf—‡GW&R†F—"“²òò‹ùjë^kX¾Šù^x˜~iÊÎ‹ª¾iÈXˆ~x+ ¢6öç7B÷vâÒv—B'Vå7F÷'–&ö&B‡²–çWC¢f–ÆRÂÖ„g&ÖW3¢BÂVæ6öFS¢fÇ6RÒ“°¢76W'Bæö²†÷vâæ7WG2æÆVæwF‚âÂ~jÚ>[‹hš¾høş[©Nh›îX‹Xˆ~x+’r“° ¢òòk:XZ^KˆK»Ò.z©~Xú>ZIny¨NXˆ~x+’.ûÉ®Zh.iéÎzê{«şˆz®[{Xøhš¾K¨nKˆ˜ŞûÈÎ[KÉ®h›îX‹yÉşZéîXˆ~x+ûÈÎkX¾Šù^ZK‹JP¢6öç7B–æ¦V7FVBÒv—B'Vå7F÷'–&ö&B‡°¢–çWC¢f–ÆRÂÖ„g&ÖW3¢BÂVæ6öFS¢fÇ6RÀ¢&V6ö×WFVC¢²7WG3¢·²C¢“’ÕÒÂ7VÖÖ'“¢²g&ÖW3¢Â“¢ÒÂF‡&W6†öÆC¢"ÒÀ¢Ò“°¢76W'BæWVÂ†–æ¦V7FVBæ7WG2æÆVæwF‚ÂÂ~[©NZèÎXZ˜x~yJk:XZ^y¨NXˆ~x+ûÈK‰N[{.hÈz©~Xú>‹ø~kºNûÈ’r“°§Ò“° §FW7B‚vf÷&ÖE&ö&S¢™[şx˜~{¹KŠNzxŞŠû¾k9^[›nj~iˆîXš~˜şûÈÎyúŞx˜~KˆŞY[YzbrÂ7–æ2‚’Óâ°¢6öç7B²f÷&ÖE&ö&RÒÒv—B–×÷'B‚rââ÷7&2÷7F÷'–&ö&B÷—VÆ–æRæ§2r“°¢6öç7B&6RÒ°¢v–GFƒ¢“#Â†V–v‡C¢ƒÂg3¢#BÂ7V7C¢bò’Â&÷FF–öã¢À¢f–FVô6öFV3¢vƒ#cBrÂ6öçF–æW#¢v×BrÂ†4VF–ó¢G'VRÂVF–ô6öFV3¢v2rÀ¢†57V'F—FÆS¢G'VRÂFƒ¢væ×BrÀ¢Ó°¢6öç7BÆöærÒv—Bf÷&ÖE&ö&R‡²ââæ&6RÂGW&F–öã¢“3Ò“°¢76W'BæÖF6‚†ÆöærÂõ5E%T5EU$RÂ‡7ö–Ç2F†RVæF–æuÂ’ò“°¢76W'BæÖF6‚†ÆöærÂõ4UTTä4RÂ†æò7ö–ÆW'2ò“° ¢6öç7B6†÷'BÒv—Bf÷&ÖE&ö&R‡²ââæ&6RÂGW&F–öã¢3Ò“°¢76W'BæÖF6‚‡6†÷'BÂööæR6ÆÂ—2Væ÷Vv‚ò“°¢76W'Bæö²‚õ5E%T5EU$RòçFW7B‡6†÷'B’Â~yúŞx˜~KˆŞŠú^X{®xë™[şx˜~jŠiÛòr“°¢76W'Bæö²‡6†÷'Bç7Æ—B‚uÆâr’æÆVæwF‚ÃÒ2ÂyúŞx˜~ih~iÊÎ[©N[èyúŞûÈÎZéî[érG·6†÷'Bç7Æ—B‚uÆâr’æÆVæwF‡ÒŠÆ“°§Ò“° §FW7B‚vf÷&ÖE&ö&S¢iÈZÙ~[™^‹Úi{nKˆŞhù5.ûÈZÙ~[™^‹ÚXXŞ‹KXøiÈXxnûÈ’rÂ7–æ2‚’Óâ°¢6öç7B²f÷&ÖE&ö&RÒÒv—B–×÷'B‚rââ÷7&2÷7F÷'–&ö&B÷—VÆ–æRæ§2r“°¢6öç7BFW‡BÒv—Bf÷&ÖE&ö&R‡°¢v–GFƒ¢“#Â†V–v‡C¢ƒÂg3¢#BÂ7V7C¢bò’Â&÷FF–öã¢À¢f–FVô6öFV3¢vƒ#cBrÂ6öçF–æW#¢v×BrÂ†4VF–ó¢G'VRÂVF–ô6öFV3¢v2rÀ¢†57V'F—FÆS¢G'VRÂFƒ¢væ×BrÂGW&F–öã¢3À¢Ò“°¢76W'Bæö²‚÷G&ç67&—F–öâ—2ôdbòçFW7B‡FW‡B’Â~iÈZÙ~[™^‹Ú[KˆŞŠú^h«h
-‚5"r“°§Ò“° ¢ò¢ ¢¢k*˜XÒ¶W’i{ny¨B&ö&R[ø^š²¢®hùX˜ŞŠûNkˆ^jY®‹ÚÎXiKˆŞKÉ®XùyIò¢®ûÈÎY
-nX‰jŠYè¾KÉ®xZr&×W7B6öÖRg&öÒ5" ¢¢˜*>Xú^ŠùŞhêijÒ.XûŠøŞššÎKˆ®[iÚ^K¨b.ûÈÎiÈYîh»şX‹KˆKŠ®™Ù›¹y¨Nz›®kˆ^XÙR(	N(	BKŠŞ™{Nk*iÈK»¾KÙ^KˆjÚ^Y®ŠøZè>XéşYº8 ¢¢ğ§FW7B‚vf÷&ÖE&ö&S¢k*iÈZÙ~[™^‹ÚXøk*˜XÒ¶W’i{n[ø^š¾y»NŠûB.‹ÚÎXiKˆŞKÉ®XùyIò"rÂ7–æ2‚’Óâ°¢6öç7B²f÷&ÖE&ö&RÒÒv—B–×÷'B‚rââ÷7&2÷7F÷'–&ö&B÷—VÆ–æRæ§2r“°¢6öç7B&Wd¶W’Ò&ö6W72æVçbäE4…ô5%ô´U“°¢6öç7B&Wd&6RÒ&ö6W72æVçbäE4…ô5%ô$4UõU$Ã°¢6öç7B&Wd†öÖRÒ&ö6W72æVçbäE4…ô„ôÔS°¢FVÆWFR&ö6W72æVçbäE4…ô5%ô´U“°¢FVÆWFR&ö6W72æVçbäE4…ô5%ô$4UõU$Ã°¢òò¢®™©Nzk¾iÊÎiË®˜XŞ{Úâ¢®ûÉ®[ÈXùiË®Kˆ¢âòæG6‚ö7"æ§6öâ[‹[‹hÈ~Y	iÊÎiË¢5.ûÈÎŠû¾Zè>KÉ®Šê‹ùiÚyJKè¾ZKXë¾hHşK˜¢6öç7BV×G”†öÖRÒv—BÖ¶GFV×¹ó»h‘éì¶»§q«^u»ï&¹æî9kîyb)9£k¹/&ºaáùî¬ûï"‹È9`#z$/ymë»ï"{ï#9/a¹k ù«hù¦+ù© ¹oíHˆ9."¹ïîú/i¹æ¡:`¨ùìnùê¥ùcèÈ8 %8 %ˆËÈ9. 9b Œ9b!¹æ¡º$/ymëˆ¹g*9bª9å.úaã9i&¹cb¹¦+ù£h¹o(9å.øà ¹k ycëùl$y¢©{ï&ŒH9b!¹æ¡9èk:eê9©æøà ‚ˆÛÛœİ]ZY]HØ\œ˜[Y\ÊLŒ
-NÂˆÛÛœİŒHH™Yš[™Pİ]ĞUÚ[™İÊÂˆİ]Îˆ]ZY]œÎˆœÌKÛØ\œÙPİ]ÎˆŞÈˆKØÛÜ™NˆŒWKÚ[”İ\ˆÚ[‘\ˆ‹Ú[”ÙXÎˆ‹ˆJNÂˆ\ÜÙ\™\]X[
-ŒKœ™Yš[™Y›[™İ	ÌŒ9b!¹.#yi'ùâè;ï#9.#z+ézaáùî¬ÉÊNÂˆ\ÜÙ\™\]X[
-ŒK˜İ]Ë›[™İK	ùn¥9/çyåfyì¥ùb)9îäù§§	ÊNÂ‚ˆËÈ9ç'ù«hùæ¡9i)ú-ìùcæ;ï"Ì9b!»ï"yáiù¨-úaáùî¬ÂˆÛÛœİİYHØ\œ˜[Y\ÊLÌ
-NÂˆÛÛœİŒˆH™Yš[™Pİ]ĞUÚ[™İÊÂˆİ]ÎˆİYœÎˆœÌKÛØ\œÙPİ]ÎˆŞÈˆKØÛÜ™NˆÌWKÚ[”İ\ˆÚ[‘\ˆ‹Ú[”ÙXÎˆ‹ˆJNÂˆ\ÜÙ\™\]X[
-Œ‹œ™Yš[™Y›[™İK	ÍÌ9b!¹n¥:+ézaáùî¬ÉÊNÂˆ\ÜÙ\›ÚÊŒ‹˜İ]Ë›[™İHL9n¥9îá¹b)9aî¹i&¹b ;ï#9k§¹o¥È	ÜŒ‹˜İ]Ë›[™İX
-NÂŸJNÂ‚\İ
-	ÙL™NˆÙ[ÎŒH9l,yç'ùæ¡9îæy. 9n)È8 %8 %9.#y¤bˆ°åÌ»ï#9®!ycey.gù.#z+í:,#‰Ë\Ş[˜È
-
-HOˆÂˆYˆ
-Z\Ñ™›\YÊH™]\›ˆœÚÚ\
-	Ù™›\YÈ›İÛˆU	ÊNÂˆÛÛœİ\ˆH]ØZ]ZÙ[\
-›Ú[Š\\Š
-K	ÙÚ\\KIÊJNÂˆ˜Y\Š
+/**
+ * pipeline.test.mjs â€” ç«¯åˆ°ç«¯ï¼šçœŸ ffmpeg ç°é€ ç‰‡å­ â†’ runStoryboard â†’ æ–­è¨€äº§ç‰©ã€‚
+ * é¡ºå¸¦éªŒè¯ apply() çš„æ¥çº¿ï¼ˆæ³¨å†Œä¸€æ¬¡ã€åå­—æ­£ç¡®ï¼‰ï¼Œä¸ä¾èµ–çœŸå® DSH å®¿ä¸»ã€‚
+ */
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { execFile } from 'node:child_process';
+import { existsSync } from 'node:fs';
+import { mkdtemp, rm, writeFile } from 'node:fs/promises';
+import { homedir, tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { promisify } from 'node:util';
 
-HOˆ›J\‹È™Xİ\œÚ]™NˆYK›Ü˜ÙNˆYHJJNÂˆÛÛœİš[HH]ØZ]XZÙQš^\™J\ŠNÂˆÛÛœİİ]ÈH\œ˜^K™œ›ÛJÈ[™İˆHK
-ËJHOˆ
-ÈˆŒˆ
-ÈH
-ˆŒ‹ØÛÜ™NˆLJJNÂˆÛÛœİˆH]ØZ][”İÜX›Ø\™
-Âˆ[œ]ˆš[Kœ›ÛNˆÎˆ‹X^œ˜[Y\ÎˆK[˜ÛÙNˆ˜[ÙKˆ™XÛÛ\]YˆÈİ]Ëİ[[X\NˆÈLˆLK™\ÚÛˆHKˆJNÂˆ\ÜÙ\™\]X[
-‹œÚY]ÖÌK˜Ù[Ë›[™İK	ÛX^œ˜[Y\ÎŒH9l,ycê¹aîˆH9n)ÉÊNÂˆÛÛœİÙ[H‹œÚY]ÖÌK˜Ù[ÖÌNÂˆ\ÜÙ\™\]X[
-Ù[œİX‹[™Yš[™Y	ù¥¬9§­¹§¡9¬¨y§"y¨/9a¡y¤b¹o ;ï#9¬.:/ç9. 9¨/9. 9n)ÉÊNÂˆ\ÜÙ\›ÚÊ[X™\‹š\Ñš[š]JÙ[Ùœ˜[YJK	ùceyn)ùoázhnùîæHœ˜[YP	ÊNÂˆÛÛœİ^H›Ü›X]X[šY™\İ
-ŠNÂˆ\ÜÙ\›X]Ú
-^ÙÜšYHŒHœ˜[Y\ÈÛˆH[XYÙW
-×
-H‹ÊNÂŸJNÂ‚‚‹ÊŠ‚ˆ
-ˆ9§ zgfyí(9§d9æ¡9fç¹od¹k¢9cjøà ‚ˆ
-‚ˆ
-ˆ:/æy§hy­bú+åy¦+È¹aïy¥l9a¦y.¡¹/a¹¬¨y£©yî¯Èº/æyìnúe&z+ëùæ¡9¢©9¨#ûï&œÜZÙPİ]È9g*XY˜NM9l,ya¦yioy.¡¸à ycey­bù.gùîïûï#ˆ
-ˆ9/aˆ\[[™H9.ã¹§iy¬¨z, ùå*9k È8 %8 %9.£¹¦+ùî«È:)áºh¤y. 9§hyb!ùà®z`ïy¢o¹.#yb,;ï"9å*9¢-ùk§¹­bûï"xà ‚ˆ
-ˆ:/æzaã:`(9. 9«­H¹aè9.c¹.#ybª8à ycê¹g*9ë+ˆ9éä¹aî¹ã¬9. 9.*¹l#ù¥®ygeÈ¹æ¡9í(9§d;ï&¹îçykîzf"9`/9ç"ù.#z)à{ï#9æî9kîygî¹î¯ú ïyç"ú)àxà ‚ˆ
-‹Â\İ
-	ÙL™Nˆ9§ zgfyí(9§d;ï"9g¢ûï"y.gú ïy¢o¹b,:`¨ù. 9b 	Ë\Ş[˜È
-
-HOˆÂˆYˆ
-Z\Ñ™›\YÊH™]\›ˆœÚÚ\
-	Ù™›\YÈ›İÛˆU	ÊNÂˆÛÛœİ\ˆH]ØZ]ZÙ[\
-›Ú[Š\\Š
-K	ÙÚ\İ]XËIÊJNÂˆ˜Y\Š
+import {
+  runStoryboard, formatManifest, formatPlanPreview, saveStoryboards,
+} from '../src/storyboard/pipeline.js';
+import { imageTokens } from '../src/storyboard/tiers.js';
+import { lookupCell } from '../src/storyboard/cells.js';
+import { DEFAULT_FFMPEG } from '../src/storyboard/probe.js';
 
-HOˆ›J\‹È™Xİ\œÚ]™NˆYK›Ü˜ÙNˆYHJJNÂˆÛÛœİİ]H›Ú[Š\‹	Üİ]XË›\	ÊNÂˆÛÛœİÈ^XÑš[HHH]ØZ][\Ü
-	Û›ÙN˜Ú[Ü›ØÙ\ÜÉÊNÂˆÛÛœİÈ›ÛZ\ÚYHHH]ØZ][\Ü
-	Û›ÙN][	ÊNÂˆ]ØZ]›ÛZ\ÚYJ^XÑš[JJ	Ù™›\YÉËÂˆ	ËZYWØ˜[›™\‰Ë	Ë]‰Ë	Ù\œ›Ü‰Ë	Ë^IËˆ	ËY‰Ë	Û]™šIË	ËZIË	ØÛÛÜXÏLLLLœÏLÌŒNœLN™M‰ËˆËÈ9ë+ˆ9éä¹aî¹ã¬9. 9geùî©ˆ	H9æ¡9å.úgh»ï"9æî9odù.£ˆ9."¹£h¹.¡¹. 9«­ykeûï"xà ‚ˆËÈ9k§¹­bú/æy. 9¨hùlì9`/9cê¹§"HŒLˆ9b!»ï#9îçykîzf"9`/LŸŒMH9/&¹¯#ûï&ùæî9kîygî¹î¯ú ïyç"ú)àxà ‚ˆ	Ë]™‰Ë™˜]Ø›Ş^LMŒONÏNLšML˜ÛÛÜL™™YMYš[™[˜X›OIÙİJŠIÈ‹ˆ	ËXÎ‰Ë	ÛX	Ë	Ë\™\Ù]	Ë	İ[˜Y˜\İ	Ë	Ë\^Ù›]	Ë	Ş]]Œ	Ëİ]ˆJNÂˆÛÛœİˆH]ØZ][”İÜX›Ø\™
-È[œ]ˆİ]X^œ˜[Y\Îˆ‹[˜ÛÙNˆ˜[ÙK˜[œØÜš\ˆ	ÛÙ™‰ËØXÚNˆ˜[ÙHJNÂˆ\ÜÙ\›ÚÊ‹˜İ]Ë›[™İHK9§ zgfyí(9§d9."¹æ¡9l#ù¥.ybª9n¥:+éz(ªù¢¤ùb,;ï#9k§¹o¥È	Ü‹˜İ]Ë›[™İH9b 
-NÂˆ\ÜÙ\›ÚÊ‹˜İ]ËœÛÛYJ
-ÊHOˆX]˜XœÊËHŠHŠK9b!ùà®yn¥:$/yg*ˆ9éäºfa:/ä{ï#9k§¹o¥È	Ü‹˜İ]Ë›X\
+const run = promisify(execFile);
+let hasFfmpeg = false;
+try { await run(DEFAULT_FFMPEG, ['-version']); hasFfmpeg = true; } catch { /* æ—  */ }
 
-ÊHOˆËÑš^Y
-ŠJ_X
-NÂŸJNÂ‚\İ
-	ÙL™H9.#ycæ:aãÎˆ9®!ycezaã9æ¡9å.úgh¹¥lOH[›™\ˆ9¢©yæ¡9n)ù¥l	Ë\Ş[˜È
-
-HOˆÂˆYˆ
-Z\Ñ™›\YÊH™]\›ˆœÚÚ\
-	Ù™›\YÈ›İÛˆU	ÊNÂˆÛÛœİ\ˆH]ØZ]ZÙ[\
-›Ú[Š\\Š
-K	ÙÚ\\KIÊJNÂˆ˜Y\Š
+/** 6 ä¸ªé•œå¤´å„ 1sï¼Œå…¶ä¸­ä¸€ä¸ªå¸¦ 0.5s çš„æ¨¡ç³Šï¼ˆæµ‹ sharp å–å¸§ï¼‰ */
+async function makeFixture(dir) {
+  const out = join(dir, 'f.mp4');
+  const colors = ['0xff0000', '0x00ff00', '0x0000ff', '0xffff00', '0xff00ff', '0x00ffff'];
+  const args = ['-hide_banner', '-v', 'error', '-y'];
+  for (const c of colors) args.push('-f', 'lavfi', '-i', `color=c=${c}:s=320x180:r=25:d=1`);
+  args.push(
+    '-filter_complex', `${colors.map((_, i) => `[${i}]`).join('')}concat=n=6:v=1:a=0[v]`,
+    '-map', '[v]', '-c:v', 'libx264', '-preset', 'ultrafast', '-pix_fmt', 'yuv420p', out,
+  );
+  await run(DEFAULT_FFMPEG, args);
+  return out;
+}
 
-HOˆ›J\‹È™Xİ\œÚ]™NˆYK›Ü˜ÙNˆYHJJNÂˆÛÛœİš[HH]ØZ]XZÙQš^\™J\ŠNÂ‚ˆ›Üˆ
-ÛÛœİÙ[ÈÙˆÌKM—JHÂˆÛÛœİˆH]ØZ][”İÜX›Ø\™
-È[œ]ˆš[KÙ[ËXÚÎˆ	ÜÚ\œ	ÈJNÂˆÛÛœİ˜]ÛˆH‹œÚY]Ë™›]X\
+test('e2e: runStoryboard å‡ºä¸€å¼ å›¾ + å®Œæ•´æ¸…å•', async (t) => {
+  if (!hasFfmpeg) return t.skip('ffmpeg not on PATH');
+  const dir = await mkdtemp(join(tmpdir(), 'dsh-pipe-'));
+  t.after(() => rm(dir, { recursive: true, force: true }));
+  const file = await makeFixture(dir);
 
-ÊHOˆË˜Ù[ÊBˆœ™YXÙJ
-‹ÊHOˆˆ
-È
-ËœİXˆÈËœİXˆ
-ˆËœİXˆˆJK
-NÂˆ\ÜÙ\™\]X[
-‹œ[‹™œ˜[Y\Ë˜]Û‹ˆÙ[ÏIØÙ[ßNˆ[›™\ˆ:+í	Ü‹œ[‹™œ˜[Y\ßH9n)ûï#9k§ºfayå.ù.¡ˆ	Ù˜]ÛŸH9n)Ø
-NÂˆBŸJNÂ‚\İ
-	ÙL™H9.#ycæ:aãÎˆ9b!ùo(9d#¹¥íºeí:)¡¹æå¹.#ºhn¹n£ùc§ù¨-ù.#ycæ	Ë\Ş[˜È
-
-HOˆÂˆYˆ
-Z\Ñ™›\YÊH™]\›ˆœÚÚ\
-	Ù™›\YÈ›İÛˆU	ÊNÂˆÛÛœİ\ˆH]ØZ]ZÙ[\
-›Ú[Š\\Š
-K	ÙÚ\\KIÊJNÂˆ˜Y\Š
+  const r = await runStoryboard({ input: file, maxFrames: 4, pick: 'sharp', sourceHash: true });
+  assert.equal(r.sheets.length, 1);
+  const sheet = r.sheets[0];
+  assert.equal(sheet.buffer.length, sheet.width * sheet.height * 3);
+  assert.equal(sheet.cells.length, 4);
+  assert.ok(sheet.width * sheet.height <= 640_000, 'ä¸è¯¥è¶…åƒç´ é¢„ç®—');
 
-HOˆ›J\‹È™Xİ\œÚ]™NˆYK›Ü˜ÙNˆYHJJNÂˆÛÛœİš[HH]ØZ]XZÙQš^\™J\ŠNÂ‚ˆÛÛœİˆH]ØZ][”İÜX›Ø\™
-È[œ]ˆš[KX^œ˜[Y\ÎˆXÚÎˆ	ÜÚ\œ	ÈJNÂˆÛÛœİÙ[ÈH‹œÚY]Ë™›]X\
+  // æ—¶é—´ç å•è°ƒã€é¦–å°¾ç›¸æ¥ã€è½åœ¨çª—å£å†…
+  for (let i = 1; i < sheet.cells.length; i++) {
+    assert.equal(sheet.cells[i].t_start, sheet.cells[i - 1].t_end);
+    assert.ok(sheet.cells[i].t_frame > sheet.cells[i - 1].t_frame);
+    assert.ok(sheet.cells[i].tier >= 1 && sheet.cells[i].tier <= 8, 'æ¯æ ¼éƒ½è¦æœ‰æ¡£ä½');
+  }
+  assert.equal(sheet.cells[0].t_start, 0);
+  assert.ok(Math.abs(r.window.to - 6) < 0.2);
 
-ÊHOˆË˜Ù[ÊNÂˆËÈ:hn¹n£ûï&º-mùiâù¥íºeí9.)y¨/:`$¹h§‚ˆ›Üˆ
-]HHNÈHÙ[Ë›[™İÈJÊÊHÂˆ\ÜÙ\›ÚÊÙ[ÖÚWKÜİ\HÙ[ÖÚHHWKÜİ\9ë+	Ú_H9¨/9¥íºeí9`$º` 9.¡˜
-NÂˆBˆËÈ:)¡¹æå»ï&ºi¥¹¨/9.ã¹ê¥ùcèú-mùà®yo 9iâûï#9§*ù¨/9b,9ê¥ùcèù§*ùl/¹îäù§gÂˆ\ÜÙ\™\]X[
-Ù[ÖÌKÜİ\‹Ú[™İË™œ›ÛJNÂˆ\ÜÙ\›ÚÊX]˜XœÊÙ[ÖØÙ[Ë›[™İHWKÙ[™H‹Ú[™İËÊHŒKˆ	ù§*ùl/¹¬¨z)¡¹æå¹b,9ê¥ùcèùîäù§gÉÊNÂˆËÈ9.#zaãycè8à y.#yåfyï'Bˆ›Üˆ
-]HHNÈHÙ[Ë›[™İÈJÊÊHÂˆ\ÜÙ\›ÚÊX]˜XœÊÙ[ÖÚWKÜİ\HÙ[ÖÚHHWKÙ[™
-HYKM‹9ë+	Ú_H9¨/9.#¹bcy. 9¨/9.#z/ç¹îëX
-NÂˆBŸJNÂ‚\İ
-	ÙL™Nˆ9cê¹/(œ›ÛH
-ÈÙYÛY[9l,z!ê¹bª9£ª9ê¥ûï#9nm¹g*9îäù§§:aã9fç¹¦/º/æùn©‰Ë\Ş[˜È
-
-HOˆÂˆYˆ
-Z\Ñ™›\YÊH™]\›ˆœÚÚ\
-	Ù™›\YÈ›İÛˆU	ÊNÂˆÛÛœİ\ˆH]ØZ]ZÙ[\
-›Ú[Š\\Š
-K	ÙÚ\\KIÊJNÂˆ˜Y\Š
+  const text = formatManifest(r);
+  // æ¸…å•æŠ¥çš„æ˜¯**æœ€å°æ ¼**ï¼ˆæ¨¡å‹çœ‹åˆ°çš„æœ€ç³Šé‚£å¼ ï¼‰ï¼Œä¸æ˜¯å¹³å‡å€¼
+  assert.match(text, new RegExp(`cell>=${sheet.cellW}x${sheet.cellH}`));
+  // token å¿…é¡»æŒ‰**å®é™…åƒç´ **ç®—ï¼ˆåƒç´ Ã·1650ï¼Œåœ°æ¿ 544Â²ï¼Œå°é¡¶ 1024ï¼‰ï¼Œä¸æ˜¯ä¸€ä¸ªå¸¸æ•°ã€‚
+  // è¿™é‡Œä¸å†™æ­»æ•°å­—ï¼šå›¾é«˜ä¼šéš"é¡¶éƒ¨æ—¶é—´æŠ¬å¤´"è¿™ç±»è£…é¥°å¸¦å˜åŒ–ï¼Œå†™æ­»äº†æ¯æ¬¡éƒ½å¾—èµ·æ”¹ã€‚
+  const expectTokens = imageTokens(sheet.width, sheet.height);
+  assert.ok(expectTokens > 0 && expectTokens <= 1024);
+  assert.match(text, new RegExp(`tokens="${expectTokens}"`),
+    `ä¸€å¼ å›¾è¦æŒ‰ ${sheet.width}x${sheet.height} çš„å®é™…åƒç´ æŠ¥ï¼Œå®å¾— ${expectTokens}`);
+  assert.match(text, /ffmpeg="[^"]+"/);
+  assert.match(text, /sha256="[0-9a-f]{64}"/);
+  assert.match(text, /plan: strategy=compact/);
+  assert.match(text, /tiers /, 'æ¡£ä½åˆ†å¸ƒè¦å†™è¿›æ¸…å•');
+});
 
-HOˆ›J\‹È™Xİ\œÚ]™NˆYK›Ü˜ÙNˆYHJJNÂˆÛÛœİš[HH]ØZ]XZÙQš^\™J\ŠNÂˆÛÛœİˆH]ØZ][”İÜX›Ø\™
-Âˆ[œ]ˆš[Kœ›ÛNˆKÙYÛY[ˆX^œ˜[Y\Îˆ[˜ÛÙNˆ˜[ÙKˆJNÂˆ\ÜÙ\™\]X[
-‹Ú[™İË™œ›ÛKJNÂˆ\ÜÙ\›ÚÊ‹Ú[™İËÈHKŒKÙYÛY[9n¥:+éyg*9ë+H9éä¹îäù§gûï#9k§¹o¥È	Ü‹Ú[™İËßX
-NÂˆ\ÜÙ\™\]X[
-‹œÙYÛY[œÙXË
-NÂˆ\ÜÙ\™\]X[
-‹œÙYÛY[š[™^JNÂˆ\ÜÙ\™\]X[
-‹œÙYÛY[İ[ŠNÂˆÛÛœİ^H›Ü›X]X[šY™\İ
-ŠNÂˆ\ÜÙ\›X]Ú
-^ÜÙYÛY[WÌˆ0­È
-ÉHØ]ÚYÊNÂˆ\ÜÙ\›X]Ú
-^Û™^ˆœ›ÛOMKÊNÂŸJNÂ‚‚\İ
-	ÙL™Nˆœ›ÛOŒ9¥íˆÙ[:(j9kf9îçykîy¥íºeí;ï#9.#zaãyi#yb¨9ê¥ùcèú-mùà®{ï"\ÜİYHÌÍûï"IË\Ş[˜È
-
-HOˆÂˆYˆ
-Z\Ñ™›\YÊH™]\›ˆœÚÚ\
-	Ù™›\YÈ›İÛˆU	ÊNÂˆÛÛœİ\ˆH]ØZ]ZÙ[\
-›Ú[Š\\Š
-K	ÙÚ\\KIÊJNÂˆÛÛœİ™]ˆH›ØÙ\ÜË™[‹‘ÒÕ’QS×ĞĞPÒWÑTÂˆ›ØÙ\ÜË™[‹‘ÒÕ’QS×ĞĞPÒWÑTˆH\Âˆ˜Y\Š\Ş[˜È
+test('e2e: äº¤ç»™é™„ä»¶çš„å¿…é¡»æ˜¯çœŸ PNGï¼ˆè£¸ RGB ä¼šè¢«åˆ¤ malformedï¼‰', async (t) => {
+  if (!hasFfmpeg) return t.skip('ffmpeg not on PATH');
+  const dir = await mkdtemp(join(tmpdir(), 'dsh-pipe-'));
+  t.after(() => rm(dir, { recursive: true, force: true }));
+  const file = await makeFixture(dir);
 
-HOˆÂˆYˆ
-™]ˆOOH[™Yš[™Y
-H[]H›ØÙ\ÜË™[‹‘ÒÕ’QS×ĞĞPÒWÑTÂˆ[ÙH›ØÙ\ÜË™[‹‘ÒÕ’QS×ĞĞPÒWÑTˆH™]Âˆ]ØZ]›J\‹È™Xİ\œÚ]™NˆYK›Ü˜ÙNˆYHJNÂˆJNÂˆÛÛœİš[HH]ØZ]XZÙQš^\™J\ŠNÂˆÛÛœİˆH]ØZ][”İÜX›Ø\™
-È[œ]ˆš[Kœ›ÛNˆ‹ÎˆX^œ˜[Y\Îˆ‹[˜ÛÙNˆ˜[ÙHJNÂˆÛÛœİÙ[H‹œÚY]ÖÌK˜Ù[ÖÌNÂˆ\ÜÙ\›ÚÊÙ[Üİ\HKH	‰ˆÙ[Üİ\‹Œ‹ˆÜİ\9n¥:+éy¦+ùîçykîyæ¡œûï#9k§¹o¥È	ØÙ[Üİ\{ï":+í9¦#¹ê¥ùcèú-mùà®z(ªùb¨9.¡¹.)9«({ï"X
-NÂˆÛÛœİ]H]ØZ]ÛÚİ\Ù[
-š[KJNÂˆ\ÜÙ\›ÚÊ]	ØÙ[:(j9n¥9mì¹a¦yaiIÊNÂˆ\ÜÙ\™\]X[
-]™œ›ÛKÙ[Üİ\	ØÙ[:(j9æ¡9`/9oázhnùëby.£ˆÜİ\;ï#9.#z ïya£yb¨9. 9«(Hœ›ÛIÊNÂŸJNÂ‚\İ
-	Ü™Yš[™Pİ]ĞUÚ[™İÎˆ:`$9n)ùbª9å.ûï"9. 9¢ãy.£;ï"yæ¡9dj9§'ù )ùn)ùmë¹.#yë¥ùbjº/¤yà®IË\Ş[˜È
+  const r = await runStoryboard({ input: file, maxFrames: 4 });
+  const { png, buffer, width, height } = r.sheets[0];
+  assert.ok(png && png.length > 0, 'å¿…é¡»å¸¦ PNG å­—èŠ‚');
+  assert.equal(png.subarray(0, 8).toString('hex'), '89504e470d0a1a0a', 'PNG é­”æ•°');
+  assert.equal(png.readUInt32BE(16), width, 'IHDR å®½åº¦åº”ä¸ç”»å¸ƒä¸€è‡´');
+  assert.equal(png.readUInt32BE(20), height, 'IHDR é«˜åº¦åº”ä¸ç”»å¸ƒä¸€è‡´');
+  assert.ok(png.length < buffer.length, 'PNG åº”æ¯”è£¸ RGB å°ï¼ˆè¯´æ˜çœŸçš„ç¼–ç è¿‡ï¼‰');
+});
 
-HOˆÂˆÛÛœİÈ™Yš[™Pİ]ĞUÚ[™İÈHH]ØZ][\Ü
-	Ë‹‹ÜÜ˜ËÜİÜX›Ø\™Ü\[[™KšœÉÊNÂˆËÈ9i#yb.ú+¬9ë¨y© ¹oíHˆ9k§¹­bûï&¹¥m9ê¥ùi)ú`ê9b!ºgfy«h»ï"9gaù`/x $Î;ï"{ï#9/a¹«ãÈˆ9n)ù£h¹. 9o(9å.È8 %8 %9éäºaãŒ9.*ˆ¹lì»ï#ˆËÈ: #9¢¯y¨-ùç"ùå.úgh¹¦+ùd#9. 9.*ºeg9i-:aã9èk9n yg*9bª8à ¹ç'ù.®¹bjº/¤y.#y/&ˆˆ9n)ù. 9bj»ï#9¢`9.éy.#zaáùî¬øà ‚ˆÛÛœİİ]ÈH×NÂˆ›Üˆ
-]HHÈH
-ˆœÌNÈJÊÊHİ]Ëœ\Ú
-ÈˆHÈœÌKØÛÜ™NˆH	HˆÈˆˆKŒˆJNÂˆÛÛœİˆH™Yš[™Pİ]ĞUÚ[™İÊÂˆİ]ËœÎˆœÌKÛØ\œÙPİ]ÎˆŞÈˆKØÛÜ™NˆˆWKÚ[”İ\ˆÚ[‘\ˆÚ[”ÙXÎˆˆJNÂˆ\ÜÙ\™\]X[
-‹œ™Yš[™Y›[™İ	ù. 9¢ãy.£9.#y¦+ùbjº/¤IÊNÂˆ\ÜÙ\™\]X[
-‹˜İ]Ë›[™İK	ù/çyåfyì¥ùb)9îäù§§	ÊNÂ‚ˆËÈ9d#9¨-ùæ¡9ká¹n©»ï#9/aºeí:f¥9n)ûï"ŒMœûï"x %8 %:/æy¦+ùç'ùæ¡9oêùbj»ï#9n¥9odúaáùî¬ÂˆÛÛœİ™X[H×NÂˆ›Üˆ
-]HHÈH
-ˆœÌNÈJÊÊH™X[œ\Ú
-ÈˆHÈœÌKØÛÜ™NˆH	HOOHÈˆˆKŒˆJNÂˆÛÛœİŒˆH™Yš[™Pİ]ĞUÚ[™İÊÂˆİ]Îˆ™X[œÎˆœÌKÛØ\œÙPİ]ÎˆŞÈˆKØÛÜ™NˆˆWKÚ[”İ\ˆÚ[‘\ˆÚ[”ÙXÎˆˆJNÂˆ\ÜÙ\›ÚÊŒ‹˜İ]Ë›[™İHŒ9n)ù. 9bj¹n¥:+éy¥l9aî¹§i{ï#9k§¹o¥È	ÜŒ‹˜İ]Ë›[™İX
-NÂŸJNÂ‚\İ
-	ù£ä¹.í¹£©yî¯Îˆ9k¯ù..ù¬¨y§"H]XÚY[È9§#yb¨y¥í»ï#\H9.ãyá-¹¢$9b§øà yméyamùáiù¨-ù¬ê9a£	Ë\Ş[˜È
-
-HOˆÂˆÛÛœİÜİH›Ú[ŠÛYY\Š
-K	Ë™ÚÜ›Ùš[\ËÛ›ÙWÛ[Ù[\ËĞY\ÙYZËXZKÙÚ]ÛÛËÛX‹Ú[™^šœÉÊNÂˆYˆ
-Y^\İÔŞ[˜ÊÜİ
-JH™]\›ˆœÚÚ\
-	Û›ÈØØ[Ò[œİ[
-Y\ÙYZËXZKÙÚ]ÛÛÊIÊNÂˆYˆ
-\›ØÙ\ÜË™[‹‘ÒÕÓÓ×ÔU
-H›ØÙ\ÜË™[‹‘ÒÕÓÓ×ÔUHÜİÂˆÛÛœİÈ\HHH]ØZ][\Ü
-	Ë‹‹ÜÜ˜ËÚ[™^šœÉÊNÂ‚ˆÛÛœİ™YÚ\İ\™YH×NÂˆËÈ9¥ay¡#ù.#yîæH]XÚY[È8 %8 %:/æy¦+È¹k¯ù..ùâb9§+9`cù¥éÈÈ:+éH[™H9¬¨yd+ùå*¹¥í¹æ¡9ç'ùk§¹oh¹â­¸à ‚ˆËÈ9.éybcz/æzaã9/&¹¬.:/ç9chyg*ÛÜ™\È9æ¡9/§z-e¹ëbyo¡zaã;ï#9ã¬9g*9oázhnùáiùn.9¬ê9a£8à ycê¹¦+ùfï¹âaú-l:fcyî©øà ‚ˆÛÛœİİHÂˆÛÛÎˆÈ™YÚ\İ\ˆ
-ÛÛ
-HOˆÈ™YÚ\İ\™Yœ\Ú
-ÛÛ
-NÈ™]\›ˆ
+test('e2e: encode=false æ—¶ä¸äº§ç”Ÿ PNGï¼ˆCLI è‡ªå·±è½ç›˜ï¼‰', async (t) => {
+  if (!hasFfmpeg) return t.skip('ffmpeg not on PATH');
+  const dir = await mkdtemp(join(tmpdir(), 'dsh-pipe-'));
+  t.after(() => rm(dir, { recursive: true, force: true }));
+  const file = await makeFixture(dir);
+  const r = await runStoryboard({ input: file, maxFrames: 4, encode: false });
+  assert.equal(r.sheets[0].png, undefined);
+});
 
-HOˆßNÈHKˆNÂˆÛÛœİ\ÜÜÙHH]ØZ]\Jİ
-NÂˆ\ÜÙ\™\]X[
-\[Ùˆ\ÜÜÙK	Ù[˜İ[Û‰ÊNÂˆ\ÜÙ\›ÚÊ™YÚ\İ\™Y›[™İHK9n¥:+éy¬ê9a£H9.*¹méyamûï#9k§¹o¥È	Ü™YÚ\İ\™Y›[™İX
-NÂˆ\ÜÙ\›ÚÊ™YÚ\İ\™YœÛÛYJ
-
-HOˆ›˜[YHOOH	İšY[×ÜİÜX›Ø\™	ÊJNÂŸJNÂ‚\İ
-	ÙL™Nˆ[“Û›{ï"T[»ï"ycê¹¢jù£ãÊù£¤¹n ûï#9.#yaî¹fï¸à y.#z/k9a¦{ï#9fç¹¢©yd!9¨hù.èù.íÉË\Ş[˜È
-
-HOˆÂˆYˆ
-Z\Ñ™›\YÊH™]\›ˆœÚÚ\
-	Ù™›\YÈ›İÛˆU	ÊNÂˆÛÛœİ\ˆH]ØZ]ZÙ[\
-›Ú[Š\\Š
-K	ÙÚ\\KIÊJNÂˆ˜Y\Š
+test('e2e: æ—¶é—´çª—åªè¦†ç›–çª—å£å†…ï¼Œæ¸…å•é¦–è¡Œå†™æ˜ window', async (t) => {
+  if (!hasFfmpeg) return t.skip('ffmpeg not on PATH');
+  const dir = await mkdtemp(join(tmpdir(), 'dsh-pipe-'));
+  t.after(() => rm(dir, { recursive: true, force: true }));
+  const file = await makeFixture(dir);
 
-HOˆ›J\‹È™Xİ\œÚ]™NˆYK›Ü˜ÙNˆYHJJNÂˆÛÛœİš[HH]ØZ]XZÙQš^\™J\ŠNÂ‚ˆÛÛœİˆH]ØZ][”İÜX›Ø\™
-È[œ]ˆš[K[“Û›NˆYHJNÂˆ\ÜÙ\™\]X[
-‹œ[“Û›KYJNÂˆ\ÜÙ\™Y\\]X[
-‹œÚY]Ë×K	úh¡9¯%9. 9o(9fïº`ïy.#z+®9aî‰ÊNÂˆ\ÜÙ\™\]X[
-‹˜\šX[Ë›[™İ	ØÛÛ\XİÜİ[™\™Ù[
-ÈÚÚ[IÊNÂˆÛÛœİ˜[Y\ÈH‹˜\šX[Ë›X\
+  const r = await runStoryboard({ input: file, from: 2, to: 4, maxFrames: 4 });
+  assert.ok(r.window.from >= 1.99 && r.window.from <= 2.01);
+  for (const c of r.sheets[0].cells) {
+    assert.ok(c.t_frame >= 1.9 && c.t_frame <= 4.1, `å¸§ ${c.t_frame} è·‘å‡ºçª—å£`);
+  }
+  const text = formatManifest(r);
+  assert.match(text, /window="2\.00-4\.00"/);
+  // å•å›¾æ—¶ä¸å†å†™ "image 1"ï¼ˆçº¯å†—ä½™ï¼‰ï¼Œå¤šå›¾æ—¶æ‰å¸¦
+  assert.match(text, /cell 1 = /);
+  assert.match(text, /k=\d/);
+  assert.match(text, /unlabeled cells are padding/);
+});
 
-ŠHOˆ‹›˜[YJNÂˆ\ÜÙ\™Y\\]X[
-˜[Y\ËÉØÛÛ\Xİ	Ë	Üİ[™\™	Ë	Ù[	Ë	ÜÚÚ[I×JNÂˆ›Üˆ
-ÛÛœİˆÙˆ‹˜\šX[ÊHÂˆ\ÜÙ\›ÚÊ‹˜š[œÈHH	‰ˆ‹›Z[•Èˆ	‰ˆ‹›Z[’ˆ	İ‹›˜[Y_H9æ¡9.èù.íù¬¨yë¥ùaî¹§iX
-NÂˆ\ÜÙ\›ÚÊ‹œ™XYXš[]K	İ‹›˜[Y_H9ï.¹cëú+îù )Ø
-NÂˆBˆËÈ9¨hù/cz-¢¹i)ù¨/9kd:-¢¹i)ûï&™[9æ¡9§ 9l#ù¨/9.#yl#ù.£ˆÛÛ\Xİ9æ¡ˆÛÛœİ[H‹˜\šX[Ë™š[™
+test('e2e: saveStoryboards è½ç›˜ï¼ˆå¤šå¼ æ—¶å¸¦åºå·ï¼‰', async (t) => {
+  if (!hasFfmpeg) return t.skip('ffmpeg not on PATH');
+  const dir = await mkdtemp(join(tmpdir(), 'dsh-pipe-'));
+  t.after(() => rm(dir, { recursive: true, force: true }));
+  const file = await makeFixture(dir);
 
-ŠHOˆ‹›˜[YHOOH	Ù[	ÊNÂˆÛÛœİÛÛ\XİH‹˜\šX[Ë™š[™
+  // å¼ æ•°ä¸å†ç”±å‚æ•°å†³å®šï¼Œæ˜¯æ’å¸ƒå™¨ç®—å‡ºæ¥çš„ï¼›è¿™é‡ŒåªéªŒè¯"è½ç›˜æ•°é‡ = å¼ æ•°"
+  const r = await runStoryboard({ input: file, maxFrames: 30, strategy: 'full' });
+  assert.ok(r.sheets.length >= 1);
+  const paths = await saveStoryboards(r, join(dir, 'out.png'));
+  assert.equal(paths.length, r.sheets.length);
+  if (paths.length > 1) assert.ok(paths[1].endsWith('out-2.png'));
+  else assert.ok(paths[0].endsWith('out.png'));
+});
 
-ŠHOˆ‹›˜[YHOOH	ØÛÛ\Xİ	ÊNÂˆ\ÜÙ\›ÚÊ[›Z[•ÈHÛÛ\Xİ›Z[•ÊNÂ‚ˆÛÛœİ^H›Ü›X][”™]šY]ÊŠNÂˆ\ÜÙ\›X]Ú
-^Ú[XYÙOH››Û™H
-H[—
-H‹ÊNÂˆ\ÜÙ\›X]Ú
-^Øİ]ÏH—
-È
-]™ÈË	ú) y§"yb!ùà®y¥l8 %8 %:/æy¦+ùª(yg¢ú`"y¨hùæ¡9/§y£k‰ÊNÂˆ\ÜÙ\›X]Ú
-^Ü™XÛÛ[Y[™Yˆ
-—
-ŠÛÛ\Xİİ[™\™[
-W
-—
-‹ÊNÂˆ\ÜÙ\›X]Ú
-^Ù\˜][ÛˆYÙ]Ë	ùo(9¥l:h¡9ë¥ú) z+í9¦#¹æoIÊNÂˆ\ÜÙ\›ÚÊKİÚÙ[œÏH—
-È
-
-×Ú[YËË\İ
-^
-K	úh¡9¯%9.#z+éy¢©y/&º"¬y£¢yæ¡9fïˆÚÙ[‰ÊNÂŸJNÂ‚\İ
-	ÙL™Nˆİ˜]YŞOX]]È9£"y¥íºeoùc¢ùo(9¥l;ï#9nm¹¢¢¹."y¨hù.èù.íùa¦z/æù®!yceIË\Ş[˜È
-
-HOˆÂˆYˆ
-Z\Ñ™›\YÊH™]\›ˆœÚÚ\
-	Ù™›\YÈ›İÛˆU	ÊNÂˆÛÛœİ\ˆH]ØZ]ZÙ[\
-›Ú[Š\\Š
-K	ÙÚ\\KIÊJNÂˆ˜Y\Š
+test('e2e: ç¬¬äºŒæ¬¡è°ƒç”¨å‘½ä¸­ç¼“å­˜ï¼ˆåˆ‡ç‚¹ä¸é‡æ‰«ï¼‰', async (t) => {
+  if (!hasFfmpeg) return t.skip('ffmpeg not on PATH');
+  const dir = await mkdtemp(join(tmpdir(), 'dsh-pipe-'));
+  const cacheDir = await mkdtemp(join(tmpdir(), 'dsh-cache-'));
+  const prev = process.env.DSH_VIDEO_CACHE_DIR;
+  process.env.DSH_VIDEO_CACHE_DIR = cacheDir;
+  t.after(async () => {
+    if (prev === undefined) delete process.env.DSH_VIDEO_CACHE_DIR;
+    else process.env.DSH_VIDEO_CACHE_DIR = prev;
+    await rm(dir, { recursive: true, force: true });
+    await rm(cacheDir, { recursive: true, force: true });
+  });
+  const file = await makeFixture(dir);
 
-HOˆ›J\‹È™Xİ\œÚ]™NˆYK›Ü˜ÙNˆYHJJNÂˆÛÛœİš[HH]ØZ]XZÙQš^\™J\ŠNÂ‚ˆÛÛœİˆH]ØZ][”İÜX›Ø\™
-È[œ]ˆš[Kİ˜]YŞNˆ	Ø]]ÉÈJNÂˆ\ÜÙ\›ÚÊ‹œ[‹˜]]Ë	Ø]]È9oázhnùfç¹¢©Hº`"y.¡¹.à9.b8à yb*ùæ¡:) yaè9o(‰ÊNÂˆ\ÜÙ\›ÚÊÉØÛÛ\Xİ	Ë	Üİ[™\™	Ë	Ù[	×Kš[˜ÛY\Ê‹œ[‹œİ˜]YŞJK:`"y.+yæ¡9¨hù/cy.#yd"9¬å{ï&‰Ü‹œ[‹œİ˜]YŞ_X
-NÂˆ\ÜÙ\™\]X[
-‹œ[‹˜]]Ë›Ü[ÛœË›[™İÊNÂˆ\ÜÙ\™\]X[
-‹œ[‹˜]]Ë˜ÚÜÙ[‹‹œ[‹œİ˜]YŞJNÂˆËÈˆ9éä¹æ¡9âaù«­zh¡9ë¥ÈHH9o(;ï"]]ÔÚY]Ø\
-ŠHH{ï"Bˆ\ÜÙ\™\]X[
-‹œ[‹˜]]Ë\™Ù]Ø\JNÂˆ\ÜÙ\›ÚÊ‹œÚY]Ë›[™İHK:h¡9ë¥ÈH9o(;ï#9k§¹o¥È	Ü‹œÚY]Ë›[™İH9o(
-NÂ‚ˆÛÛœİ^H›Ü›X]X[šY™\İ
-ŠNÂˆ\ÜÙ\›X]Ú
-^ÜÚ^™HÛXŞNˆ]]ÈÚÜÙKÊNÂˆËÈ9¨!ùëo¹.ãˆœØ[YHÚ[™İÈ[™\ˆHİ\ˆÛXÚY\Èˆ9c¢ù¢$9.¡ˆ›İ\ˆÛXÚY\È»ï"9«ãú/kºaãycä{ï#9ç ykeûï"{ï&ÂˆËÈ9/aŠŠ¹."y¨hù.èù.íÈ
-È[9§ :--z/æycéz+i¹dbŠŠ¹oázhnùåfyç`;ï#9d)¹b&yª(yg¢ù."ù. :/kº/æ9¦+ùcêº ïyã'8à ‚ˆ\ÜÙ\›X]Ú
-^×›İ\ˆÛXÚY\ÎˆÛJNÂˆ\ÜÙ\›X]Ú
-^Ù[KË	ù."y¨hù.èù.íú`ïz) yb%ùaî¹§i{ï#9d)¹b&yª(yg¢ù."ù. :/kº/æ9¦+ùcêº ïyã'	ÊNÂˆ\ÜÙ\›X]Ú
-^È™[ˆ\ÈH^[œÚ]™HÛ™KË	Ù[9æ¡9.íùè z+i¹db¹.#z ïz-çùç`9¥hù¥¡ù. :-mùb(	ÊNÂŸJNÂ‚\İ
-	Ø]]Îˆ9.#yîæHX^ÚY]È9¥í¹c¢ùo(9¥l9.ãyá-¹¢iú(c;ï"Ø\ÚY]È9ag9n¥y¦+È[™š[š]{ï#9b*ùå*Œ9b);ï"IË\Ş[˜È
-
-HOˆÂˆËÈ:.*z/áùæ¡9gd{ï&˜Ø\ÚY]Ø9g*º, ùå*9¥®y¬¨yîæH¹¥í¹ag9n¥H[™š[š]X;ï#9b)9£k¹cm9a¦y¢$Ø\ÚY]Èˆ8 %8 %ˆËÈ[™š[š]Hˆ9¦+ÈY{ï#9.£¹¦+È[Z]R[™š[š]xà y¥m9«­yc¢ùo(9¥l:(ªú-ìú/áûï#¹£"y¥íºeoùk¦¹o(9¥l¹.ã¹§*¹å'ù¥b8à ‚ˆYˆ
-Z\Ñ™›\YÊH™]\›ˆœÚÚ\
-	Ù™›\YÈ›İÛˆU	ÊNÂˆÛÛœİ\ˆH]ØZ]ZÙ[\
-›Ú[Š\\Š
-K	ÙÚ\\KIÊJNÂˆ˜Y\Š
+  const first = await runStoryboard({ input: file, maxFrames: 4, encode: false });
+  const second = await runStoryboard({ input: file, maxFrames: 4, encode: false });
+  assert.equal(first.cached, false);
+  assert.equal(second.cached, true, 'ç¬¬äºŒæ¬¡åº”å‘½ä¸­ç¼“å­˜');
+  assert.deepEqual(first.cuts.map((c) => c.t), second.cuts.map((c) => c.t), 'ä¸¤æ¬¡åˆ‡ç‚¹å¿…é¡»ä¸€è‡´');
+});
 
-HOˆ›J\‹È™Xİ\œÚ]™NˆYK›Ü˜ÙNˆYHJJNÂˆÛÛœİš[HH]ØZ]XZÙQš^\™J\ŠNÂ‚ˆÛÛœİˆH]ØZ][”İÜX›Ø\™
-È[œ]ˆš[Kİ˜]YŞNˆ	Ø]]ÉÈJNÂˆÛÛœİHH‹œ[‹˜]]ÎÂˆ\ÜÙ\›ÚÊK	Ø]]È9oázhnùfç¹¢©z+¨yb$‰ÊNÂˆËÈ9cê¹§"H¹èk¹k§º-¡y.¡ºh¡9ë¥È¹¥í¹¢cy§"yc¢ùæ¡9bª9/g;ï&º) y.b9c¢ú/æùc®ûï"Ø\ÚY]ÏŒ;ï"{ï#:) y.b9cëú+îù )ú+ªy«i{ï"™[^Y;ï"BˆYˆ
-‹œ[‹œÚY]ÈˆK\™Ù]Ø\
-HÂˆ\ÜÙ\›ÚÊK˜Ø\ÚY]ÈˆKœ™[^Yˆ:-¡y.¡ºh¡9ë¥È	ØK\™Ù]Ø\H9o(;ï"9k§¹o¥È	Ü‹œ[‹œÚY]ß{ï"ycm9¬¨y§"yc¢ùæ¡9ååz/î{ï&˜Ø\ÚY]ÏIØK˜Ø\ÚY]ßX
-NÂˆBˆËÈ™[^Y9¥í¹oázhnùîæyaîˆÚÚ[H9æ¡9.íùè {ï#9d)¹b&Hºeë¹. 9céyç"ù.#yç"È¹l,y¬¨zeë‚ˆYˆ
-Kœ™[^Y
-HÂˆ\ÜÙ\›ÚÊ[X™\‹š\Ñš[š]JKœ™[^YœÚÚ[Pš[œÊH	‰ˆKœ™[^YœÚÚ[Pš[œÈˆˆ	Ü™[^Y9¥íº) y¢©HÚÚ[H9æ¡9o(9¥l	ÊNÂˆ\ÜÙ\›X]Ú
-›Ü›X]X[šY™\İ
-ŠKÜİ˜]YŞNˆœÚÚ[Hˆ\È8¢i
-È[XYÙKÊNÂˆBŸJNÂ‚\İ
-	Ù›Ü›X][”™]šY]Îˆ:h¡9ë¥ú(ªùcëú+îù )úhm¹fç¹c®ù¥í»ï#9.#z+®9a£z+í¸¡¤ˆH[XYÙH‰Ë\Ş[˜È
+test('e2e: cache=false æ—¶ä¸è¯»å†™ç¼“å­˜', async (t) => {
+  if (!hasFfmpeg) return t.skip('ffmpeg not on PATH');
+  const dir = await mkdtemp(join(tmpdir(), 'dsh-pipe-'));
+  t.after(() => rm(dir, { recursive: true, force: true }));
+  const file = await makeFixture(dir);
+  const r1 = await runStoryboard({ input: file, maxFrames: 4, encode: false, cache: false });
+  const r2 = await runStoryboard({ input: file, maxFrames: 4, encode: false, cache: false });
+  assert.equal(r1.cached, false);
+  assert.equal(r2.cached, false);
+});
 
-HOˆÂˆËÈ9çëyê¥ûï"Lûï"yæ¡:næ:+©9¥¡ù¨b9¦+È¸¡¤ˆH[XYÙH»ï&ù. 9¥éˆ]]È9fè9..¹¨/9kd9i*¹l#ú` 9fç¹i&¹o(;ï#ˆËÈ:`¨ùcéz+çyl,y¢$9.¡¹`aú+ç{ï"Mˆ9b 9æ¡H9éä¹oêùbj¹¦ï¹¢©HH9o(8à yk§ºfayaîˆ9o(;ï"xà ‚ˆÛÛœİ˜\šX[ÈHÂˆÈ˜[YNˆ	ØÛÛ\Xİ	Ëš[œÎˆKZ[•ÎˆLZ[’ˆM™XYXš[]Nˆ	ØÛÛ\ÜÚ][Û‰ÈKˆÈ˜[YNˆ	Üİ[™\™	Ëš[œÎˆËZ[•ÎˆLMZ[’ˆM™XYXš[]Nˆ	ØÛÛ\ÜÚ][Û‰ÈKˆÈ˜[YNˆ	Ù[	Ëš[œÎˆZ[•ÎˆLÌËZ[’ˆÍK™XYXš[]Nˆ	ØÛÛ\ÜÚ][Û‰ÈKˆNÂˆÛÛœİ˜\ÙHHÈ[™›ÎˆÈ]ˆ	ĞÎ‹ŞÜÚÜ›\	Ë\˜][ÛˆHKÚ[™İÎˆÈ\˜][ÛˆKœ›ÛNˆÎˆHK˜\šX[ÈNÂˆÛÛœİ™[^Y[ˆHÂˆÚY]Îˆœ˜[Y\ÎˆŒËÙ[ÎˆM‹›ÙXÙYˆŒËØ[˜\ÎˆÈÚYˆZYÚˆLKˆ]]ÎˆÂˆÚÜÙ[ˆ	Ù[	Ë\™Ù]Ø\ˆKØ\ÚY]ÎˆÜ[ÛœÎˆ×Kˆ™[^YˆÈ\™Ù]Ø\ˆKšYYš[œÎˆ‹Ù\š[œÎˆİ]ÎˆMˆKˆKˆNÂˆÛÛœİ^H›Ü›X][”™]šY]ÊÈ‹‹˜˜\ÙK[ˆ™[^Y[ˆJNÂˆ\ÜÙ\›ÚÊKø¡¤ˆ
-—
-ŒH[XYÙW
-—
-‹Ë\İ
-^
-K	ú` 9fç¹i&¹o(9¥í¹.#z ïya£ya¦HŒH[XYÙH‰ÊNÂˆ\ÜÙ\›X]Ú
-^ÚÙ\
-—
-
-—
-‹Ë	ú) z+í9¦#¹k§ºfayîæy.¡¹aè9o(	ÊNÂ‚ˆËÈ9¬¨y§"H™[^Y9æ¡9çëyê¥ù.ãyá-º+íH9o(;ï":/æy§hy¥¡ù¨b9§+:.ªù¦+ùkîyæ¡;ï"BˆÛÛœİÚÔ[ˆHÂˆÚY]ÎˆKœ˜[Y\ÎˆKÙ[ÎˆK›ÙXÙYˆKØ[˜\ÎˆÈÚYˆZYÚˆLKˆ]]ÎˆÈÚÜÙ[ˆ	ØÛÛ\Xİ	Ë\™Ù]Ø\ˆKØ\ÚY]ÎˆÜ[ÛœÎˆ×HKˆNÂˆ\ÜÙ\›X]Ú
-›Ü›X][”™]šY]ÊÈ‹‹˜˜\ÙK[ˆÚÔ[ˆJKø¡¤ˆ
-—
-ŒH[XYÙW
-—
-‹ÊNÂŸJNÂ
+test('e2e: éæ³• pick ç«‹åˆ»æŠ›é”™ï¼ˆä¸è·‘ ffmpegï¼‰', async () => {
+  await assert.rejects(() => runStoryboard({ input: 'x.mp4', pick: 'blurry' }), RangeError);
+});
+
+test('æ’ä»¶æ¥çº¿: apply() æ³¨å†Œä¸€ä¸ªå« video_storyboard çš„å·¥å…·', async (t) => {
+  const host = join(homedir(), '.dsh/profiles/node_modules/@deepseek-ai/dsh-tools/lib/index.js');
+  // CI ä¸Šæ²¡æœ‰ DSH å®¿ä¸»åŒ…ï¼Œapply() ä¼šæŠ› "cannot resolve" â€”â€” é‚£æ˜¯æœ‰æ„ä¸ºä¹‹ï¼Œè·³è¿‡å³å¯
+  if (!existsSync(host)) return t.skip('no local DSH install (@deepseek-ai/dsh-tools)');
+  if (!process.env.DSH_TOOLS_PATH) process.env.DSH_TOOLS_PATH = host;
+  const { apply, name: pluginName, inject } = await import('../src/index.js');
+  assert.equal(pluginName, 'dsh-video-storyboard');
+  // **ä¸èƒ½å£°æ˜ attachments**ï¼šcordis çš„ inject æ˜¯ç¡¬ä¾èµ–ï¼ŒæœåŠ¡ç¼ºå¤±æ—¶ apply æ°¸ä¸è¢«è°ƒç”¨ï¼Œ
+  // æ’ä»¶å°±æ°¸è¿œåœåœ¨"åŠ è½½ä¸­"ï¼ˆç”¨æˆ·ä¾§è¡¨ç°ï¼šè£…å®Œæ’ä»¶ DSH å¡æ­»ï¼‰ã€‚è§ src/index.jsã€‚
+  assert.deepEqual(inject, ['tools']);
+
+  const registered = [];
+  let disposed = 0;
+  const saved = [];
+  const ctx = {
+    tools: { register: (tool) => { registered.push(tool); return () => { disposed += 1; }; } },
+    attachments: {
+      saveImage: async (input) => {
+        saved.push(input);
+        return { attachmentId: 'stub', mediaType: input.mediaType, bytes: input.data.length };
+      },
+    },
+  };
+  try {
+    const disposer = await apply(ctx);
+    assert.deepEqual(registered.map((t) => t.name).sort(),
+      ['video_locate', 'video_probe', 'video_storyboard', 'video_subtitles', 'video_zoom']);
+    assert.equal(typeof disposer, 'function', 'apply å¿…é¡»è¿”å› disposer');
+    disposer();
+    assert.equal(disposed, 5, 'äº”ä¸ªå·¥å…·éƒ½åº”è¢«é‡Šæ”¾');
+    // çœŸè·‘ä¸€æ¬¡ executeï¼Œç¡®ä¿äº¤ç»™é™„ä»¶çš„æ˜¯çœŸ PNGï¼ˆè¿™ä¸€æ¡èƒ½æŠ“ä½çº¿ä¸Šé‚£ä¸ª malformed äº‹æ•…ï¼‰
+    const dir2 = await mkdtemp(join(tmpdir(), 'dsh-exec-'));
+    t.after(() => rm(dir2, { recursive: true, force: true }));
+    const fixture = await makeFixture(dir2);
+    const storyboard = registered.find((t) => t.name === 'video_storyboard');
+    const value = await storyboard.execute({ input: fixture, maxFrames: 4 });
+    assert.equal(saved.length, 1, 'åº”æäº¤ä¸€å¼ å›¾');
+    assert.equal(saved[0].mediaType, 'image/png');
+    assert.equal(saved[0].data.subarray(0, 8).toString('hex'), '89504e470d0a1a0a', 'å¿…é¡»æ˜¯ PNG é­”æ•°');
+    assert.match(value.text, /<storyboard[\s\S]*cell 1/);
+    assert.equal(value.images.length, 1);
+
+    // locate ä¹Ÿè¦çœŸè·‘ä¸€æ¬¡ï¼šè¿™æ¡æµ‹è¯•å°±æ˜¯ issue é‡Œé‚£ä¸ª ReferenceError çš„å›å½’å®ˆå«
+    // ï¼ˆ0.4.1 æ¼äº† `import ... from './locate.js'`ï¼Œå·¥å…·ä¸€è°ƒå°±å´©ï¼Œè€Œæµ‹è¯•å½“æ—¶æ²¡è¦†ç›–åˆ°ï¼‰
+    const locate = registered.find((t) => t.name === 'video_locate');
+    const lv = await locate.execute({ input: fixture, query: 'æµ‹è¯•' });
+    assert.equal(typeof lv.text, 'string');
+    assert.ok(lv.text.length > 10, 'locate å¿…é¡»è¿”å›ä¸€æ®µå¯è¯»æ–‡æœ¬');
+
+    // zoom ä¹Ÿè¦çœŸè·‘ä¸€æ¬¡ï¼šçª—å£æ”¶çª„ã€å•å›¾ã€æ ¼æ•°é»˜è®¤ 6
+    saved.length = 0;
+    const zoom = registered.find((t) => t.name === 'video_zoom');
+    const z = await zoom.execute({ input: fixture, from: 1, to: 3 });
+    assert.equal(saved.length, 1);
+    assert.equal(saved[0].data.subarray(0, 8).toString('hex'), '89504e470d0a1a0a');
+    assert.match(z.text, /window="1\.00-3\.00"/);
+
+    // probe ä¹ŸçœŸè·‘ä¸€æ¬¡ï¼šä¸å–å¸§ã€ä¸èŠ±é’±ï¼Œåªè¯»å®¹å™¨å¤´
+    const probe = registered.find((t) => t.name === 'video_probe');
+    const p = await probe.execute({ input: fixture });
+    assert.match(p.text, /<video[^>]*duration="6\.0/);
+    // è¿™ä¸ª fixture åªæœ‰è§†é¢‘æµï¼Œæ­£å¥½è¦†ç›–"æ²¡éŸ³è½¨"çš„åˆ†æ”¯
+    assert.match(p.text, /audio="no"/);
+    assert.match(p.text, /no audio track/);
+  } catch (error) {
+    if (/Cannot find package|Cannot find module/.test(String(error))) {
+      return t.skip('host @deepseek-ai/dsh-tools not resolvable here');
+    }
+    throw error;
+  }
+});
+
+/* ---------------------------------------------------------------- æ‰¹é‡å¤ç”¨æ‰«æ */
+
+test('e2e: ä¼ å…¥ precomputed æ—¶ä¸å†è‡ªå·±æ‰«æ', async (t) => {
+  if (!hasFfmpeg) return t.skip('ffmpeg not on PATH');
+  const dir = await mkdtemp(join(tmpdir(), 'dsh-pipe-'));
+  t.after(() => rm(dir, { recursive: true, force: true }));
+  const file = await makeFixture(dir);          // è¿™æ®µæµ‹è¯•ç‰‡æœ¬èº«æœ‰åˆ‡ç‚¹
+
+  const own = await runStoryboard({ input: file, maxFrames: 4, encode: false });
+  assert.ok(own.cuts.length > 0, 'æ­£å¸¸æ‰«æåº”æ‰¾åˆ°åˆ‡ç‚¹');
+
+  // æ³¨å…¥ä¸€ä»½"çª—å£å¤–çš„åˆ‡ç‚¹"ï¼šå¦‚æœç®¡çº¿è‡ªå·±åˆæ‰«äº†ä¸€éï¼Œå°±ä¼šæ‰¾åˆ°çœŸå®åˆ‡ç‚¹ï¼Œæµ‹è¯•å¤±è´¥
+  const injected = await runStoryboard({
+    input: file, maxFrames: 4, encode: false,
+    precomputed: { cuts: [{ t: 99 }], summary: { frames: 0, p90: 0 }, threshold: 12 },
+  });
+  assert.equal(injected.cuts.length, 0, 'åº”å®Œå…¨é‡‡ç”¨æ³¨å…¥çš„åˆ‡ç‚¹ï¼ˆä¸”å·²æŒ‰çª—å£è¿‡æ»¤ï¼‰');
+});
+
+test('formatProbe: é•¿ç‰‡ç»™ä¸¤ç§è¯»æ³•å¹¶æ ‡æ˜å‰§é€ï¼ŒçŸ­ç‰‡ä¸å•°å—¦', async () => {
+  const { formatProbe } = await import('../src/storyboard/pipeline.js');
+  const base = {
+    width: 1920, height: 1080, fps: 24, aspect: 16 / 9, rotation: 0,
+    videoCodec: 'h264', container: 'mp4', hasAudio: true, audioCodec: 'aac',
+    hasSubtitle: true, path: 'a.mp4',
+  };
+  const long = await formatProbe({ ...base, duration: 9300 });
+  assert.match(long, /STRUCTURE \(spoils the ending\)/);
+  assert.match(long, /SEQUENCE \(no spoilers/);
+
+  const short = await formatProbe({ ...base, duration: 30 });
+  assert.match(short, /one call is enough/);
+  assert.ok(!/STRUCTURE/.test(short), 'çŸ­ç‰‡ä¸è¯¥å‡ºç°é•¿ç‰‡æ¨¡æ¿');
+  assert.ok(short.split('\n').length <= 3, `çŸ­ç‰‡æ–‡æœ¬åº”å¾ˆçŸ­ï¼Œå®å¾— ${short.split('\n').length} è¡Œ`);
+});
+
+test('formatProbe: æœ‰å­—å¹•è½¨æ—¶ä¸æ ASRï¼ˆå­—å¹•è½¨å…è´¹åˆæœ€å‡†ï¼‰', async () => {
+  const { formatProbe } = await import('../src/storyboard/pipeline.js');
+  const text = await formatProbe({
+    width: 1920, height: 1080, fps: 24, aspect: 16 / 9, rotation: 0,
+    videoCodec: 'h264', container: 'mp4', hasAudio: true, audioCodec: 'aac',
+    hasSubtitle: true, path: 'a.mp4', duration: 300,
+  });
+  assert.ok(!/transcription is OFF/.test(text), 'æœ‰å­—å¹•è½¨å°±ä¸è¯¥æŠ±æ€¨ ASR');
+});
+
+/**
+ * æ²¡é… key æ—¶çš„ probe å¿…é¡»**æå‰è¯´æ¸…æ¥šè½¬å†™ä¸ä¼šå‘ç”Ÿ**ï¼Œå¦åˆ™æ¨¡å‹ä¼šç…§ "must come from ASR"
+ * é‚£å¥è¯æ¨æ–­"å°è¯é©¬ä¸Šå°±æ¥äº†"ï¼Œæœ€åæ‹¿åˆ°ä¸€ä¸ªé™é»˜çš„ç©ºæ¸…å• â€”â€” ä¸­é—´æ²¡æœ‰ä»»ä½•ä¸€æ­¥å‘Šè¯‰å®ƒåŸå› ã€‚
+ */
+test('formatProbe: æ²¡æœ‰å­—å¹•è½¨åˆæ²¡é… key æ—¶å¿…é¡»ç›´è¯´"è½¬å†™ä¸ä¼šå‘ç”Ÿ"', async () => {
+  const { formatProbe } = await import('../src/storyboard/pipeline.js');
+  const prevKey = process.env.DSH_ASR_KEY;
+  const prevBase = process.env.DSH_ASR_BASE_URL;
+  const prevHome = process.env.DSH_HOME;
+  delete process.env.DSH_ASR_KEY;
+  delete process.env.DSH_ASR_BASE_URL;
+  // **éš”ç¦»æœ¬æœºé…ç½®**ï¼šå¼€å‘æœºä¸Š ~/.dsh/asr.json å¸¸å¸¸æŒ‡å‘æœ¬æœº ASRï¼Œè¯»å®ƒä¼šè®©è¿™æ¡ç”¨ä¾‹å¤±å»æ„ä¹‰
+  const emptyHome = await mkdtemp(join(tmpdir(), 'dsh-home-'));
+  process.env.DSH_HOME = emptyHome;
+  try {
+    const text = await formatProbe({
+      width: 1920, height: 1080, fps: 24, aspect: 16 / 9, rotation: 0,
+      videoCodec: 'h264', container: 'mp4', hasAudio: true, audioCodec: 'aac',
+      hasSubtitle: false, path: 'a.mp4', duration: 300,
+    });
+    assert.match(text, /transcription is OFF/);
+    assert.match(text, /NOT attempted/);
+  } finally {
+    if (prevKey !== undefined) process.env.DSH_ASR_KEY = prevKey;
+    if (prevBase !== undefined) process.env.DSH_ASR_BASE_URL = prevBase;
+    if (prevHome === undefined) delete process.env.DSH_HOME; else process.env.DSH_HOME = prevHome;
+    await rm(emptyHome, { recursive: true, force: true }).catch(() => {});
+  }
+});
+
+test('manifest: æ²¡é… ASR key æ—¶æŠ¥"æ²¡è·‘"ï¼Œè€Œä¸æ˜¯"æ²¡æœ‰å°è¯"', { skip: !hasFfmpeg }, async () => {
+  const dir = await mkdtemp(join(tmpdir(), 'tr-nokey-'));
+  try {
+    // å¸¦éŸ³è½¨ã€æ— å­—å¹•è½¨çš„ç´ æï¼šæœ‰å£°éŸ³ï¼Œä½†äº‘ç«¯æ²¡é… key â€”â€” æ—§é€»è¾‘ä¼šå†™ "ASR ran and found no speech"
+    const out = join(dir, 'a.mp4');
+    await run(DEFAULT_FFMPEG, ['-hide_banner', '-v', 'error', '-y',
+      '-f', 'lavfi', '-i', 'color=c=0x203040:s=320x180:r=25:d=3',
+      '-f', 'lavfi', '-i', 'sine=frequency=440:duration=3',
+      '-c:v', 'libx264', '-preset', 'ultrafast', '-pix_fmt', 'yuv420p',
+      '-c:a', 'aac', '-shortest', out]);
+
+    const prevKey = process.env.DSH_ASR_KEY;
+    const prevBase = process.env.DSH_ASR_BASE_URL;
+    const prevHome = process.env.DSH_HOME;
+    delete process.env.DSH_ASR_KEY;
+    delete process.env.DSH_ASR_BASE_URL;
+    // åŒæ ·è¦éš”ç¦»æœ¬æœº asr.jsonï¼šæœ¬æœºæœåŠ¡ä¸éœ€è¦ keyï¼Œä¸éš”ç¦»çš„è¯è¿™é‡Œä¼šçœŸçš„å»è½¬å†™
+    const emptyHome2 = await mkdtemp(join(tmpdir(), 'dsh-home2-'));
+    process.env.DSH_HOME = emptyHome2;
+    let r;
+    try {
+      r = await runStoryboard({ input: out, maxFrames: 2, cache: false, asrKey: null });
+    } finally {
+      if (prevKey !== undefined) process.env.DSH_ASR_KEY = prevKey;
+      if (prevBase !== undefined) process.env.DSH_ASR_BASE_URL = prevBase;
+      if (prevHome === undefined) delete process.env.DSH_HOME; else process.env.DSH_HOME = prevHome;
+      await rm(emptyHome2, { recursive: true, force: true }).catch(() => {});
+    }
+
+    assert.equal(r.transcript.source, 'no-key');
+    const text = formatManifest(r);
+    assert.match(text, /NOT attempted/);
+    assert.ok(!/ASR ran and found no speech/.test(text), 'æ²¡è·‘å°±ä¸èƒ½è¯´"è·‘äº†æ²¡å¬åˆ°è¯"');
+    assert.ok(!/may be misheard/.test(text), 'æ²¡è·‘å°±ä¸è¯¥å‡ºç°"å¯èƒ½å¬é”™"');
+  } finally {
+    await rm(dir, { recursive: true, force: true });
+  }
+});
+
+/* ---------------------------------------------------------------- å¤–æŒ‚è½¬å†™ */
+
+test('transcriptFile: ç»™äº†è½¬å†™å°±ä¸è·‘ ASRï¼Œæ²¡æœ‰éŸ³è½¨ä¹Ÿèƒ½ç”¨', { skip: !hasFfmpeg }, async () => {
+  const dir = await mkdtemp(join(tmpdir(), 'tf-pipe-'));
+  try {
+    const file = await makeFixture(dir);
+    const srt = join(dir, 'a.srt');
+    await writeFile(srt, '1\n00:00:00,500 --> 00:00:02,000\næ¥è‡ªæ–‡ä»¶çš„ç¬¬ä¸€å¥\n\n' +
+      '2\n00:00:02,000 --> 00:00:04,000\nç¬¬äºŒå¥\n', 'utf8');
+    const r = await runStoryboard({ input: file, maxFrames: 4, transcriptFile: srt, cache: false });
+    assert.equal(r.transcript.source, 'file');
+    assert.equal(r.transcript.segments, 2);
+    assert.equal(r.transcript.chars, 11);
+    assert.equal(r.transcript.model, 'file:srt');
+    // å…³é”®ï¼šfixture æ²¡æœ‰éŸ³è½¨ï¼Œæ—§é€»è¾‘ä¼šèµ° no-audioï¼›æ˜¾å¼æ–‡ä»¶å¿…é¡»å‹è¿‡å®ƒ
+    assert.match(formatManifest(r), /æ¥è‡ªæ–‡ä»¶çš„ç¬¬ä¸€å¥/);
+  } finally {
+    await rm(dir, { recursive: true, force: true });
+  }
+});
+
+test('transcriptFile: çª—å£ç»Ÿè®¡åªç®—çª—å£å†…çš„å°è¯ï¼Œä¸æŠŠæ•´ç‰‡å­—æ•°é™¤ä»¥çª—å£', { skip: !hasFfmpeg }, async () => {
+  const dir = await mkdtemp(join(tmpdir(), 'tf-window-'));
+  try {
+    const file = await makeFixture(dir);
+    const srt = join(dir, 'long.srt');
+    await writeFile(srt, '1\n00:00:00,000 --> 00:00:02,000\n' + 'ç”²'.repeat(60) + '\n\n' +
+      '2\n00:00:02,000 --> 00:00:04,000\nç”²ä¹™ä¸™ä¸\n', 'utf8');
+    const r = await runStoryboard({
+      input: file, from: 2, to: 4, maxFrames: 4, transcriptFile: srt, cache: false,
+    });
+    assert.equal(r.transcript.segments, 1, 'çª—å£å†…åªåº”å‰©ç¬¬äºŒæ®µ');
+    assert.equal(r.transcript.chars, 4, 'ä¸èƒ½æŠŠçª—å£å¤–çš„ 60 å­—ç®—è¿›æ¥');
+    assert.equal(r.transcript.charsPerSec, 2, '4 å­— / 2 ç§’');
+  } finally {
+    await rm(dir, { recursive: true, force: true });
+  }
+});
+
+test('transcriptFile: æ–‡ä»¶ä¸å­˜åœ¨æ—¶æ ‡ file-failedï¼Œä¸è®©æ•´æ¬¡è°ƒç”¨å¤±è´¥', { skip: !hasFfmpeg }, async () => {
+  const dir = await mkdtemp(join(tmpdir(), 'tf-pipe2-'));
+  try {
+    const file = await makeFixture(dir);
+    const r = await runStoryboard({
+      input: file, maxFrames: 4, transcriptFile: join(dir, 'nope.srt'), cache: false,
+    });
+    assert.equal(r.transcript.source, 'file-failed');
+    assert.match(r.transcript.error, /ENOENT|no such file/i);
+    assert.ok(r.sheets.length > 0, 'å°è¯å¤±è´¥ä¸è¯¥å½±å“å‡ºå›¾');
+  } finally {
+    await rm(dir, { recursive: true, force: true });
+  }
+});
+
+test('formatRemoteProbe: è¯´æ˜"ä»€ä¹ˆè¿˜æ²¡ä¸‹è½½"å’Œä¸‹ä¸€æ­¥', async () => {
+  const { formatRemoteProbe } = await import('../src/storyboard/pipeline.js');
+  const text = formatRemoteProbe({
+    url: 'https://www.bilibili.com/video/BV1xx', title: 'ç¤ºä¾‹', duration: 90,
+    heights: [360, 480, 720, 1080], maxHeight: 1080, auth: 'cookies',
+  });
+  assert.match(text, /available: 360p, 480p, 720p, 1080p \(max 1080p\)/);
+  assert.match(text, /nothing was downloaded yet/);
+  assert.match(text, /video_zoom then reads the original stream at 1080p/);
+});
+
+test('formatRemoteProbe: åŒ¿åæ—¶æ˜ç¡®è­¦å‘Šåˆ†è¾¨ç‡ä¸ä¿è¯', async () => {
+  const { formatRemoteProbe } = await import('../src/storyboard/pipeline.js');
+  const text = formatRemoteProbe({
+    url: 'https://x/y', title: null, duration: 10, heights: [360], maxHeight: 360, auth: 'anonymous',
+  });
+  assert.match(text, /auth: anonymous \(resolution not guaranteed\)/);
+});
+
+/* ---------------------------------------------------------------- é€çª—å£é‡åˆ¤ */
+
+const fps25 = 25;
+// æ¯ 4 å¸§ä¸€åˆ€ï¼ˆ25fps ä¸‹ 6.25 åˆ€/ç§’ï¼‰â€”â€” è¿™æ˜¯å¿«é—ªçš„å¸¸è§å¯†åº¦ï¼›æ¯ 2 å¸§ä¸€åˆ€ä¼šç¨ åˆ°
+// å’Œè¿é•œæ— æ³•åŒºåˆ†ï¼ˆdegraded ä¼šåˆ¤ motionï¼‰ï¼Œé‚£ä¸æ˜¯è¿™ä¸ªæµ‹è¯•è¦éªŒè¯çš„ä¸œè¥¿ã€‚
+const gapFrames = (n, score, from = 0) => Array.from({ length: n }, (_, i) => ({
+  t: from + i / fps25, score: i % 4 === 3 ? score : 3,
+}));
+const smooth = (n, score, from = 0) => Array.from({ length: n }, (_, i) => ({
+  t: from + i / fps25, score,
+}));
+
+test('refineCutsByWindow: å¿«é—ªçª—å£è¢«ç»†åˆ¤ï¼Œè¿é•œçª—å£ä¿æŒç²—åˆ¤', async () => {
+  const { refineCutsByWindow } = await import('../src/storyboard/pipeline.js');
+  // 0-2sï¼šæ¯ä¸¤å¸§ä¸€åˆ€ã€åˆ†æ•° 70ï¼ˆçœŸå‰ªè¾‘ï¼‰ï¼›2-4sï¼šæ¯å¸§éƒ½åœ¨å˜ä½†åªæœ‰ 15 åˆ†ï¼ˆè¿é•œï¼‰
+  const stats = [...gapFrames(50, 70, 0), ...smooth(50, 15, 2)];
+  const coarse = [{ t: 0.5, score: 70 }, { t: 4.9, score: 15 }];
+  const r = refineCutsByWindow({ stats, fps: fps25, coarseCuts: coarse, winStart: 0, winDur: 4, winSec: 2 });
+  const inFlash = r.cuts.filter((c) => c.t < 2).length;
+  const inPan = r.cuts.filter((c) => c.t >= 2).length;
+  assert.ok(inFlash >= 10, `å¿«é—ªçª—å£åº”ç»†åˆ¤å‡ºå¾ˆå¤šåˆ€ï¼Œå®å¾— ${inFlash}`);
+  assert.ok(inPan <= 2, `è¿é•œçª—å£ä¸è¯¥è¢«ç»†åˆ¤ï¼Œå®å¾— ${inPan}`);
+  assert.equal(r.refined.length, 1);
+  assert.equal(r.refined[0].from, 0);
+});
+
+test('refineCutsByWindow: é‡‡çº³é—¨æ§›ä¿æŒç»å¯¹å€¼ï¼ˆç›¸å¯¹åŸºçº¿ä¼šæŠŠä¸€æ‹äºŒå½“å‰ªè¾‘ï¼‰', async () => {
+  const { refineCutsByWindow } = await import('../src/storyboard/pipeline.js');
+  // 20 åˆ†ã€çª—å†…å¸¸æ€ 3 åˆ†ï¼šç›¸å¯¹åˆ¤æ®ä¼šé‡‡çº³ï¼ˆ6.7 å€è½å·®ï¼‰ï¼Œä½†å®ƒæ­£æ˜¯æ¦‚å¿µ PV ä¸Šç¿»è½¦çš„é‚£ç±»çª—å£ â€”â€”
+  // ä¸€åˆ€ 20 åˆ†çš„"è½å·®"åœ¨åŠ¨ç”»é‡Œå¤šåŠæ˜¯æ¢å¼ ç”»ã€‚å®å¯å°‘æŠ¥ï¼š25 åˆ†çš„ç¡¬é—¨æ§›ã€‚
+  const quiet = gapFrames(50, 20, 0);
+  const r1 = refineCutsByWindow({
+    stats: quiet, fps: fps25, coarseCuts: [{ t: 0.5, score: 20 }], winStart: 0, winDur: 2, winSec: 2,
+  });
+  assert.equal(r1.refined.length, 0, '20 åˆ†ä¸å¤Ÿç‹ ï¼Œä¸è¯¥é‡‡çº³');
+  assert.equal(r1.cuts.length, 1, 'åº”ä¿ç•™ç²—åˆ¤ç»“æœ');
+
+  // çœŸæ­£çš„å¤§è·³å˜ï¼ˆ70 åˆ†ï¼‰ç…§æ ·é‡‡çº³
+  const loud = gapFrames(50, 70, 0);
+  const r2 = refineCutsByWindow({
+    stats: loud, fps: fps25, coarseCuts: [{ t: 0.5, score: 70 }], winStart: 0, winDur: 2, winSec: 2,
+  });
+  assert.equal(r2.refined.length, 1, '70 åˆ†åº”è¯¥é‡‡çº³');
+  assert.ok(r2.cuts.length >= 10, `åº”ç»†åˆ¤å‡ºå¤šåˆ€ï¼Œå®å¾— ${r2.cuts.length}`);
+});
+
+test('e2e: cells:1 å°±çœŸçš„ç»™ä¸€å¸§ â€”â€” ä¸æ‘Š 2Ã—2ï¼Œæ¸…å•ä¹Ÿä¸è¯´è°', async (t) => {
+  if (!hasFfmpeg) return t.skip('ffmpeg not on PATH');
+  const dir = await mkdtemp(join(tmpdir(), 'dsh-pipe-'));
+  t.after(() => rm(dir, { recursive: true, force: true }));
+  const file = await makeFixture(dir);
+  const cuts = Array.from({ length: 9 }, (_, i) => ({ t: 0.2 + i * 0.2, score: 50 }));
+  const r = await runStoryboard({
+    input: file, from: 0, to: 2, maxFrames: 1, encode: false,
+    precomputed: { cuts, summary: { p90: 50 }, threshold: 5 },
+  });
+  assert.equal(r.sheets[0].cells.length, 1, 'maxFrames:1 å°±åªå‡º 1 å¸§');
+  const cell = r.sheets[0].cells[0];
+  assert.equal(cell.sub, undefined, 'æ–°æ¶æ„æ²¡æœ‰æ ¼å†…æ‘Šå¼€ï¼Œæ°¸è¿œä¸€æ ¼ä¸€å¸§');
+  assert.ok(Number.isFinite(cell.t_frame), 'å•å¸§å¿…é¡»ç»™ frame@');
+  const text = formatManifest(r);
+  assert.match(text, /grid="1 frames on 1 image\(s\)"/);
+});
+
+
+/**
+ * æé™ç´ æçš„å›å½’å®ˆå«ã€‚
+ *
+ * è¿™æ¡æµ‹è¯•æ˜¯"å‡½æ•°å†™äº†ä½†æ²¡æ¥çº¿"è¿™ç±»é”™è¯¯çš„æŠ¤æ ï¼šspikeCuts åœ¨ 9adba94 å°±å†™å¥½äº†ã€å•æµ‹ä¹Ÿç»¿ï¼Œ
+ * ä½† pipeline ä»æ¥æ²¡è°ƒç”¨å®ƒ â€”â€” äºæ˜¯çº¯ PPT è§†é¢‘ä¸€æ¡åˆ‡ç‚¹éƒ½æ‰¾ä¸åˆ°ï¼ˆç”¨æˆ·å®æµ‹ï¼‰ã€‚
+ * è¿™é‡Œé€ ä¸€æ®µ"å‡ ä¹ä¸åŠ¨ã€åªåœ¨ç¬¬ 2 ç§’å‡ºç°ä¸€ä¸ªå°æ–¹å—"çš„ç´ æï¼šç»å¯¹é˜ˆå€¼çœ‹ä¸è§ï¼Œç›¸å¯¹åŸºçº¿èƒ½çœ‹è§ã€‚
+ */
+test('e2e: æé™ç´ æï¼ˆPPT å‹ï¼‰ä¹Ÿèƒ½æ‰¾åˆ°é‚£ä¸€åˆ€', async (t) => {
+  if (!hasFfmpeg) return t.skip('ffmpeg not on PATH');
+  const dir = await mkdtemp(join(tmpdir(), 'dsh-static-'));
+  t.after(() => rm(dir, { recursive: true, force: true }));
+  const out = join(dir, 'static.mp4');
+  const { execFile } = await import('node:child_process');
+  const { promisify } = await import('node:util');
+  await promisify(execFile)('ffmpeg', [
+    '-hide_banner', '-v', 'error', '-y',
+    '-f', 'lavfi', '-i', 'color=c=0x101010:s=320x180:r=25:d=6',
+    // ç¬¬ 2 ç§’å‡ºç°ä¸€å—çº¦ 8% çš„ç”»é¢ï¼ˆç›¸å½“äº PPT ä¸Šæ¢äº†ä¸€æ®µå­—ï¼‰ã€‚
+    // å®æµ‹è¿™ä¸€æ¡£å³°å€¼åªæœ‰ ~12 åˆ†ï¼Œç»å¯¹é˜ˆå€¼ 12~15 ä¼šæ¼ï¼›ç›¸å¯¹åŸºçº¿èƒ½çœ‹è§ã€‚
+    '-vf', "drawbox=x=160:y=80:w=90:h=50:color=0xffee66:t=fill:enable='gte(t,2)'",
+    '-c:v', 'libx264', '-preset', 'ultrafast', '-pix_fmt', 'yuv420p', out,
+  ]);
+  const r = await runStoryboard({ input: out, maxFrames: 2, encode: false, transcript: 'off', cache: false });
+  assert.ok(r.cuts.length >= 1, `æé™ç´ æä¸Šçš„å°æ”¹åŠ¨åº”è¯¥è¢«æŠ“åˆ°ï¼Œå®å¾— ${r.cuts.length} åˆ€`);
+  assert.ok(r.cuts.some((c) => Math.abs(c.t - 2) < 0.6), `åˆ‡ç‚¹åº”è½åœ¨ 2 ç§’é™„è¿‘ï¼Œå®å¾— ${r.cuts.map((c) => c.t.toFixed(2))}`);
+});
+
+test('e2e ä¸å˜é‡: æ¸…å•é‡Œçš„ç”»é¢æ•° == planner æŠ¥çš„å¸§æ•°', async (t) => {
+  if (!hasFfmpeg) return t.skip('ffmpeg not on PATH');
+  const dir = await mkdtemp(join(tmpdir(), 'dsh-pipe-'));
+  t.after(() => rm(dir, { recursive: true, force: true }));
+  const file = await makeFixture(dir);
+
+  for (const cells of [0, 4, 9, 16]) {
+    const r = await runStoryboard({ input: file, cells, pick: 'sharp' });
+    const drawn = r.sheets.flatMap((s) => s.cells)
+      .reduce((n, c) => n + (c.sub ? c.sub * c.sub : 1), 0);
+    assert.equal(r.plan.frames, drawn,
+      `cells=${cells}: planner è¯´ ${r.plan.frames} å¸§ï¼Œå®é™…ç”»äº† ${drawn} å¸§`);
+  }
+});
+
+test('e2e ä¸å˜é‡: åˆ‡å¼ åæ—¶é—´è¦†ç›–ä¸é¡ºåºåŸæ ·ä¸å˜', async (t) => {
+  if (!hasFfmpeg) return t.skip('ffmpeg not on PATH');
+  const dir = await mkdtemp(join(tmpdir(), 'dsh-pipe-'));
+  t.after(() => rm(dir, { recursive: true, force: true }));
+  const file = await makeFixture(dir);
+
+  const r = await runStoryboard({ input: file, maxFrames: 0, pick: 'sharp' });
+  const cells = r.sheets.flatMap((s) => s.cells);
+  // é¡ºåºï¼šèµ·å§‹æ—¶é—´ä¸¥æ ¼é€’å¢
+  for (let i = 1; i < cells.length; i++) {
+    assert.ok(cells[i].t_start >= cells[i - 1].t_start, `ç¬¬ ${i} æ ¼æ—¶é—´å€’é€€äº†`);
+  }
+  // è¦†ç›–ï¼šé¦–æ ¼ä»çª—å£èµ·ç‚¹å¼€å§‹ï¼Œæœ«æ ¼åˆ°çª—å£æœ«å°¾ç»“æŸ
+  assert.equal(cells[0].t_start, r.window.from);
+  assert.ok(Math.abs(cells[cells.length - 1].t_end - r.window.to) < 0.05,
+    'æœ«å°¾æ²¡è¦†ç›–åˆ°çª—å£ç»“æŸ');
+  // ä¸é‡å ã€ä¸ç•™ç¼
+  for (let i = 1; i < cells.length; i++) {
+    assert.ok(Math.abs(cells[i].t_start - cells[i - 1].t_end) < 1e-6, `ç¬¬ ${i} æ ¼ä¸å‰ä¸€æ ¼ä¸è¿ç»­`);
+  }
+});
+
+test('e2e: åªä¼  from + segment å°±è‡ªåŠ¨æ¨çª—ï¼Œå¹¶åœ¨ç»“æœé‡Œå›æ˜¾è¿›åº¦', async (t) => {
+  if (!hasFfmpeg) return t.skip('ffmpeg not on PATH');
+  const dir = await mkdtemp(join(tmpdir(), 'dsh-pipe-'));
+  t.after(() => rm(dir, { recursive: true, force: true }));
+  const file = await makeFixture(dir);
+  const r = await runStoryboard({
+    input: file, from: 1, segment: 4, maxFrames: 4, encode: false,
+  });
+  assert.equal(r.window.from, 1);
+  assert.ok(r.window.to <= 5.01, `segment 4 åº”è¯¥åœ¨ç¬¬ 5 ç§’ç»“æŸï¼Œå®å¾— ${r.window.to}`);
+  assert.equal(r.segment.sec, 4);
+  assert.equal(r.segment.index, 1);
+  assert.equal(r.segment.total, 2);
+  const text = formatManifest(r);
+  assert.match(text, /segment 1\/2 Â· \d+% watched/);
+  assert.match(text, /next: from=5/);
+});
+
+
+test('e2e: from>0 æ—¶ cell è¡¨å­˜ç»å¯¹æ—¶é—´ï¼Œä¸é‡å¤åŠ çª—å£èµ·ç‚¹ï¼ˆissue #37ï¼‰', async (t) => {
+  if (!hasFfmpeg) return t.skip('ffmpeg not on PATH');
+  const dir = await mkdtemp(join(tmpdir(), 'dsh-pipe-'));
+  const prev = process.env.DSH_VIDEO_CACHE_DIR;
+  process.env.DSH_VIDEO_CACHE_DIR = dir;
+  t.after(async () => {
+    if (prev === undefined) delete process.env.DSH_VIDEO_CACHE_DIR;
+    else process.env.DSH_VIDEO_CACHE_DIR = prev;
+    await rm(dir, { recursive: true, force: true });
+  });
+  const file = await makeFixture(dir);
+  const r = await runStoryboard({ input: file, from: 2, to: 4, maxFrames: 2, encode: false });
+  const cell = r.sheets[0].cells[0];
+  assert.ok(cell.t_start >= 1.9 && cell.t_start < 2.2,
+    `t_start åº”è¯¥æ˜¯ç»å¯¹çš„ 2sï¼Œå®å¾— ${cell.t_start}ï¼ˆè¯´æ˜çª—å£èµ·ç‚¹è¢«åŠ äº†ä¸¤æ¬¡ï¼‰`);
+  const hit = await lookupCell(file, 1);
+  assert.ok(hit, 'cell è¡¨åº”å·²å†™å…¥');
+  assert.equal(hit.from, cell.t_start, 'cell è¡¨çš„å€¼å¿…é¡»ç­‰äº t_startï¼Œä¸èƒ½å†åŠ ä¸€æ¬¡ from');
+});
+
+test('refineCutsByWindow: é€å¸§åŠ¨ç”»ï¼ˆä¸€æ‹äºŒï¼‰çš„å‘¨æœŸæ€§å¸§å·®ä¸ç®—å‰ªè¾‘ç‚¹', async () => {
+  const { refineCutsByWindow } = await import('../src/storyboard/pipeline.js');
+  // å¤åˆ»è®°ç®¡æ¦‚å¿µ PV å®æµ‹ï¼šæ•´çª—å¤§éƒ¨åˆ†é™æ­¢ï¼ˆå‡å€¼ 5â€“8ï¼‰ï¼Œä½†æ¯ 2 å¸§æ¢ä¸€å¼ ç”» â€”â€” 8 ç§’é‡Œ 20 ä¸ª"å³°"ï¼Œ
+  // è€ŒæŠ½æ ·çœ‹ç”»é¢æ˜¯åŒä¸€ä¸ªé•œå¤´é‡Œç¡¬å¸åœ¨åŠ¨ã€‚çœŸäººå‰ªè¾‘ä¸ä¼š 2 å¸§ä¸€å‰ªï¼Œæ‰€ä»¥ä¸é‡‡çº³ã€‚
+  const stats = [];
+  for (let i = 0; i < 8 * fps25; i++) stats.push({ t: i / fps25, score: i % 2 ? 46 : 1.2 });
+  const r = refineCutsByWindow({
+    stats, fps: fps25, coarseCuts: [{ t: 1, score: 46 }], winStart: 0, winDur: 8, winSec: 8,
+  });
+  assert.equal(r.refined.length, 0, 'ä¸€æ‹äºŒä¸æ˜¯å‰ªè¾‘');
+  assert.equal(r.cuts.length, 1, 'ä¿ç•™ç²—åˆ¤ç»“æœ');
+
+  // åŒæ ·çš„å¯†åº¦ï¼Œä½†é—´éš” 4 å¸§ï¼ˆ0.16sï¼‰â€”â€” è¿™æ˜¯çœŸçš„å¿«å‰ªï¼Œåº”å½“é‡‡çº³
+  const real = [];
+  for (let i = 0; i < 8 * fps25; i++) real.push({ t: i / fps25, score: i % 4 === 0 ? 46 : 1.2 });
+  const r2 = refineCutsByWindow({
+    stats: real, fps: fps25, coarseCuts: [{ t: 1, score: 46 }], winStart: 0, winDur: 8, winSec: 8,
+  });
+  assert.ok(r2.cuts.length >= 20, `4 å¸§ä¸€å‰ªåº”è¯¥æ•°å‡ºæ¥ï¼Œå®å¾— ${r2.cuts.length}`);
+});
+
+test('æ’ä»¶æ¥çº¿: å®¿ä¸»æ²¡æœ‰ attachments æœåŠ¡æ—¶ï¼Œapply ä»ç„¶æˆåŠŸã€å·¥å…·ç…§æ ·æ³¨å†Œ', async (t) => {
+  const host = join(homedir(), '.dsh/profiles/node_modules/@deepseek-ai/dsh-tools/lib/index.js');
+  if (!existsSync(host)) return t.skip('no local DSH install (@deepseek-ai/dsh-tools)');
+  if (!process.env.DSH_TOOLS_PATH) process.env.DSH_TOOLS_PATH = host;
+  const { apply } = await import('../src/index.js');
+
+  const registered = [];
+  // æ•…æ„ä¸ç»™ attachments â€”â€” è¿™æ˜¯"å®¿ä¸»ç‰ˆæœ¬åæ—§ / è¯¥ bundle æ²¡å¯ç”¨"æ—¶çš„çœŸå®å½¢çŠ¶ã€‚
+  // ä»¥å‰è¿™é‡Œä¼šæ°¸è¿œå¡åœ¨ cordis çš„ä¾èµ–ç­‰å¾…é‡Œï¼Œç°åœ¨å¿…é¡»ç…§å¸¸æ³¨å†Œã€åªæ˜¯å›¾ç‰‡èµ°é™çº§ã€‚
+  const ctx = {
+    tools: { register: (tool) => { registered.push(tool); return () => {}; } },
+  };
+  const dispose = await apply(ctx);
+  assert.equal(typeof dispose, 'function');
+  assert.ok(registered.length >= 5, `åº”è¯¥æ³¨å†Œ 5 ä¸ªå·¥å…·ï¼Œå®å¾— ${registered.length}`);
+  assert.ok(registered.some((t) => t.name === 'video_storyboard'));
+});
+
+test('e2e: planOnlyï¼ˆdryRunï¼‰åªæ‰«æ+æ’å¸ƒï¼Œä¸å‡ºå›¾ã€ä¸è½¬å†™ï¼Œå›æŠ¥å„æ¡£ä»£ä»·', async (t) => {
+  if (!hasFfmpeg) return t.skip('ffmpeg not on PATH');
+  const dir = await mkdtemp(join(tmpdir(), 'dsh-pipe-'));
+  t.after(() => rm(dir, { recursive: true, force: true }));
+  const file = await makeFixture(dir);
+
+  const r = await runStoryboard({ input: file, planOnly: true });
+  assert.equal(r.planOnly, true);
+  assert.deepEqual(r.sheets, [], 'é¢„æ¼”ä¸€å¼ å›¾éƒ½ä¸è®¸å‡º');
+  assert.equal(r.variants.length, 4, 'compact/standard/full + skim');
+  const names = r.variants.map((v) => v.name);
+  assert.deepEqual(names, ['compact', 'standard', 'full', 'skim']);
+  for (const v of r.variants) {
+    assert.ok(v.bins >= 1 && v.minW > 0 && v.minH > 0, `${v.name} çš„ä»£ä»·æ²¡ç®—å‡ºæ¥`);
+    assert.ok(v.readability, `${v.name} ç¼ºå¯è¯»æ€§`);
+  }
+  // æ¡£ä½è¶Šå¤§æ ¼å­è¶Šå¤§ï¼šfull çš„æœ€å°æ ¼ä¸å°äº compact çš„
+  const full = r.variants.find((v) => v.name === 'full');
+  const compact = r.variants.find((v) => v.name === 'compact');
+  assert.ok(full.minW >= compact.minW);
+
+  const text = formatPlanPreview(r);
+  assert.match(text, /image="none \(dry run\)"/);
+  assert.match(text, /cuts="\d+ \(avg /, 'è¦æœ‰åˆ‡ç‚¹æ•°â€”â€”è¿™æ˜¯æ¨¡å‹é€‰æ¡£çš„ä¾æ®');
+  assert.match(text, /recommended: \*\*(compact|standard|full)\*\*/);
+  assert.match(text, /duration budget/, 'å¼ æ•°é¢„ç®—è¦è¯´æ˜ç™½');
+  assert.ok(!/tokens="\d+ \(\d+\/img/.test(text), 'é¢„æ¼”ä¸è¯¥æŠ¥ä¼šèŠ±æ‰çš„å›¾ token');
+});
+
+test('e2e: strategy=auto æŒ‰æ—¶é•¿å‹å¼ æ•°ï¼Œå¹¶æŠŠä¸‰æ¡£ä»£ä»·å†™è¿›æ¸…å•', async (t) => {
+  if (!hasFfmpeg) return t.skip('ffmpeg not on PATH');
+  const dir = await mkdtemp(join(tmpdir(), 'dsh-pipe-'));
+  t.after(() => rm(dir, { recursive: true, force: true }));
+  const file = await makeFixture(dir);
+
+  const r = await runStoryboard({ input: file, strategy: 'auto' });
+  assert.ok(r.plan.auto, 'auto å¿…é¡»å›æŠ¥"é€‰äº†ä»€ä¹ˆã€åˆ«çš„è¦å‡ å¼ "');
+  assert.ok(['compact', 'standard', 'full'].includes(r.plan.strategy), `é€‰ä¸­çš„æ¡£ä½ä¸åˆæ³•ï¼š${r.plan.strategy}`);
+  assert.equal(r.plan.auto.options.length, 3);
+  assert.equal(r.plan.auto.chosen, r.plan.strategy);
+  // 6 ç§’çš„ç‰‡æ®µé¢„ç®— = 1 å¼ ï¼ˆautoSheetCap(6) = 1ï¼‰
+  assert.equal(r.plan.auto.targetCap, 1);
+  assert.ok(r.sheets.length <= 1, `é¢„ç®— 1 å¼ ï¼Œå®å¾— ${r.sheets.length} å¼ `);
+
+  const text = formatManifest(r);
+  assert.match(text, /size policy: auto chose/);
+  // æ ‡ç­¾ä» "same window under the other policies" å‹æˆäº† "other policies"ï¼ˆæ¯è½®é‡å‘ï¼Œçœå­—ï¼‰ï¼›
+  // ä½†**ä¸‰æ¡£ä»£ä»· + full æœ€è´µè¿™å¥è­¦å‘Š**å¿…é¡»ç•™ç€ï¼Œå¦åˆ™æ¨¡å‹ä¸‹ä¸€è½®è¿˜æ˜¯åªèƒ½çŒœã€‚
+  assert.match(text, /^other policies: /m);
+  assert.match(text, /full=/, 'ä¸‰æ¡£ä»£ä»·éƒ½è¦åˆ—å‡ºæ¥ï¼Œå¦åˆ™æ¨¡å‹ä¸‹ä¸€è½®è¿˜æ˜¯åªèƒ½çŒœ');
+  assert.match(text, /"full" is the expensive one/, 'full çš„ä»·ç è­¦å‘Šä¸èƒ½è·Ÿç€æ•£æ–‡ä¸€èµ·åˆ ');
+});
+
+test('auto: ä¸ç»™ maxSheets æ—¶å‹å¼ æ•°ä»ç„¶æ‰§è¡Œï¼ˆcapSheets å…œåº•æ˜¯ Infinityï¼Œåˆ«ç”¨ >0 åˆ¤ï¼‰', async (t) => {
+  // è¸©è¿‡çš„å‘ï¼š`capSheets` åœ¨"è°ƒç”¨æ–¹æ²¡ç»™"æ—¶å…œåº• `Infinity`ï¼Œåˆ¤æ®å´å†™æˆ `capSheets > 0` â€”â€”
+  // `Infinity > 0` æ˜¯ trueï¼Œäºæ˜¯ limit=Infinityã€æ•´æ®µå‹å¼ æ•°è¢«è·³è¿‡ï¼Œ"æŒ‰æ—¶é•¿å®šå¼ æ•°"ä»æœªç”Ÿæ•ˆã€‚
+  if (!hasFfmpeg) return t.skip('ffmpeg not on PATH');
+  const dir = await mkdtemp(join(tmpdir(), 'dsh-pipe-'));
+  t.after(() => rm(dir, { recursive: true, force: true }));
+  const file = await makeFixture(dir);
+
+  const r = await runStoryboard({ input: file, strategy: 'auto' });
+  const a = r.plan.auto;
+  assert.ok(a, 'auto å¿…é¡»å›æŠ¥è®¡åˆ’');
+  // åªæœ‰"ç¡®å®è¶…äº†é¢„ç®—"æ—¶æ‰æœ‰å‹çš„åŠ¨ä½œï¼šè¦ä¹ˆå‹è¿›å»ï¼ˆcapSheets>0ï¼‰ï¼Œè¦ä¹ˆå¯è¯»æ€§è®©æ­¥ï¼ˆrelaxedï¼‰
+  if (r.plan.sheets > a.targetCap) {
+    assert.ok(a.capSheets > 0 || a.relaxed,
+      `è¶…äº†é¢„ç®— ${a.targetCap} å¼ ï¼ˆå®å¾— ${r.plan.sheets}ï¼‰å´æ²¡æœ‰å‹çš„ç—•è¿¹ï¼šcapSheets=${a.capSheets}`);
+  }
+  // relaxed æ—¶å¿…é¡»ç»™å‡º skim çš„ä»·ç ï¼Œå¦åˆ™"é—®ä¸€å¥çœ‹ä¸çœ‹"å°±æ²¡é—®
+  if (a.relaxed) {
+    assert.ok(Number.isFinite(a.relaxed.skimBins) && a.relaxed.skimBins > 0,
+      'relaxed æ—¶è¦æŠ¥ skim çš„å¼ æ•°');
+    assert.match(formatManifest(r), /strategy:"skim" is â‰¤\d+ image/);
+  }
+});
+
+test('formatPlanPreview: é¢„ç®—è¢«å¯è¯»æ€§é¡¶å›å»æ—¶ï¼Œä¸è®¸å†è¯´"â†’ 1 image"', async () => {
+  // çŸ­çª—ï¼ˆ<90sï¼‰çš„é»˜è®¤æ–‡æ¡ˆæ˜¯"â†’ 1 image"ï¼›ä¸€æ—¦ auto å› ä¸ºæ ¼å­å¤ªå°é€€å›å¤šå¼ ï¼Œ
+  // é‚£å¥è¯å°±æˆäº†å‡è¯ï¼ˆ56 åˆ€çš„ 25 ç§’å¿«å‰ªæ›¾æŠ¥ 1 å¼ ã€å®é™…å‡º 4 å¼ ï¼‰ã€‚
+  const variants = [
+    { name: 'compact', bins: 1, minW: 100, minH: 54, readability: 'composition' },
+    { name: 'standard', bins: 3, minW: 114, minH: 54, readability: 'composition' },
+    { name: 'full', bins: 4, minW: 133, minH: 75, readability: 'composition' },
+  ];
+  const base = { info: { path: 'C:/x/short.mp4', duration: 25 }, window: { duration: 25, from: 0, to: 25 }, variants };
+  const relaxedPlan = {
+    sheets: 4, frames: 63, cells: 16, produced: 63, canvas: { width: 800, height: 450 },
+    auto: {
+      chosen: 'full', targetCap: 1, capSheets: 0, options: [],
+      relaxed: { targetCap: 1, triedBins: 2, keptBins: 4, cuts: 56 },
+    },
+  };
+  const text = formatPlanPreview({ ...base, plan: relaxedPlan });
+  assert.ok(!/â†’ \*\*1 image\*\*/.test(text), 'é€€å›å¤šå¼ æ—¶ä¸èƒ½å†å†™"1 image"');
+  assert.match(text, /kept \*\*4\*\*/, 'è¦è¯´æ˜å®é™…ç»™äº†å‡ å¼ ');
+
+  // æ²¡æœ‰ relaxed çš„çŸ­çª—ä»ç„¶è¯´ 1 å¼ ï¼ˆè¿™æ¡æ–‡æ¡ˆæœ¬èº«æ˜¯å¯¹çš„ï¼‰
+  const okPlan = {
+    sheets: 1, frames: 9, cells: 9, produced: 9, canvas: { width: 800, height: 450 },
+    auto: { chosen: 'compact', targetCap: 1, capSheets: 0, options: [] },
+  };
+  assert.match(formatPlanPreview({ ...base, plan: okPlan }), /â†’ \*\*1 image\*\*/);
+});

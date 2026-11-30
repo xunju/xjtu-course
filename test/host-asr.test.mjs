@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { execFile } from 'node:child_process';
-import { mkdtemp, rm } from 'node:fs/promises';
+import { createServer } from 'node:http';
+import { mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { promisify } from 'node:util';
@@ -13,6 +14,21 @@ import { DEFAULT_FFMPEG } from '../src/storyboard/probe.js';
 const run = promisify(execFile);
 let hasFfmpeg = false;
 try { await run(DEFAULT_FFMPEG, ['-version']); hasFfmpeg = true; } catch { /* 无 ffmpeg 就跳过 */ }
+
+async function startFallbackAsr() {
+  const server = createServer(async (_req, res) => {
+    for await (const _chunk of _req) { /* drain multipart body */ }
+    res.writeHead(200, { 'content-type': 'application/json' });
+    res.end(JSON.stringify({
+      text: '云端保底转写',
+      segments: [{ start: 0, end: 1, text: '云端保底转写' }],
+      model: 'fallback-fake', language: 'zh',
+    }));
+  });
+  await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
+  const { port } = server.address();
+  return { server, baseUrl: `http://127.0.0.1:${port}/v1` };
+}
 
 /**
  * 复刻宿主的 `validateWave()`（dsh-experimental-speech-to-text/lib/types/wave.js）。
@@ -108,6 +124,42 @@ test('resolveTranscript：有 hostAsr 时优先本地，不再要求 ASR key', a
   assert.equal(r.transcriptInfo.source, 'asr');
   assert.equal(r.transcriptInfo.model, HOST_ASR_ID);
   assert.equal(r.transcriptInfo.segments[0].text, '本地转写成功');
+});
+
+test('resolveTranscript：host ASR 失败时使用配置的云端保底', async (t) => {
+  if (!hasFfmpeg) return t.skip('ffmpeg not on PATH');
+  const dir = await mkdtemp(join(tmpdir(), 'host-asr-fallback-'));
+  t.after(() => rm(dir, { recursive: true, force: true }));
+  const media = join(dir, 'with-audio.mp4');
+  await run(DEFAULT_FFMPEG, [
+    '-hide_banner', '-v', 'error', '-y',
+    '-f', 'lavfi', '-i', 'testsrc2=s=160x90:r=10:d=5',
+    '-f', 'lavfi', '-i', 'sine=frequency=440:duration=5',
+    '-c:v', 'libx264', '-preset', 'ultrafast', '-pix_fmt', 'yuv420p',
+    '-c:a', 'aac', media,
+  ]);
+  const fallback = await startFallbackAsr();
+  t.after(() => fallback.server.close());
+  await writeFile(join(dir, 'asr.json'), JSON.stringify({
+    baseUrl: 'http://127.0.0.1:9/v1',
+    fallback: { baseUrl: fallback.baseUrl, model: 'fallback-fake' },
+  }));
+  const previousHome = process.env.DSH_HOME;
+  process.env.DSH_HOME = dir;
+  try {
+    const r = await resolveTranscript({
+      input: media,
+      info: { hasAudio: true, hasSubtitle: false, duration: 5 },
+      winStart: 0, winDur: 5, cache: false,
+      hostAsr: async () => { throw new Error('host unavailable'); },
+    });
+    assert.equal(r.transcriptInfo.source, 'asr-fallback');
+    assert.equal(r.transcriptInfo.fallbackUsed, true);
+    assert.equal(r.transcriptInfo.segments[0].text, '云端保底转写');
+  } finally {
+    if (previousHome === undefined) delete process.env.DSH_HOME;
+    else process.env.DSH_HOME = previousHome;
+  }
 });
 
 test('hostSpeechToText：切出 16k WAV，并把服务文本按窗口返回', async (t) => {

@@ -1,4 +1,4 @@
-* text=auto eol=lf
-*.png binary
-*.jpg binary
-*.mp4 binary
+*.exe filter=lfs diff=lfs merge=lfs -text
+*.msi filter=lfs diff=lfs merge=lfs -text
+*.zip filter=lfs diff=lfs merge=lfs -text
+artifacts/*.exe filter=lfs diff=lfs merge=lfs -text

@@ -17,7 +17,7 @@ import { promisify } from 'node:util';
 
 import {
   ASR_DEFAULTS, applyTermMap, canTranscribe, chunkWindows, describeAsrTarget, filterSuspectSegments,
-  mergeSegments, needsCloudKey, resolveAsrConfig, transcribe, transcribeLong,
+  mergeSegments, needsCloudKey, resolveAsrConfig, transcribe, transcribeLong, transcribeLongWithFallback,
 } from '../src/storyboard/asr.js';
 import { DEFAULT_FFMPEG } from '../src/storyboard/probe.js';
 
@@ -195,6 +195,30 @@ test('transcribeLong: 本机服务没 key 时返回 empty 而不是 null（真�
   assert.equal(fake.seen[0].auth, undefined, '本机服务不该带 Authorization');
 });
 
+test('transcribeLongWithFallback: 本地端点失败后切到云端且不把 key 带进结果', async (t) => {
+  if (!hasFfmpeg) return t.skip('ffmpeg not on PATH');
+  const dir = await mkdtemp(join(tmpdir(), 'dsh-asr-fallback-'));
+  t.after(() => rm(dir, { recursive: true, force: true }));
+  const file = await makeAudio(dir);
+  const fake = await startFakeAsr(() => ({ json: {
+    text: '云端回退成功', segments: [{ start: 0, end: 1, text: '云端回退成功' }], model: 'cloud-fake',
+  } }));
+  t.after(() => fake.close());
+
+  const result = await transcribeLongWithFallback({
+    input: file, start: 0, end: 12, maxChunk: 45,
+    baseUrl: 'http://127.0.0.1:9/v1', apiKey: null,
+    fallbackConfig: { baseUrl: fake.baseUrl, model: 'cloud-fake', language: 'zh', enabled: true },
+    fallbackKey: 'fallback-secret',
+  });
+  assert.equal(result.fallbackUsed, true);
+  assert.equal(result.backend, 'fallback');
+  assert.equal(result.segments[0].text, '云端回退成功');
+  assert.equal(fake.seen.length, 1);
+  assert.equal(fake.seen[0].auth, 'Bearer fallback-secret');
+  assert.equal(JSON.stringify(result).includes('fallback-secret'), false);
+});
+
 
 /* ---------------------------------------------------------------- 切片与漂移 */
 
@@ -294,13 +318,19 @@ test('resolveAsrConfig: 环境变量优先于 asr.json', async () => {
 
 test('resolveAsrConfig: 没有 env 时读 $DSH_HOME/asr.json', async () => {
   const dir = await mkdtemp(join(tmpdir(), 'dsh-cfg-'));
-  await writeFile(join(dir, 'asr.json'), JSON.stringify({ baseUrl: 'http://127.0.0.1:8000/v1', key: 'local-key' }));
+  await writeFile(join(dir, 'asr.json'), JSON.stringify({
+    baseUrl: 'http://127.0.0.1:8000/v1', key: 'local-key',
+    fallback: { baseUrl: 'https://api.example.com/v1', model: 'cloud-model', key: 'cloud-key' },
+  }));
   try {
     const cfg = resolveAsrConfig({ DSH_HOME: dir });
     assert.equal(cfg.baseUrl, 'http://127.0.0.1:8000/v1');
     assert.equal(cfg.fileKey, 'local-key');
     assert.equal(cfg.source, 'file');
     assert.ok(cfg.configPath.endsWith('asr.json'));
+    assert.equal(cfg.fallback.baseUrl, 'https://api.example.com/v1');
+    assert.equal(cfg.fallback.model, 'cloud-model');
+    assert.equal(cfg.fallback.fileKey, 'cloud-key');
   } finally {
     await rm(dir, { recursive: true, force: true });
   }

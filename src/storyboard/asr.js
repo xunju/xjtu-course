@@ -94,6 +94,14 @@ export function effectiveAsrKey(cfg = ASR_DEFAULTS, apiKey) {
     : apiKey;
 }
 
+/** Resolve a target's key without ever returning it in diagnostic text. */
+export function targetAsrKey(cfg, apiKey) {
+  if (!cfg) return apiKey;
+  return apiKey === undefined
+    ? cleanEnvValue(process.env[cfg.keyEnv]) || cfg.fileKey
+    : apiKey;
+}
+
 /**
  * 这次调用会不会真的转写。
  *
@@ -120,6 +128,13 @@ export function resolveAsrConfig(env = process.env) {
   const keyEnv = cleanEnvValue(env.DSH_ASR_KEY_ENV) || 'DSH_ASR_KEY';
   const fromEnv = Boolean(envBaseUrl || env[keyEnv]);
   const enabled = env.DSH_ASR_ENABLED === '0' ? false : (file.enabled !== false);
+  const fallbackFile = file.fallback && typeof file.fallback === 'object' ? file.fallback : {};
+  const fallbackBaseUrl = cleanEnvValue(env.DSH_ASR_FALLBACK_BASE_URL) || cleanEnvValue(fallbackFile.baseUrl);
+  const fallbackModel = cleanEnvValue(env.DSH_ASR_FALLBACK_MODEL) || cleanEnvValue(fallbackFile.model);
+  const fallbackLanguage = cleanEnvValue(env.DSH_ASR_FALLBACK_LANG) || cleanEnvValue(fallbackFile.language);
+  const fallbackKeyEnv = cleanEnvValue(env.DSH_ASR_FALLBACK_KEY_ENV)
+    || cleanEnvValue(fallbackFile.keyEnv) || 'DSH_ASR_FALLBACK_KEY';
+  const fallbackFileKey = cleanEnvValue(env.DSH_ASR_FALLBACK_KEY) || (typeof fallbackFile.key === 'string' && fallbackFile.key ? fallbackFile.key : undefined);
   const resolved = {
     enabled,
     baseUrl: envBaseUrl || file.baseUrl || 'https://api.siliconflow.cn/v1',
@@ -134,6 +149,19 @@ export function resolveAsrConfig(env = process.env) {
     hotwords: typeof file.hotwords === 'string' && file.hotwords.trim() ? file.hotwords.trim() : '',
     // 生命周期托管：{ start, stop?, idleMs?, waitMs? } —— 见 asr-lifecycle.js
     manage: file.manage && typeof file.manage === 'object' ? file.manage : undefined,
+    // 本地端点故障时的云端/OpenAI 兼容保底。密钥只保留在本机配置对象，
+    // 不会进入任务状态、manifest 或日志；调用方只读取 effectiveAsrKey()。
+    fallback: fallbackBaseUrl ? {
+      enabled: fallbackFile.enabled !== false && env.DSH_ASR_FALLBACK_ENABLED !== '0',
+      baseUrl: fallbackBaseUrl,
+      model: fallbackModel || 'FunAudioLLM/SenseVoiceSmall',
+      language: fallbackLanguage || envLanguage || file.language || 'zh',
+      keyEnv: fallbackKeyEnv,
+      fileKey: fallbackFileKey,
+      source: env.DSH_ASR_FALLBACK_BASE_URL || env.DSH_ASR_FALLBACK_KEY ? 'env' : 'file',
+      hotwords: typeof fallbackFile.hotwords === 'string' && fallbackFile.hotwords.trim()
+        ? fallbackFile.hotwords.trim() : (typeof file.hotwords === 'string' ? file.hotwords.trim() : ''),
+    } : null,
     ...(file.path ? { configPath: file.path } : {}),
   };
   asrMemo = resolved;
@@ -157,7 +185,11 @@ function asrConfigStamp(env) {
       return `${p}:-`;
     }
   });
-  const envBits = ['DSH_ASR_BASE_URL', 'DSH_ASR_MODEL', 'DSH_ASR_LANG', 'DSH_ASR_KEY_ENV', 'DSH_ASR_KEY', 'DSH_ASR_ENABLED']
+  const envBits = [
+    'DSH_ASR_BASE_URL', 'DSH_ASR_MODEL', 'DSH_ASR_LANG', 'DSH_ASR_KEY_ENV', 'DSH_ASR_KEY', 'DSH_ASR_ENABLED',
+    'DSH_ASR_FALLBACK_BASE_URL', 'DSH_ASR_FALLBACK_MODEL', 'DSH_ASR_FALLBACK_LANG',
+    'DSH_ASR_FALLBACK_KEY_ENV', 'DSH_ASR_FALLBACK_KEY', 'DSH_ASR_FALLBACK_ENABLED',
+  ]
     .map((k) => `${k}=${env[k] ?? ''}`);
   return [...files, ...envBits].join('|');
 }
@@ -185,6 +217,62 @@ export function asrBackendId({
   baseUrl, model, language, maxChunk, transcript = 'auto', hotwords = '',
 } = {}) {
   return `asr2|${baseUrl}|${model}|${language ?? ''}|${maxChunk}|${transcript}|${hotwords ?? ''}`;
+}
+
+/**
+ * Try the configured ASR target first and use the optional cloud target only
+ * when the first target was unavailable. An empty successful result is kept as
+ * empty (the audio may simply contain no speech); only null/throw is a failure.
+ * The returned object never contains either target's API key.
+ */
+export async function transcribeLongWithFallback(options = {}) {
+  const {
+    fallbackConfig = resolveAsrConfig().fallback,
+    fallbackKey,
+    ...primary
+  } = options;
+  let primaryError = null;
+  try {
+    const result = await transcribeLong(primary);
+    if (result) return { ...result, backend: 'primary', fallbackUsed: false };
+  } catch (error) {
+    primaryError = error;
+  }
+
+  const fallback = fallbackConfig;
+  if (!fallback || fallback.enabled === false || !fallback.baseUrl) {
+    if (primaryError) throw primaryError;
+    return null;
+  }
+  const key = targetAsrKey(fallback, fallbackKey);
+  if (needsCloudKey(fallback.baseUrl, key)) {
+    if (primaryError) throw primaryError;
+    return null;
+  }
+  try {
+    const result = await transcribeLong({
+      ...primary,
+      baseUrl: fallback.baseUrl,
+      model: fallback.model || primary.model,
+      language: fallback.language || primary.language,
+      hotwords: fallback.hotwords ?? primary.hotwords,
+      apiKey: key,
+    });
+    if (!result) {
+      if (primaryError) throw primaryError;
+      return null;
+    }
+    return {
+      ...result,
+      backend: 'fallback',
+      fallbackUsed: true,
+      ...(primaryError ? { fallbackReason: explainFetchError(primaryError).slice(0, 200) } : {}),
+    };
+  } catch (fallbackError) {
+    const primaryText = primaryError ? explainFetchError(primaryError).slice(0, 200) : 'primary target unavailable';
+    const fallbackText = explainFetchError(fallbackError).slice(0, 200);
+    throw new Error(`ASR primary failed (${primaryText}); fallback failed (${fallbackText})`);
+  }
 }
 
 /** 一句话说明"我们在往哪儿发请求"，用于把错误信息变得可定位（永远不含 key） */

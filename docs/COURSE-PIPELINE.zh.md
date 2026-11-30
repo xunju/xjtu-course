@@ -52,8 +52,29 @@ $env:COURSE_SUMMARY_KEY="仅保存在本机环境变量"
 node bin/course-summary.mjs `
   "D:\课程输出\lesson\course.json" `
   --transcript "D:\课程输出\lesson\transcript.json" `
-  --wire-api responses
+  --wire-api responses `
+  --output-dir "D:\课程输出\lesson\notes" `
+  --include-pdf
 ```
+
+命令会同时写出每节 `summary.md`、整课 `course-summary.md` 和索引；加上 `--include-pdf` 后再生成对应的讲义 PDF。未配置模型时仍会写证据提示词，便于稍后在桌面端或兼容 API 中重试。
+
+网关可能对整课连续请求限流。CLI 默认对超时、429、408、409、425 和 5xx 自动指数退避重试；可按网关情况调整：
+
+```powershell
+node bin/course-summary.mjs `
+  "D:\课程输出\course.json" `
+  --endpoint "https://你的中转站/v1" `
+  --model "gpt-5.6-sol" `
+  --wire-api responses `
+  --max-output-tokens 2048 `
+  --timeout-ms 180000 `
+  --retries 4 `
+  --retry-base-ms 15000 `
+  --include-pdf
+```
+
+重试只在内存中保留 API Key；请求记录、任务状态和笔记产物不会写入密钥、Cookie 或签名媒体地址。
 
 总结提示词只包含 PPT OCR、页面时间和课堂转录；模型被要求在证据不足时明确说明，不能补写课程内容。
 

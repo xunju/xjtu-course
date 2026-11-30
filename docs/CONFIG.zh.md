@@ -49,6 +49,25 @@ D:/asr/                          # 语音服务目录（任意位置，建议独
 | `manage.waitMs` | 等它 ready 的上限。模型首次加载约 2 秒，60 秒很宽松 |
 | `hotwords` | **不建议写在全局**，见 §4 |
 
+### 本地 ASR 失败时切换云端
+
+如果本地服务启动失败、端口不可达或转写请求报错，可以在同一份 `asr.json` 中声明一个可选保底端点。主程序先尝试本地服务；只有本地请求失败时才切到保底端点。保底请求成功后，清单会记录 `asr-fallback`，不会把 API Key 写入任务文件或日志。
+
+```json
+{
+  "baseUrl": "http://127.0.0.1:8766/v1",
+  "model": "paraformer-zh",
+  "fallback": {
+    "baseUrl": "https://api.example.com/v1",
+    "model": "FunAudioLLM/SenseVoiceSmall",
+    "key": "只保存在本机配置中的密钥",
+    "language": "zh"
+  }
+}
+```
+
+也可以使用 `DSH_ASR_FALLBACK_BASE_URL`、`DSH_ASR_FALLBACK_MODEL`、`DSH_ASR_FALLBACK_KEY` 和 `DSH_ASR_FALLBACK_LANG` 环境变量。两条端点都不可用时，任务会保留 PPT/OCR 结果并明确标记转录失败。
+
 ## 3. `~/.dsh/video.json`（视频）
 
 ```json
