@@ -1,0 +1,28 @@
+name: Verify portable release
+
+on:
+  workflow_dispatch:
+  release:
+    types: [published]
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/verify-portable-release.yml
+      - scripts/verify-portable-release.mjs
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Windows x64 public release smoke test
+    if: github.event_name != 'release' || !github.event.release.prerelease
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - name: Verify public assets and run the portable app in a blank profile
+        run: node scripts/verify-portable-release.mjs

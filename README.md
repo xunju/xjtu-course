@@ -6,6 +6,8 @@
 
 在 [GitHub Releases](https://github.com/xunju/xjtu-course/releases/latest) 下载 `XJTU-Course-PDF-<版本>-portable.exe`，双击启动。支持 Windows x64。便携版包含 Node.js、Python、FFmpeg、OCR 运行时和中文 PDF 字体。打开程序后，在内置 LMS 窗口中登录，选择课次并开始生成。有讲解转录需求时，可在「本地 ASR 组件」页安装组件或配置已有的 ASR 服务。
 
+GitHub Actions 的 `Verify portable release` 会匿名下载正式发布里的 EXE 和语音组件 ZIP、核对 SHA-256，并在空白 Windows 配置中验证启动、在线安装和转录。可用 Windows x64 和 Node.js 24 在克隆目录里运行 `node scripts/verify-portable-release.mjs` 重跑该检查。运行前请先退出桌面应用。
+
 ## 从源码运行
 
 源码支持 Windows x64 桌面客户端与 Windows、Ubuntu 的命令行工具。使用最新版 Node.js 24 或 26 LTS。最低版本为 Node.js 22.19（22.x）、24.5（24.x）或 26.0（26.x）。另外安装 Python 3.12，并确认 `ffmpeg` 和 `ffprobe` 在 `PATH` 上。Ubuntu 还需 `libsecret-1-dev` 和 `fonts-noto-cjk`，可用 `sudo apt install ffmpeg libsecret-1-dev fonts-noto-cjk` 安装。使用具有简体中文字体的 Windows 环境可正确渲染源码版的中文课程笔记 PDF。
