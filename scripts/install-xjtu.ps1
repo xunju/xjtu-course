@@ -17,7 +17,7 @@ function Find-CommandPath([string]$Name) {
 $nodePath = Find-CommandPath 'node'
 $pythonPath = Find-CommandPath 'python'
 $ffmpegPath = Find-CommandPath 'ffmpeg'
-if (-not $nodePath) { throw '未找到 Node.js。请安装 Node.js 20+，或使用包含 runtime 的安装包。' }
+if (-not $nodePath) { throw '未找到 Node.js。请安装 Node.js 22.19+（22.x）、24.5+（24.x）或 26.x，或使用包含 runtime 的安装包。' }
 if (-not $pythonPath) { throw '未找到 Python。请安装 Python 3，或使用包含 runtime 的安装包。' }
 if (-not $ffmpegPath) { throw '未找到 ffmpeg。请安装 ffmpeg，或使用包含 runtime 的安装包。' }
 if (-not (Find-CommandPath 'ffprobe')) { throw '未找到 ffprobe。请确认 ffmpeg 发行包包含 ffprobe。' }

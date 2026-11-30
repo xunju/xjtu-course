@@ -5,38 +5,80 @@ on:
     branches: [main, master]
   pull_request:
 
+permissions:
+  contents: read
+
 jobs:
   test:
-    runs-on: ubuntu-latest
-    timeout-minutes: 12          # apt 偶尔卡住，别让它挂 6 小时
+    name: ${{ matrix.os }} / Node.js ${{ matrix.node }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
     strategy:
-      fail-fast: false      # 一个版本挂了不要取消另一个，否则看不到全貌
+      fail-fast: false
       matrix:
-        node: [20, 22]
+        include:
+          - { os: ubuntu-latest, node: 22 }
+          - { os: ubuntu-latest, node: 24 }
+          - { os: ubuntu-latest, node: 26 }
+          - { os: windows-latest, node: 24 }
+    env:
+      XJTU_REQUIRE_COURSE_RUNTIME: '1'
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v6
         with:
           node-version: ${{ matrix.node }}
+          cache: npm
 
-      - name: install ffmpeg
-        # --no-install-recommends 少装几十个可选的依赖，apt 快得多；也少一个卡住的点。
-        # apt 镜像偶尔会挂住：先直接用 runner 自带的 ffmpeg；确实要装时给 update/install
-        # 各自加硬超时，避免把 12 分钟的 job 预算全耗在等网络上。
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+          cache: pip
+
+      - name: Install Linux system dependencies
+        if: runner.os == 'Linux'
+        shell: bash
         run: |
-          if command -v ffmpeg >/dev/null 2>&1; then
-            ffmpeg -version | head -1
-            exit 0
+          packages=()
+          if ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null; then
+            packages+=(ffmpeg)
           fi
-          APT_OPTS="-qq -o Acquire::ForceIPv4=true -o Acquire::Retries=2 -o Acquire::http::Timeout=15 -o Acquire::https::Timeout=15"
-          sudo timeout 120s apt-get update $APT_OPTS || sudo timeout 120s apt-get update $APT_OPTS
-          sudo timeout 180s apt-get install -y --no-install-recommends ffmpeg
-          ffmpeg -version | head -1
+          if ! pkg-config --exists libsecret-1; then
+            packages+=(libsecret-1-dev)
+          fi
+          if [[ -z "$(fc-list :lang=zh)" ]]; then
+            packages+=(fonts-noto-cjk)
+          fi
+          if (( ${#packages[@]} )); then
+            apt_opts=(-qq -o Acquire::ForceIPv4=true -o Acquire::Retries=2 -o Acquire::http::Timeout=15 -o Acquire::https::Timeout=15)
+            sudo timeout 120s apt-get update "${apt_opts[@]}" || sudo timeout 120s apt-get update "${apt_opts[@]}"
+            sudo timeout 180s apt-get install -y --no-install-recommends "${apt_opts[@]}" "${packages[@]}"
+          fi
 
-      - name: syntax check
-        run: for f in src/*.js bin/*.mjs scripts/*.mjs; do node --check "$f"; done
+      - name: Install Windows media tools
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          if (-not (Get-Command ffmpeg -ErrorAction SilentlyContinue) -or -not (Get-Command ffprobe -ErrorAction SilentlyContinue)) {
+            choco install ffmpeg --no-progress -y
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
 
-      - name: unit + e2e tests
+      - name: Install Node dependencies
+        run: npm ci
+
+      - name: Install Python dependencies
+        run: python -m pip install -r requirements.txt
+
+      - name: Check syntax
+        run: npm run check
+
+      - name: Check Python runtime imports
+        run: python -c "import cv2, numpy, PIL, pypdf, rapidocr, onnxruntime"
+
+      - name: Run Node unit and end-to-end tests
         run: npm test
-        # test/contract.test.mjs self-skips when no local DSH install is present.
+
+      - name: Run Python PDF tests
+        run: python -m unittest discover -s test -p test_course_pdf.py

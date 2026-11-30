@@ -2,30 +2,44 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
-import { spawn } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 import { resolve, join, delimiter } from 'node:path';
 import { pipelineStageParser } from '../src/course/pipeline-stages.js';
 
-const root = resolve(new URL('..', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1'));
-const runtime = resolve('runtime');
-const python = join(runtime, 'python-base', 'python.exe');
+const root = fileURLToPath(new URL('..', import.meta.url));
+const runtime = join(root, 'runtime');
+const bundledPython = join(runtime, 'python-base', 'python.exe');
+const bundledNode = join(runtime, 'node.exe');
 
-test('portable runtime runs real video extraction, OCR, PDF, audit and reports each stage', { timeout: 120000 }, async (t) => {
-  if (process.platform !== 'win32' || !existsSync(python)) return t.skip('Windows portable OCR runtime is not staged');
-  const temporary = resolve('.tmp');
+async function exerciseCoursePipeline(t, { node, python, runtimeEnv }) {
+  const temporary = join(root, '.tmp');
   await mkdir(temporary, { recursive: true });
   const dir = await mkdtemp(join(temporary, 'course-pipeline-'));
   t.after(() => rm(dir, { recursive: true, force: true }));
   const video = join(dir, 'slides.avi');
   const out = join(dir, 'output');
-  const env = { ...process.env, PYTHON: python, PYTHONHOME: join(runtime, 'python-base'), PYTHONPATH: join(runtime, 'python-packages'), PYTHONNOUSERSITE: '1', PYTHONIOENCODING: 'utf-8', XJTU_WORKER_THREADS: '2', OMP_NUM_THREADS: '2', OPENBLAS_NUM_THREADS: '2', MKL_NUM_THREADS: '2', PATH: [join(runtime, 'ffmpeg', 'bin'), join(runtime, 'python-base'), join(process.env.SystemRoot, 'System32')].join(delimiter) };
-  delete env.DSH_ASR_BASE_URL;
-  delete env.COURSE_SUMMARY_ENDPOINT;
-  delete env.FFMPEG;
-  delete env.FFPROBE;
-  delete env.VIRTUAL_ENV;
+  const env = {
+    ...process.env,
+    DSH_HOME: join(dir, 'dsh-home'),
+    DSH_ASR_ENABLED: '0',
+    COURSE_SUMMARY_ENDPOINT: '',
+    PYTHONNOUSERSITE: '1',
+    PYTHONIOENCODING: 'utf-8',
+    XJTU_WORKER_THREADS: '2',
+    OMP_NUM_THREADS: '2',
+    OPENBLAS_NUM_THREADS: '2',
+    MKL_NUM_THREADS: '2',
+    ...runtimeEnv,
+    PYTHON: python,
+  };
+  if (runtimeEnv) {
+    delete env.FFMPEG;
+    delete env.FFPROBE;
+    delete env.VIRTUAL_ENV;
+  }
   const run = (command, args, onOutput) => new Promise((resolveRun, reject) => {
-    const child = spawn(command, args, { env, windowsHide: true, stdio: ['ignore', 'pipe', 'pipe'] });
+    const child = spawn(command, args, { cwd: root, env, windowsHide: true, stdio: ['ignore', 'pipe', 'pipe'] });
     t.after(() => { if (child.exitCode === null) child.kill(); });
     let output = '';
     child.stdout.on('data', (chunk) => { output += chunk; onOutput?.(chunk); });
@@ -50,15 +64,36 @@ video.release()`, video]);
   assert.deepEqual(storyboardScan.candidates.map((candidate) => candidate.time), [0.2, 1.2]);
   const stages = [];
   const parser = pipelineStageParser((stage, status) => stages.push([stage, status]));
-  await run(process.execPath, ['bin/course-ppt.mjs', video, '--out', out, '--interval', '0.3', '--ocr'], parser.push);
+  await run(node, ['bin/course-ppt.mjs', video, '--out', out, '--interval', '0.3', '--ocr'], parser.push);
   parser.end();
   assert.deepEqual(stages, ['frames', 'ocr', 'pdf'].flatMap((stage) => [[stage, 'running'], [stage, 'completed']]));
   const manifest = JSON.parse(await readFile(join(out, 'scan', 'manifest-ocr.json'), 'utf8'));
   assert.ok(manifest.candidates.length >= 2);
   assert.ok(manifest.candidates.every((candidate) => !candidate.ocrError));
   assert.ok(manifest.candidates.some((candidate) => /COURSE|PDF/.test(candidate.ocrText)));
-  const audit = JSON.parse(await run(process.execPath, ['bin/course-audit.mjs', out]));
+  const audit = JSON.parse(await run(node, ['bin/course-audit.mjs', out]));
   assert.equal(audit.ok, true);
   assert.ok(audit.versions >= 2);
   assert.equal((await readFile(join(out, 'course.pdf'))).subarray(0, 4).toString(), '%PDF');
+}
+
+test('source runtime extracts frames, recognizes text, exports PDF and validates its audit', { timeout: 120000 }, async (t) => {
+  const python = process.env.PYTHON || 'python';
+  const available = spawnSync(python, ['-s', '-c', 'import cv2, numpy, PIL, pypdf, rapidocr, onnxruntime'], { encoding: 'utf8', windowsHide: true });
+  if (available.status !== 0 && process.env.XJTU_REQUIRE_COURSE_RUNTIME !== '1') return t.skip('Python dependencies in requirements.txt are not installed');
+  assert.equal(available.status, 0, available.stderr || available.error?.message);
+  await exerciseCoursePipeline(t, { node: process.execPath, python });
+});
+
+test('portable runtime runs real video extraction, OCR, PDF, audit and reports each stage', { timeout: 120000 }, async (t) => {
+  if (process.platform !== 'win32' || !existsSync(bundledPython) || !existsSync(bundledNode)) return t.skip('Windows portable OCR runtime is not staged');
+  await exerciseCoursePipeline(t, {
+    node: bundledNode,
+    python: bundledPython,
+    runtimeEnv: {
+      PYTHONHOME: join(runtime, 'python-base'),
+      PYTHONPATH: join(runtime, 'python-packages'),
+      PATH: [join(runtime, 'ffmpeg', 'bin'), join(runtime, 'python-base'), join(process.env.SystemRoot, 'System32')].join(delimiter),
+    },
+  });
 });

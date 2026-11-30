@@ -4,13 +4,14 @@
 
 ## 本地构建
 
-安装 Node.js 20+ 后执行：
+按[源码说明](../README.md#从源码运行)准备 Node.js、Python 3.12、FFmpeg 和 `.ocr-venv` 后执行：
 
 ```powershell
 cd xjtu-course
-npm install
-npm run desktop:prepare-runtime
-npm run desktop:package
+npm.cmd ci
+npm.cmd run desktop:prepare-runtime
+npm.cmd run verify-runtime
+npm.cmd run desktop:package
 ```
 
 构建脚本使用本地 Electron。需要 Inno Setup 6；编译器从标准安装目录和 PATH 查找，也可设置 `INNO_SETUP_ISCC` 为完整路径或 `INNO_SETUP_DIR` 为目录。缺少编译器时明确失败，不会自动回退。`scripts/build-installer.ps1 -Iscc <路径>` 使用同一完整构建流程与 package.json 版本号。
@@ -26,6 +27,8 @@ npm run desktop:package
 ```text
 dist\XJTU-Course-PDF-Setup-0.6.5.exe
 ```
+
+生成免安装的 Windows x64 便携版可执行 `npm.cmd run desktop:package:portable`，产物为 `dist/XJTU-Course-PDF-<版本>-portable.exe`。
 
 ## GitHub Release
 

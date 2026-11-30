@@ -1,0 +1,7 @@
+# Python 3.12 runtime for course scanning, OCR, and PDF export.
+Pillow==13.0.0
+pypdf==6.19.0
+rapidocr==3.10.0
+onnxruntime==1.28.0
+opencv-python-headless==4.11.0.86
+numpy==1.26.4

@@ -1,6 +1,6 @@
 {
   "name": "dsh-video-storyboard",
-  "version": "0.6.8",
+  "version": "0.6.9",
   "description": "XJTU course video to PDF desktop application",
   "homepage": "https://github.com/xunju/xjtu-course#readme",
   "repository": {
@@ -26,10 +26,11 @@
     "extension",
     "docs",
     "package.json",
-    "README*"
+    "README*",
+    "requirements.txt"
   ],
   "engines": {
-    "node": ">=20"
+    "node": "^22.19.0 || ^24.5.0 || ^26.0.0"
   },
   "scripts": {
     "test": "node --test",
