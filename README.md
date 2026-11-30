@@ -95,3 +95,7 @@ node bin/xjtu-extension-server.mjs --port 8765 --cdp-port 9333
 - [课程处理流程](docs/COURSE-PIPELINE.zh.md)
 - [课程验收标准](docs/COURSE-PIPELINE-ACCEPTANCE.zh.md)
 
+## 参考项目
+
+- [dsh-video-storyboard](https://github.com/SAOS-3624/dsh-video-storyboard)
+- [XJTU-PPT-Capture-Extension](https://github.com/MeowSaint/XJTU-PPT-Capture-Extension)
