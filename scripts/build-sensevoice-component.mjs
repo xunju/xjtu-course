@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 
-/** Build the optional Windows SenseVoice ASR component from the DeepSeek runtime. */
+/** Build the optional Windows SenseVoice ASR component from a Windows Sherpa-ONNX installation. */
 
 import { createHash } from 'node:crypto';
 import { access, cp, mkdir, mkdtemp, rm, stat, writeFile } from 'node:fs/promises';
@@ -17,8 +17,10 @@ const value = (flag, fallback = '') => {
   const index = args.indexOf(flag);
   return index >= 0 ? args[index + 1] ?? fallback : fallback;
 };
-const source = resolve(value('--source', 'E:\\app\\deepseek'));
-let packageRoot = resolve(value('--package-root', join(source, 'resources', 'app.asar.unpacked', 'dsh')));
+const source = value('--source') ? resolve(value('--source')) : null;
+const defaultPackageRoot = source ? join(source, 'resources', 'app.asar.unpacked', 'dsh') : join(repo, '.tmp', 'asr-vendor');
+let packageRoot = resolve(value('--package-root', defaultPackageRoot));
+const licenses = value('--licenses') ? resolve(value('--licenses')) : null;
 const out = resolve(value('--out', join(repo, '.tmp', 'xjtu-local-asr')));
 const modelCache = resolve(value('--model-cache', join(repo, '.tmp', 'sensevoice-model-cache')));
 const force = args.includes('--force');
@@ -110,19 +112,22 @@ async function prepareAsset(asset) {
 }
 
 async function copyRequired() {
-  const runtimeBin = join(source, 'resources', 'runtime', 'primary-runtime', 'dependencies', 'node', 'bin');
-  const native = join(source, 'resources', 'app.asar.unpacked', 'dsh', 'node_modules', 'sherpa-onnx-win-x64');
+  const node = source ? join(source, 'resources', 'runtime', 'primary-runtime', 'dependencies', 'node', 'bin', 'node.exe') : process.execPath;
+  const nativeRoot = source ? join(source, 'resources', 'app.asar.unpacked', 'dsh') : packageRoot;
+  const native = join(nativeRoot, 'node_modules', 'sherpa-onnx-win-x64');
   const jsRoot = join(packageRoot, 'node_modules', 'sherpa-onnx-node');
-  for (const path of [runtimeBin, native, jsRoot]) if (!(await exists(path))) throw new Error(`找不到 DeepSeek 运行时文件：${path}`);
+  for (const path of [node, native, jsRoot]) if (!(await exists(path))) throw new Error(`找不到 Windows ASR 运行时文件：${path}。请按 ASR 构建文档安装 Sherpa-ONNX。`);
   await mkdir(out, { recursive: true });
-  await cp(runtimeBin, out, { recursive: true, force: true });
+  await cp(node, join(out, 'node.exe'), { force: true });
   await cp(jsRoot, join(out, 'node_modules', 'sherpa-onnx-node'), { recursive: true, force: true });
   await cp(native, join(out, 'node_modules', 'sherpa-onnx-win-x64'), { recursive: true, force: true });
   await cp(join(repo, 'scripts', 'local-sensevoice-server.mjs'), join(out, 'local-sensevoice-server.mjs'), { force: true });
+  if (licenses) await cp(licenses, join(out, 'licenses'), { recursive: true });
 }
 
 async function ensurePackageRoot() {
   if (await exists(join(packageRoot, 'node_modules', 'sherpa-onnx-node'))) return null;
+  if (!source) throw new Error(`找不到 sherpa-onnx-node：${packageRoot}。请按 ASR 构建文档安装依赖。`);
   const asar = join(source, 'resources', 'app.asar');
   if (!(await exists(asar))) throw new Error(`找不到 SenseVoice Node 包或 app.asar：${packageRoot}`);
   const extracted = await mkdtemp(join(repo, '.tmp', 'deepseek-asar-'));
@@ -140,10 +145,19 @@ const extractedPackageRoot = await ensurePackageRoot();
 await copyRequired();
 for (const asset of assets) await prepareAsset(asset);
 
+await writeFile(join(out, 'THIRD-PARTY-NOTICES.txt'), `SenseVoiceSmall / FunAudioLLM (FunASR, Alibaba Group), FunASR Model Open Source License 1.1.
+Original: https://huggingface.co/FunAudioLLM/SenseVoiceSmall
+ONNX conversion: https://huggingface.co/csukuangfj/sherpa-onnx-sense-voice-zh-en-ja-ko-yue-2024-07-17
+Sherpa-ONNX (k2-fsa), Apache License 2.0: https://github.com/k2-fsa/sherpa-onnx
+ONNX Runtime (Microsoft), MIT: https://github.com/microsoft/onnxruntime
+Silero VAD (Silero Team), MIT: https://github.com/snakers4/silero-vad
+Node.js contributors: https://github.com/nodejs/node/blob/${process.version}/LICENSE
+`, 'utf8');
+
 const manifest = {
   format: 1,
   id: 'sensevoice-local',
-  version: '1.0.0',
+  version: '1.0.1',
   platform: 'win32-x64',
   baseUrl: 'http://127.0.0.1:8766/v1',
   model: 'sensevoice-int8',
@@ -164,14 +178,13 @@ const manifest = {
     'node_modules/sherpa-onnx-win-x64/onnxruntime.dll',
     'node_modules/sherpa-onnx-win-x64/onnxruntime_providers_shared.dll',
     'node_modules/sherpa-onnx-win-x64/sherpa-onnx-c-api.dll',
-    'node_modules/sherpa-onnx-win-x64/sherpa-onnx-cxx-api.dll',
     'node_modules/sherpa-onnx-win-x64/sherpa-onnx.node',
     ...assets.map((asset) => asset.path),
   ],
   assets: assets.map(({ name, bytes, sha256, urls }) => ({ name, bytes, sha256, url: urls[0] })),
 };
 await writeFile(join(out, 'asr-component.json'), JSON.stringify(manifest, null, 2), 'utf8');
-await writeFile(join(out, 'ASR-COMPONENT-BUILD.json'), JSON.stringify({ format: 1, builtAt: new Date().toISOString(), source, assets: manifest.assets }, null, 2), 'utf8');
+await writeFile(join(out, 'ASR-COMPONENT-BUILD.json'), JSON.stringify({ format: 1, builtAt: new Date().toISOString(), assets: manifest.assets }, null, 2), 'utf8');
 console.log(JSON.stringify({ out, manifest, sizeBytes: (await stat(join(out, 'models', 'model.int8.onnx'))).size }, null, 2));
 if (extractedPackageRoot) await rm(extractedPackageRoot, { recursive: true, force: true }).catch(() => {});
 

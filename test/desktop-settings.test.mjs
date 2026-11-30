@@ -35,7 +35,7 @@ function mainHarness() {
     fetch: async (url) => {
       if (url.endsWith('/health')) {
         if (state.root === null) throw new Error('ECONNREFUSED');
-        return response({ service: 'xjtu-extension-server', cdpPort: state.badPort ? 1 : 9344, outputRoot: state.root, ...(state.legacy ? {} : { cacheRoot: state.cache, serviceRevision: '2026-11-30-r11', runtimeLayout: state.runtimeLayout || 'portable-v1' }) });
+        return response({ service: 'xjtu-extension-server', cdpPort: state.badPort ? 1 : 9344, outputRoot: state.root, ...(state.legacy ? {} : { cacheRoot: state.cache, serviceRevision: '2026-11-30-r12', runtimeLayout: state.runtimeLayout || 'portable-v1' }) });
       }
       if (url.endsWith('/v1/jobs')) return response({ jobs: state.jobs });
       if (url.endsWith('/shutdown')) { state.shutdowns++; state.root = null; return response({}); }

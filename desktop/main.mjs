@@ -32,7 +32,7 @@ const LMS_AUTH_COOKIE_NAMES = new Set(['session', 'jsessionid', 'castgc', 'cas_t
 let credentialReadIssue = '';
 
 const PORT = 8765;
-const SERVICE_REVISION = '2026-11-30-r11';
+const SERVICE_REVISION = '2026-11-30-r12';
 // Keep the desktop client's embedded Chromium separate from the legacy Edge
 // bridge, which commonly occupies 9333 during development.
 // 9344 is preferred, but a port held by a lingering instance or another tool

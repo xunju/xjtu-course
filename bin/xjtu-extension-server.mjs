@@ -43,7 +43,7 @@ const runtimeLayout = 'portable-v1';
 // Bump this when the detached backend protocol or bundled runtime changes.
 // The desktop client uses it to avoid silently reusing an older server that
 // happens to share the same port and output directory.
-const serviceRevision = '2026-11-30-r11';
+const serviceRevision = '2026-11-30-r12';
 function dependency(name, args) {
   const probeArgs = args ?? (/(?:ffmpeg|ffprobe)(?:\.exe)?$/i.test(name) ? ['-version'] : ['--version']);
   const result = spawnSync(name, probeArgs, { stdio: 'ignore', windowsHide: true });
@@ -253,7 +253,7 @@ async function mergeCourseJob(job) {
   const outputs = selected.completed.map((lesson) => resolve(lesson.out));
   const courseRoot = dirname(outputs[0]);
   if (outputs.some((output) => dirname(output) !== courseRoot)) throw new Error('已完成课次的输出目录不一致，无法合并');
-  if (!insideOutputRoot(courseRoot)) throw new Error('合并目录不在当前输出目录内');
+  if (!(await insideOutputRoot(courseRoot))) throw new Error('合并目录不在当前输出目录内');
   const merged = resolve(courseRoot, 'course-all.pdf');
   const manifest = resolve(courseRoot, 'merge-lessons.json');
   await mkdir(courseRoot, { recursive: true });
@@ -335,7 +335,7 @@ async function reviewVideo(lesson) {
 async function ensureReviewManifest(lesson) {
   if (!lesson?.out) throw new Error('课次没有输出目录');
   const output = resolve(lesson.out);
-  if (!insideOutputRoot(output)) throw new Error('校对目录不在当前输出目录内');
+  if (!(await insideOutputRoot(output))) throw new Error('校对目录不在当前输出目录内');
   const target = resolve(output, 'review-manifest.json');
   try { return { path: target, manifest: await loadReviewManifest(target) }; } catch {
     const courseFile = resolve(output, 'course.json');
@@ -406,7 +406,7 @@ async function runSummaryJob(job, record, records, config, apiKey) {
   try {
     for (const item of records) {
       if (controller.signal.aborted) throw new SummaryCancelledError();
-      if (!insideOutputRoot(resolve(item.out)) || !insideOutputRoot(resolve(item.courseFile))) throw new Error('总结输入不在当前输出目录内');
+      if (!(await insideOutputRoot(item.out)) || !(await insideOutputRoot(item.courseFile))) throw new Error('总结输入不在当前输出目录内');
       const transcript = await ensureLessonTranscript(item, async () => {
         record.progress = { ...(record.progress || {}), phase: 'transcribe', currentLessonId: item.lessonId, currentLessonTitle: item.title };
         await persistJobs();
@@ -618,9 +618,15 @@ async function cancelJob(job) {
 
 await mkdir(outRoot, { recursive: true }); await mkdir(cacheRoot, { recursive: true }); await mkdir(resolve(jobsPath, '..'), { recursive: true });
 const canonicalOutputRoot = await realpath(outRoot);
-function insideOutputRoot(path) {
-  const rel = relative(canonicalOutputRoot, path);
+function isPathDescendant(root, path) {
+  const rel = relative(root, path);
   return Boolean(rel) && rel !== '..' && !rel.startsWith(`..${sep}`) && !isAbsolute(rel);
+}
+async function insideOutputRoot(path) {
+  // Windows temp paths can contain junctions or short names. Compare both
+  // paths after resolving aliases, and reject links out of the output root.
+  const canonical = await realpath(path).catch(() => null);
+  return canonical !== null && isPathDescendant(canonicalOutputRoot, canonical);
 }
 const recoveredJobs = await restoreJobs();
 const server = createServer(async (req, res) => {
@@ -684,7 +690,7 @@ const server = createServer(async (req, res) => {
         // Render the existing Markdown notes; the model is not called again.
         const created = [];
         const render = async (markdown, title) => {
-          if (!markdown || !/\.md$/i.test(markdown) || !insideOutputRoot(resolve(markdown))) return null;
+          if (!markdown || !/\.md$/i.test(markdown) || !(await insideOutputRoot(markdown))) return null;
           const pdf = markdown.replace(/\.md$/i, '.pdf');
           if (!(await stat(pdf).then((info) => info.isFile(), () => false))) { await writeSummaryPdf(markdown, pdf, { title }); created.push(pdf); }
           return pdf;
@@ -899,12 +905,13 @@ const server = createServer(async (req, res) => {
     if (req.method === 'GET' && file) {
       const rel = decodeURIComponent(file[1]).replaceAll('\\', '/');
       const target = resolve(outRoot, rel);
-      const canonical = await realpath(target).catch(() => target);
-      if (!target.toLowerCase().endsWith('.pdf') || !canonical.toLowerCase().endsWith('.pdf') || !insideOutputRoot(canonical)) { json(res, 403, { error: 'file outside output root' }); return; }
-      const info = await stat(target).catch(() => null);
+      const canonical = await realpath(target).catch(() => null);
+      const inside = canonical ? isPathDescendant(canonicalOutputRoot, canonical) : isPathDescendant(outRoot, target);
+      if (!inside || !target.toLowerCase().endsWith('.pdf') || (canonical && !canonical.toLowerCase().endsWith('.pdf'))) { json(res, 403, { error: 'file outside output root' }); return; }
+      const info = canonical ? await stat(canonical).catch(() => null) : null;
       if (!info?.isFile()) { json(res, 404, { error: 'file not found' }); return; }
       res.writeHead(200, { 'content-type': 'application/pdf', 'content-length': info.size, 'content-disposition': `attachment; filename="download.pdf"; filename*=UTF-8''${encodeURIComponent(target.split(/[\\/]/).pop())}` });
-      createReadStream(target).pipe(res); return;
+      createReadStream(canonical).pipe(res); return;
     }
     json(res, 404, { error: 'not found' });
   } catch (error) { json(res, 400, { error: error.message }); }

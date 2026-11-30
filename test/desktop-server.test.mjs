@@ -287,13 +287,16 @@ test('download center publishes the complete verified course without old duplica
   } finally { await stopChild(child); await rm(dir, { recursive: true, force: true }); }
 });
 
-test('desktop summary jobs generate evidence notes without persisting the API key', async () => {
+test('desktop summary jobs generate evidence notes without persisting the API key', { timeout: 45000 }, async () => {
   const dir = await mkdtemp(join(tmpdir(), 'xjtu-desktop-summary-'));
   const out = join(dir, 'out'); const variant = join(out, '32324', 'variant'); const lessonOut = join(variant, '01-计算神经工程');
   const cache = join(dir, 'cache'); const jobs = join(dir, 'jobs.json');
   await mkdir(lessonOut, { recursive: true });
+  const outputAlias = join(dir, 'output-alias');
+  await symlink(out, outputAlias, process.platform === 'win32' ? 'junction' : 'dir');
+  const lessonThroughAlias = join(outputAlias, '32324', 'variant', '01-计算神经工程');
   await writeFile(join(lessonOut, 'course.json'), JSON.stringify({ title: '计算神经工程', chapters: [{ chapter: '第一节', directory: '01-第一节', pages: [{ slideId: 's1', firstSeen: 1, occurrences: [1], ocrText: '神经元模型' }] }] }));
-  await writeFile(join(out, 'batch-state.json'), JSON.stringify({ lessons: { current: { courseId: '32324', lessonId: '1298000', title: '第一节', status: 'completed', out: lessonOut, sampling: {} } } }));
+  await writeFile(join(out, 'batch-state.json'), JSON.stringify({ lessons: { current: { courseId: '32324', lessonId: '1298000', title: '第一节', status: 'completed', out: lessonThroughAlias, sampling: {} } } }));
   await writeFile(jobs, JSON.stringify({ version: 1, jobs: [{ id: 'summary-parent', status: 'completed', request: { mode: 'course', courseId: '32324', sampling: {}, page: { title: '计算神经工程' } }, progress: {}, logs: [] }] }));
   const { child, port } = await startDesktopTestServer(['--out', out, '--cache', cache, '--jobs', jobs]);
   try {
@@ -301,12 +304,13 @@ test('desktop summary jobs generate evidence notes without persisting the API ke
     assert.equal(response.status, 202);
     const { summary } = await response.json();
     let current;
-    for (let attempt = 0; attempt < 40; attempt += 1) {
+    const deadline = Date.now() + 30_000;
+    while (Date.now() < deadline) {
       current = (await (await fetch(`http://127.0.0.1:${port}/v1/jobs/summary-parent/summaries`)).json()).summaries.find((item) => item.id === summary.id);
       if (current?.status === 'completed' || current?.status === 'failed') break;
-      await sleep(50);
+      await sleep(100);
     }
-    assert.equal(current.status, 'completed');
+    assert.equal(current?.status, 'completed', current?.error);
     assert.ok(current.files.some((file) => file.endsWith('summary.md')));
     assert.ok(current.files.some((file) => file.endsWith('summary.pdf')));
     assert.match(await readFile(current.files.find((file) => file.endsWith(join('01-第一节', 'summary.md'))), 'utf8'), /神经元模型/);

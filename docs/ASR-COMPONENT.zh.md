@@ -1,5 +1,21 @@
 # 可选本地 ASR 组件
 
+## 从发布页安装
+
+Windows 便携版的「本地语音转录」页支持 **在线下载并安装**。也可在 [xjtu-course 发布页](https://github.com/xunju/xjtu-course/releases/latest) 下载同版的 `XJTU-Course-PDF-ASR-*.zip`，点击 **从压缩包安装**，再点击 **测试转录**。组件在本机 CPU 上运行，无需模型 API 密钥。已有 OpenAI 兼容服务的用户也可以通过本页所述配置使用自己的服务。
+
+## 从官方 npm 包构建
+
+在 Windows x64 上按 README 配置 Node.js 后，执行：
+
+```powershell
+npm.cmd install --prefix .tmp/asr-vendor --ignore-scripts --save-exact sherpa-onnx-node@2.0.3 sherpa-onnx-win-x64@2.0.3
+npm.cmd run asr:component:sensevoice
+npm.cmd run asr:component:pack
+```
+
+脚本会验证 SenseVoiceSmall 和 Silero VAD 的大小及 SHA-256。再分发时通过构建参数 `--licenses <目录>` 加入 FunASR 模型、Sherpa-ONNX、ONNX Runtime、Silero VAD 和 Node.js 的许可文本。SenseVoiceSmall 由 FunAudioLLM 发布，组件保留模型名、来源及署名。
+
 主程序只带 ASR 客户端和检测逻辑，不把 Python 推理环境和模型塞进桌面安装包。组件包是一个目录，根目录必须有 `asr-component.json`，并包含清单中声明的启动程序和模型文件。
 
 最小清单示例：
