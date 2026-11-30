@@ -55,5 +55,21 @@ if ($resolvedPackages -ne (Join-Path $resolvedOutput 'python-packages') -or $res
 & robocopy $PythonPackages $resolvedPackages /MIR /XD __pycache__ pip /XF *.pyc /NFL /NDL /NJH /NJS /NP | Out-Null
 if ($LASTEXITCODE -ge 8) { throw "复制 OCR packages 失败（robocopy $LASTEXITCODE）" }
 Get-ChildItem -LiteralPath $FfmpegBin -File | Copy-Item -Destination (Join-Path $Output 'ffmpeg\bin') -Force
+$fontTag = 'Sans2.004'
+$fontOrigin = "https://raw.githubusercontent.com/notofonts/noto-cjk/$fontTag"
+$fontFiles = @(
+  @{ Name = 'NotoSansCJKsc-Regular.otf'; Path = 'Sans/OTF/SimplifiedChinese/NotoSansCJKsc-Regular.otf'; SHA256 = '2C76254F6FC379FDDFCE0A7E84FB5385BB135D3E399294F6EEB6680D0365B74B' },
+  @{ Name = 'NotoSansCJK-OFL.txt'; Path = 'LICENSE'; SHA256 = '6A73F9541C2DE74158C0E7CF6B0A58EF774F5A780BF191F2D7EC9CC53EFE2BF2' }
+)
+$fontDir = Join-Path $Output 'fonts'
+New-Item -ItemType Directory -Force (Join-Path $root '.tmp'), $fontDir | Out-Null
+foreach ($entry in $fontFiles) {
+  $asset = Join-Path (Join-Path $root '.tmp') $entry.Name
+  if (-not (Test-Path -LiteralPath $asset)) {
+    Invoke-WebRequest -UseBasicParsing -Uri "$fontOrigin/$($entry.Path)" -OutFile $asset -TimeoutSec 300
+  }
+  if ((Get-FileHash -LiteralPath $asset -Algorithm SHA256).Hash -ne $entry.SHA256) { throw "Font asset SHA256 mismatch: $asset" }
+  Copy-Item -LiteralPath $asset -Destination (Join-Path $fontDir $entry.Name) -Force
+}
 Write-Output "Prepared runtime under $Output"
 Write-Output 'OCR models are bundled inside python-packages/rapidocr/models; preserve the included third-party license files.'

@@ -12,7 +12,7 @@ import { createWriteStream } from 'node:fs';
 import { readdir, rename, rm, stat } from 'node:fs/promises';
 import { join } from 'node:path';
 
-export const ASR_RELEASE_REPOSITORY = 'SAOS-3624/dsh-video-storyboard';
+export const ASR_RELEASE_REPOSITORY = 'xunju/xjtu-course';
 export const ASR_RELEASES_PAGE = `https://github.com/${ASR_RELEASE_REPOSITORY}/releases`;
 export const ASR_ASSET_PATTERN = /^XJTU-Course-PDF-ASR-.+-(?:win32-x64|any)\.zip$/i;
 

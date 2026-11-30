@@ -1,7 +1,7 @@
 {
   "name": "dsh-video-storyboard",
   "description": "Shot-aware storyboard and XJTU course PDF capture integration.",
-  "version": "0.6.8",
+  "version": "0.6.9",
   "entry": {
     "name": "dsh-video-storyboard",
     "inject": ["tools", "attachments"]

@@ -9,6 +9,8 @@ Windows installations and supports Chinese fonts from the local system.
 from __future__ import annotations
 
 import argparse
+import os
+import sys
 from pathlib import Path
 from typing import Iterable
 
@@ -26,11 +28,26 @@ CODE_BG = (245, 247, 250)
 
 
 def find_font(size: int, *, mono: bool = False) -> ImageFont.FreeTypeFont | ImageFont.ImageFont:
-    windows = Path("C:/Windows/Fonts")
+    windows = Path(os.environ.get("SystemRoot", "C:/Windows")) / "Fonts"
+    runtime_font = Path(sys.executable).resolve().parent.parent / "fonts" / "NotoSansCJKsc-Regular.otf"
+    cjk_fonts = (
+        (runtime_font, 0),
+        (windows / "msyh.ttc", 0),
+        (windows / "msyh.ttf", 0),
+        (windows / "simhei.ttf", 0),
+        (windows / "simsun.ttc", 0),
+        (Path("/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc"), 2),
+    )
+    for path, index in cjk_fonts:
+        if path.is_file():
+            try:
+                return ImageFont.truetype(str(path), size=size, index=index)
+            except OSError:
+                continue
     candidates = (
-        ["msyh.ttc", "msyh.ttf", "simsun.ttc", "consola.ttf", "cour.ttf", "DejaVuSansMono.ttf"]
+        ["consola.ttf", "cour.ttf", "DejaVuSansMono.ttf"]
         if mono
-        else ["msyh.ttc", "msyh.ttf", "simhei.ttf", "simsun.ttc", "arial.ttf", "DejaVuSans.ttf"]
+        else ["arial.ttf", "DejaVuSans.ttf"]
     )
     for name in candidates:
         paths = [windows / name, Path("/usr/share/fonts/truetype/dejavu") / name]

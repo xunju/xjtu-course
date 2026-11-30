@@ -4,7 +4,7 @@
 
 ## Windows 下载
 
-在 [GitHub Releases](https://github.com/xunju/xjtu-course/releases/latest) 下载 `XJTU-Course-PDF-<版本>-portable.exe`，双击启动。支持 Windows x64。便携版包含 Node.js、Python、FFmpeg 和 OCR 运行时。打开程序后，在内置 LMS 窗口中登录，选择课次并开始生成。有讲解转录需求时，可在「本地 ASR 组件」页安装组件或配置已有的 ASR 服务。
+在 [GitHub Releases](https://github.com/xunju/xjtu-course/releases/latest) 下载 `XJTU-Course-PDF-<版本>-portable.exe`，双击启动。支持 Windows x64。便携版包含 Node.js、Python、FFmpeg、OCR 运行时和中文 PDF 字体。打开程序后，在内置 LMS 窗口中登录，选择课次并开始生成。有讲解转录需求时，可在「本地 ASR 组件」页安装组件或配置已有的 ASR 服务。
 
 ## 从源码运行
 

@@ -13,7 +13,10 @@ const electronUnavailable = !electron ? 'electron is not installed'
 test('LMS pagination confirms actual Chromium DOM updates across every page', { timeout: 90000, skip: electronUnavailable }, async (t) => {
   const result = await new Promise((resolve, reject) => {
     const env = { ...process.env, XJTU_TEST_NODE: process.execPath }; delete env.ELECTRON_RUN_AS_NODE;
-    const child = spawn(electron, ['scripts/fixtures/lms-browser.mjs'], { env, windowsHide: true, stdio: ['ignore', 'pipe', 'pipe'] });
+    // GitHub's Linux runner blocks Chromium's normal sandbox. This flag is
+    // only for the isolated fixture, which serves synthetic local pages.
+    const args = process.platform === 'linux' && env.XJTU_TEST_ELECTRON_NO_SANDBOX === '1' ? ['--no-sandbox'] : [];
+    const child = spawn(electron, [...args, 'scripts/fixtures/lms-browser.mjs'], { env, windowsHide: true, stdio: ['ignore', 'pipe', 'pipe'] });
     t.after(() => { if (child.exitCode === null) child.kill(); });
     let output = '';
     child.stdout.on('data', (data) => { output += data; }); child.stderr.on('data', (data) => { output += data; });

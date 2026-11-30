@@ -20,6 +20,10 @@ try {
   const python = await binary(windows ? ['python-base/python.exe', 'python.exe'] : ['bin/python3']);
   const ffmpeg = await binary(windows ? ['ffmpeg/bin/ffmpeg.exe', 'ffmpeg.exe'] : ['bin/ffmpeg']);
   const ffprobe = await binary(windows ? ['ffmpeg/bin/ffprobe.exe', 'ffprobe.exe'] : ['bin/ffprobe']);
+  if (windows) {
+    await binary(['fonts/NotoSansCJKsc-Regular.otf']);
+    await binary(['fonts/NotoSansCJK-OFL.txt']);
+  }
   const env = { ...process.env, PYTHONHOME: join(runtime, 'python-base'), PYTHONPATH: join(runtime, 'python-packages'), PYTHONNOUSERSITE: '1', PYTHONIOENCODING: 'utf-8', PATH: [join(runtime, 'python-base'), join(runtime, 'ffmpeg/bin'), join(process.env.SystemRoot || '/usr', windows ? 'System32' : 'bin')].join(delimiter) };
   delete env.VIRTUAL_ENV;
   env.XJTU_WORKER_THREADS = '2';
@@ -27,12 +31,18 @@ try {
     const { stdout } = await run(command, args, { env, timeout: 15000, windowsHide: true });
     console.log(stdout.split(/\r?\n/)[0]);
   }
+  await run(node, ['-e', "const tls = require('node:tls'); if (!tls.getCACertificates || !tls.setDefaultCACertificates) throw new Error('Bundled Node.js lacks system certificate APIs')"], { env, timeout: 15000, windowsHide: true });
   const { stdout } = await run(python, ['-s', '-c', `import sys, pathlib, ctypes, ssl, sqlite3, bz2, lzma, cv2, numpy, PIL, onnxruntime, rapidocr, pypdf
 from rapidocr import RapidOCR
 models = list((pathlib.Path(rapidocr.__file__).parent / 'models').glob('*.onnx'))
 assert len(models) >= 3, 'OCR models missing'
 sys.path.insert(0, ${JSON.stringify(join(root, 'src'))})
 from ocr_bridge import _make, _run, _rows
+if sys.platform == 'win32':
+    from course.summary_pdf import find_font
+    font = find_font(23)
+    assert pathlib.Path(font.path).name == 'NotoSansCJKsc-Regular.otf', 'portable Chinese PDF font not loaded'
+    assert bytes(font.getmask('课')) != bytes(font.getmask('程')), 'Chinese glyphs were not loaded'
 engine = _make(RapidOCR, 'rapidocr')
 assert engine.cfg.EngineConfig.onnxruntime.intra_op_num_threads == 2, 'worker OCR thread limit missing'
 assert engine.cfg.EngineConfig.onnxruntime.inter_op_num_threads == 1, 'worker OCR inter-op limit missing'
