@@ -19,6 +19,8 @@ contextBridge.exposeInMainWorld('xjtu', {
   skipLesson: (jobId, lessonId) => invoke('skip-lesson', jobId, lessonId),
   unskipLesson: (jobId, lessonId) => invoke('unskip-lesson', jobId, lessonId),
   mergeCourse: (id) => invoke('merge-course', id),
+  exportSiyuan: (id, lessonId) => invoke('export-siyuan', id, lessonId),
+  openSiyuan: (id, action) => invoke('open-siyuan', id, action),
   readReview: (jobId, lessonId) => invoke('read-review', jobId, lessonId),
   refreshLessonAudio: (jobId, lessonId) => invoke('refresh-lesson-audio', jobId, lessonId),
   writeReview: (jobId, lessonId, request) => invoke('write-review', jobId, lessonId, request),

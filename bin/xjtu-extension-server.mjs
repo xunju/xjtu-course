@@ -4,6 +4,7 @@ import { createServer } from 'node:http';
 import { mkdir, readFile, writeFile, stat, readdir, realpath } from 'node:fs/promises';
 import { createReadStream, existsSync } from 'node:fs';
 import { resolve, relative, isAbsolute, sep, dirname, basename } from 'node:path';
+import { exportSiyuan, siyuanLessons } from '../src/course/siyuan-export.js';
 import { validateSampling } from '../src/course/sampling.js';
 import { commitFile } from '../src/course/file-commit.js';
 import { randomUUID } from 'node:crypto';
@@ -43,7 +44,7 @@ const runtimeLayout = 'portable-v1';
 // Bump this when the detached backend protocol or bundled runtime changes.
 // The desktop client uses it to avoid silently reusing an older server that
 // happens to share the same port and output directory.
-const serviceRevision = '2026-11-30-r12';
+const serviceRevision = '2026-12-18-r13';
 function dependency(name, args) {
   const probeArgs = args ?? (/(?:ffmpeg|ffprobe)(?:\.exe)?$/i.test(name) ? ['-version'] : ['--version']);
   const result = spawnSync(name, probeArgs, { stdio: 'ignore', windowsHide: true });
@@ -76,6 +77,11 @@ async function restoreJobs() {
         job.recoveredFrom = job.status;
         job.recoveredAt = new Date().toISOString();
         job.status = 'queued';
+        recovered = true;
+      }
+      if (siyuanBusy(job)) {
+        job.siyuan.status = 'failed';
+        job.siyuan.error = '导出期间服务已重启，请重新导出';
         recovered = true;
       }
       if (Array.isArray(job.summaries)) {
@@ -376,6 +382,33 @@ async function ensureLessonTranscript(item, onStart = null) {
   }
 }
 
+// Serialise audio encoding independently of the PDF queue. A failed export must
+// never change the capture result or prevent the next job from starting.
+let exportQueue = Promise.resolve();
+function siyuanBusy(job) { return ['queued', 'running'].includes(job.siyuan?.status); }
+function jobBusy(job) { return ['queued', 'running'].includes(job.status) || siyuanBusy(job); }
+function queueSiyuan(job, lessonId) {
+  if (jobBusy(job)) throw new Error('任务仍在运行，请稍后再导出');
+  const lessons = siyuanLessons(job, lessonId);
+  const record = { status: 'queued', total: lessons.length, processed: 0 };
+  job.siyuan = record;
+  exportQueue = exportQueue.then(async () => {
+    record.status = 'running';
+    try {
+      await persistJobs();
+      const { directory, items, failures } = await exportSiyuan({
+        request: job.request, lessons, outputRoot: outRoot, cacheRoot,
+        onProgress: (count) => { record.processed = count; },
+      });
+      Object.assign(record, { status: failures.length ? 'partial' : 'completed', directory,
+        count: items.length, audio: items.filter((item) => item.audio).length,
+        transcripts: items.filter((item) => item.segments).length, failures });
+    } catch (error) { record.status = 'failed'; record.error = error.message; }
+    await persistJobs();
+  }).catch((error) => { record.status = 'failed'; record.error = error.message; });
+  return record;
+}
+
 async function startSummaryJob(job, request) {
   await withLessonState(job, true);
   if (['running', 'queued'].includes(job.status)) throw new Error('任务仍在处理中，完成后再生成课程笔记');
@@ -559,7 +592,7 @@ function startJob(request) {
   const parallel = normalizeParallel(request.parallel ?? 2);
   const id = randomUUID();
   const parallelStatus = { requested: parallel, effective: null };
-  const job = { id, status: 'queued', createdAt: new Date().toISOString(), outputRoot: outRoot, cacheRoot, parallel: parallelStatus, request: { retryFailed: Boolean(request.retryFailed), mode: request.mode, allPages: Boolean(request.allPages), deleteVideo: Boolean(request.deleteVideo), videoTrack: normalizeVideoTrack(request.videoTrack), strategy: normalizeProcessingStrategy(request.strategy), reviewMode: selectionMode(request.reviewMode), selectedLessonIds: normalizeSelectedIds(request.selectedLessonIds), roi: normalizeRoi(request.roi), sampling: sampling(request.sampling), courseId: page.courseId, lessonId: page.lessonId ?? null, page, parallel, ...(request.parentJobId ? { parentJobId: String(request.parentJobId) } : {}), ...(request.retryLessonId ? { retryLessonId: String(request.retryLessonId) } : {}), ...(request.audioOnly ? { audioOnly: true } : {}) }, logs: [], progress: { completed: 0, skipped: 0, failed: 0, parallel: parallelStatus } };
+  const job = { id, status: 'queued', createdAt: new Date().toISOString(), outputRoot: outRoot, cacheRoot, parallel: parallelStatus, request: { exportSiyuan: request.exportSiyuan === true, retryFailed: Boolean(request.retryFailed), mode: request.mode, allPages: Boolean(request.allPages), deleteVideo: Boolean(request.deleteVideo), videoTrack: normalizeVideoTrack(request.videoTrack), strategy: normalizeProcessingStrategy(request.strategy), reviewMode: selectionMode(request.reviewMode), selectedLessonIds: normalizeSelectedIds(request.selectedLessonIds), roi: normalizeRoi(request.roi), sampling: sampling(request.sampling), courseId: page.courseId, lessonId: page.lessonId ?? null, page, parallel, ...(request.parentJobId ? { parentJobId: String(request.parentJobId) } : {}), ...(request.retryLessonId ? { retryLessonId: String(request.retryLessonId) } : {}), ...(request.audioOnly ? { audioOnly: true } : {}) }, logs: [], progress: { completed: 0, skipped: 0, failed: 0, parallel: parallelStatus } };
   jobs.set(id, job);
   persistJobs().then(pumpQueue).catch((error) => { job.status = 'failed'; job.error = `任务保存失败：${error.message}`; });
   return { jobId: id, status: job.status };
@@ -597,6 +630,10 @@ function pumpQueue() {
     if (job.status !== 'cancelled') job.status = code === 0 && job.lessons?.length > 0 && job.progress.completed === job.lessons.length && (job.request.mode !== 'course' || job.progress.merged) ? 'completed' : 'failed';
     job.exitCode = code; job.signal = signal; job.completedAt = new Date().toISOString();
     if (job.status === 'failed' && !job.error) job.error = job.logs.slice(-5).join('\n') || `后台进程退出（${code}）`;
+    if (job.request.exportSiyuan && job.status !== 'cancelled' && job.progress.completed > 0) {
+      try { queueSiyuan(job); }
+      catch (error) { job.siyuan = { status: 'failed', error: error.message }; }
+    }
     activeJob = null; persistJobs().then(pumpQueue).catch(() => {});
   });
 }
@@ -641,9 +678,9 @@ const server = createServer(async (req, res) => {
   if (req.method === 'OPTIONS') { json(res, 204, {}); return; }
   try {
     const url = new URL(req.url || '/', `http://${req.headers.host || '127.0.0.1'}`);
-    if (req.method === 'GET' && url.pathname === '/health') { json(res, 200, { ok: true, service: 'xjtu-extension-server', version: 2, serviceRevision, runtimeLayout, systemProxy: redactProxy(systemProxy), systemCa: { applied: systemCa.applied, count: systemCa.count }, jobs: jobs.size, activeJobs: [...jobs.values()].filter((job) => ['queued', 'running'].includes(job.status)).length, dependencies, cdpPort, outputRoot: outRoot, cacheRoot, jobsPath }); return; }
+    if (req.method === 'GET' && url.pathname === '/health') { json(res, 200, { ok: true, service: 'xjtu-extension-server', version: 2, serviceRevision, runtimeLayout, systemProxy: redactProxy(systemProxy), systemCa: { applied: systemCa.applied, count: systemCa.count }, jobs: jobs.size, activeJobs: [...jobs.values()].filter(jobBusy).length, dependencies, cdpPort, outputRoot: outRoot, cacheRoot, jobsPath }); return; }
     if (req.method === 'POST' && url.pathname === '/shutdown') {
-      if ([...jobs.values()].some((job) => ['queued', 'running'].includes(job.status))) { json(res, 409, { error: 'cannot shut down while jobs are running' }); return; }
+      if ([...jobs.values()].some(jobBusy)) { json(res, 409, { error: 'cannot shut down while jobs are running' }); return; }
       await persistJobs();
       json(res, 202, { ok: true });
       setImmediate(() => server.close(() => process.exit(0)));
@@ -652,6 +689,15 @@ const server = createServer(async (req, res) => {
     if (req.method === 'GET' && url.pathname === '/v1/jobs') { json(res, 200, { jobs: await Promise.all([...jobs.values()].map((job) => withLessonState(job))) }); return; }
     if (req.method === 'GET' && url.pathname === '/v1/files') { json(res, 200, { files: await pdfFiles() }); return; }
     if (req.method === 'POST' && url.pathname === '/v1/jobs') { json(res, 202, startJob(await body(req))); return; }
+    const siyuan = url.pathname.match(/^\/v1\/jobs\/([^/]+)\/siyuan$/);
+    if (req.method === 'POST' && siyuan) {
+      const job = jobs.get(siyuan[1]);
+      if (!job) { json(res, 404, { error: 'job not found' }); return; }
+      const { lessonId } = await body(req);
+      try { json(res, 202, { siyuan: queueSiyuan(await withLessonState(job), lessonId) }); }
+      catch (error) { json(res, 409, { error: error.message }); }
+      return;
+    }
     const summaries = url.pathname.match(/^\/v1\/jobs\/([^/]+)\/summaries$/);
     if (req.method === 'GET' && summaries) {
       const job = jobs.get(summaries[1]);

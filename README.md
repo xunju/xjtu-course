@@ -1,12 +1,20 @@
 # XJTU Course PDF
 
-将西安交通大学 LMS 课程录播整理为课次 PDF。桌面版支持课程分页扫描、课次选择、OCR、页面校对、整课合并，以及可选的课程笔记和讲解转录。
+将西安交通大学 LMS 课程录播整理为课次 PDF。桌面版支持课程分页扫描、课次选择、OCR、页面校对、整课合并，以及可选的课程笔记和讲解转录。还可将完成课次的本地课件、已有逐字稿和可用音频导出为离线素材包，交给 `siyuan-class-notes` Skill 继续复核并生成课堂学习页。
 
 ## Windows 下载
 
 在 [GitHub Releases](https://github.com/xunju/xjtu-course/releases/latest) 下载 `XJTU-Course-PDF-<版本>-portable.exe`，双击启动。支持 Windows x64。便携版包含 Node.js、Python、FFmpeg、OCR 运行时和中文 PDF 字体。打开程序后，在内置 LMS 窗口中登录，选择课次并开始生成。有讲解转录需求时，可在「本地 ASR 组件」页安装组件或配置已有的 ASR 服务。
 
 GitHub Actions 的 `Verify portable release` 会匿名下载正式发布里的 EXE 和语音组件 ZIP、核对 SHA-256，并在空白 Windows 配置中验证启动、在线安装和转录。可用 Windows x64 和 Node.js 24 在克隆目录里运行 `node scripts/verify-portable-release.mjs` 重跑该检查。运行前请先退出桌面应用。
+
+## 思源课堂笔记 Skill 联动
+
+桌面端可在课程任务中勾选“任务结束后自动导出思源课堂笔记素材”，也可在已完成任务里按课次或批量手动导出。素材包保存在设置的本地输出目录下 `siyuan-class-notes/`，包括课件图片、现有笔记、已有机器逐字稿、（如可用）压缩后的音频，以及可直接查看的离线学习页。导出完成后可打开预览、定位文件夹，或复制交接指令并粘贴给已安装 [siyuan-class-notes Skill](https://github.com/xaio586/siyuan-class-notes) 的 AI 助手，继续核对课件、逐字稿和公式。
+
+导出只使用本机已完成的素材，不会上传录播或自动调用外部 AI；未取得或未核对的内容会保留为缺失/待核验。视频不会被打包，采样轨时间不等于已校准的老师路时间。
+
+**范围说明：** 这是对思源课堂笔记 Skill 的本地文件交接，不是 SiYuan / 思源笔记应用数据库或工作空间的原生插件，也不会自动写入笔记库。若要导入思源笔记应用，请从离线学习页或素材目录手动导入/复制。
 
 ## 从源码运行
 
@@ -45,5 +53,6 @@ node bin/course-ppt.mjs /path/to/allowed-recording.mp4 --out /path/to/output --o
 
 - [dsh-video-storyboard](https://github.com/SAOS-3624/dsh-video-storyboard)（Apache-2.0）
 - [XJTU-PPT-Capture-Extension](https://github.com/MeowSaint/XJTU-PPT-Capture-Extension)（MIT）
+- [siyuan-class-notes](https://github.com/xaio586/siyuan-class-notes)：思源课堂笔记 Skill 的作者项目；本仓库参考其本地素材交接与课堂复核流程，桌面导出、服务端 API 和离线预览由本项目实现。
 
 许可和署名见 [第三方许可](THIRD_PARTY_LICENSES/README.md)。

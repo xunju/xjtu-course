@@ -339,3 +339,44 @@ test('desktop review endpoint persists page inclusion and ordering separately fr
     assert.equal(JSON.parse(await readFile(join(lessonOut, 'course.json'))).chapters[0].pages.length, 2);
   } finally { await stopChild(child); await rm(dir, { recursive: true, force: true }); }
 });
+
+test('desktop server exports completed lessons into a local Siyuan hand-off package', async () => {
+  const dir = await mkdtemp(join(tmpdir(), 'xjtu-desktop-siyuan-'));
+  const out = join(dir, 'out'); const cache = join(dir, 'cache'); const jobsPath = join(dir, 'jobs.json');
+  const lessonDir = join(out, '123', '456');
+  await mkdir(join(lessonDir, '01-test'), { recursive: true }); await mkdir(cache, { recursive: true });
+  await writeFile(join(lessonDir, '01-test', '0001.png'), Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jrcsAAAAASUVORK5CYII=', 'base64'));
+  await writeFile(join(lessonDir, 'course.json'), JSON.stringify({ title: 'Integration test', chapters: [{ chapter: 'Chapter 1', directory: '01-test', pages: [{ image: '0001.png', firstSeen: 2.5 }] }] }));
+  const job = { id: 'siyuan-job', status: 'completed', outputRoot: out, cacheRoot: cache,
+    request: { courseId: '123', lessonId: null, selectedLessonIds: ['456'], page: { title: 'Course', courseTitle: 'Course' } },
+    lessons: [{ courseId: '123', lessonId: '456', title: 'Lesson 1', status: 'completed', out: '123/456' }],
+    progress: { completed: 1, total: 1 } };
+  await writeFile(jobsPath, JSON.stringify({ version: 1, jobs: [job] }));
+  const { child, port } = await startDesktopTestServer(['--out', out, '--cache', cache, '--jobs', jobsPath]);
+  const base = `http://127.0.0.1:${port}`;
+  try {
+    const missing = await fetch(`${base}/v1/jobs/missing/siyuan`, { method: 'POST', body: '{}' });
+    assert.equal(missing.status, 404);
+    const invalid = await fetch(`${base}/v1/jobs/siyuan-job/siyuan`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ lessonId: '999' }) });
+    assert.equal(invalid.status, 409);
+    const queued = await fetch(`${base}/v1/jobs/siyuan-job/siyuan`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: '{}' });
+    assert.equal(queued.status, 202);
+    let current;
+    for (let attempt = 0; attempt < 200; attempt += 1) {
+      current = await (await fetch(`${base}/v1/jobs/siyuan-job`)).json();
+      if (['completed', 'partial', 'failed'].includes(current.siyuan?.status)) break;
+      await sleep(50);
+    }
+    assert.equal(current.siyuan.status, 'completed', current.siyuan?.error);
+    assert.equal(current.siyuan.count, 1);
+    const exported = JSON.parse(await readFile(join(current.siyuan.directory, 'export.json'), 'utf8'));
+    assert.equal(exported.items[0].id, '456');
+    assert.match(await readFile(join(current.siyuan.directory, '456', 'preview.html'), 'utf8'), /frames\/0001\.png/);
+    const persisted = JSON.parse(await readFile(jobsPath, 'utf8'));
+    assert.equal(persisted.jobs[0].siyuan.status, 'completed');
+    assert.equal((await fetch(`${base}/shutdown`, { method: 'POST' })).status, 202);
+    await waitForDown(`${base}/health`);
+  } finally {
+    await stopChild(child); await rm(dir, { recursive: true, force: true });
+  }
+});

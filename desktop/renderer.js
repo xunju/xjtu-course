@@ -505,6 +505,19 @@ async function uninstallAsrComponent() {
   asrLastTest = null; await refreshAsrOverview();
 }
 let refreshingTasks = false;
+function siyuanActions(job) {
+  const record = job.siyuan;
+  const id = escape(job.id);
+  if (!record) return '';
+  if (['queued', 'running'].includes(record.status)) return `<p class="muted">思源素材${record.status === 'queued' ? '等待导出' : '导出中'} · ${record.processed}/${record.total} 节</p>`;
+  if (record.status === 'failed') return `<p class="error">思源导出失败 · ${escape(record.error)}</p>`;
+  const errors = (record.failures || []).map((failure) => `<p class="error">课次 ${escape(failure.id)} · ${escape(failure.message)}</p>`).join('');
+  return `<div class="siyuan-result"><span>思源素材 · ${record.count} 节已导出 · ${record.audio} 节可回听 · ${record.transcripts} 节有逐字稿</span>
+    <button class="link open-siyuan" data-id="${id}" data-action="read">打开学习页</button>
+    <button class="link open-siyuan" data-id="${id}" data-action="folder">定位文件</button>
+    <button class="link open-siyuan" data-id="${id}" data-action="copy" title="复制含导出路径的本地处理指令，粘贴给已安装 siyuan-class-notes 的 AI 助手">复制给 AI</button>${errors}</div>`;
+}
+
 async function refreshTasks() {
   if (refreshingTasks) return;
   refreshingTasks = true;
@@ -520,10 +533,12 @@ async function refreshTasks() {
       const mergeAction = (hasSkippedLessons || (isCourseJob && hasCompletedLessons)) && !['running','queued'].includes(job.status) ? `<button class="link merge-course" data-id="${escape(job.id)}">${mergeLabel}</button>` : '';
       const progress = job.progress || {};
       const canRetryLesson = !['running', 'queued'].includes(job.status);
-      const lessons = (job.lessons || []).map((lesson) => { const audioText = lessonAudioText(lesson); const audioClass = lesson?.audio?.audioWarning === 'no-audio' ? 'error' : 'muted'; return `<div class="lesson"><div>${escape(lesson.title || lesson.lessonId)}${lesson.videoBytes || lesson.downloadBytes ? `<div class="muted">视频 ${((lesson.videoBytes || lesson.downloadBytes) / 1048576).toFixed(1)} MB</div>` : ''}${audioText ? `<div class="${audioClass}">${escape(audioText)}</div>` : ''}</div><div class="lesson-actions"><span class="status ${escape(lesson.status)}">${lessonStageText(lesson)} · ${lessonProgressText(lesson)}</span>${lesson.status === 'completed' ? `<button class="link page-review" data-job-id="${escape(job.id)}" data-lesson-id="${escape(lesson.lessonId)}">页面校对</button><button class="link summary-lesson" data-job-id="${escape(job.id)}" data-lesson-id="${escape(lesson.lessonId)}">总结本节</button>${!lesson.audioPath && !lesson.audio?.audioSourceTrack ? `<button class="link refresh-audio" title="本节视频没有可用音频，重新打开课次页抓取有声音的轨道并转录（不会重做 PDF）" data-job-id="${escape(job.id)}" data-lesson-id="${escape(lesson.lessonId)}" data-course-id="${escape(lesson.courseId || job.request?.courseId || '')}">补抓音频</button>` : ''}` : ''}${lesson.storyboardManifest ? `<button class="link review-storyboard" data-path="${escape(lesson.storyboardManifest)}">查看分镜</button>` : ''}${canRetryLesson && lesson.status === 'failed' ? `<button class="link retry-lesson" data-job-id="${escape(job.id)}" data-lesson-id="${escape(lesson.lessonId)}">重试本节</button><button class="link skip-lesson" data-job-id="${escape(job.id)}" data-lesson-id="${escape(lesson.lessonId)}">跳过本节</button>` : ''}${canRetryLesson && lesson.status === 'skipped' ? `<button class="link unskip-lesson" data-job-id="${escape(job.id)}" data-lesson-id="${escape(lesson.lessonId)}">取消跳过</button>` : ''}${lesson.status === 'failed' && lesson.error ? `<details class="lesson-error"><summary>查看失败原因</summary><pre>${escape(lesson.error)}</pre></details>` : ''}</div></div>`; }).join('');
+      const canExport = canRetryLesson && !['queued', 'running'].includes(job.siyuan?.status);
+      const exportButton = (lessonId) => canExport ? `<button class="link export-siyuan" data-id="${escape(job.id)}" ${lessonId ? `data-lesson-id="${escape(lessonId)}"` : ''} title="保存校对后的课件、已有笔记、转录和可用本地音频，生成离线学习页">${lessonId ? '导出思源素材' : '批量导出思源素材'}</button>` : '';
+      const lessons = (job.lessons || []).map((lesson) => { const audioText = lessonAudioText(lesson); const audioClass = lesson?.audio?.audioWarning === 'no-audio' ? 'error' : 'muted'; return `<div class="lesson"><div>${escape(lesson.title || lesson.lessonId)}${lesson.videoBytes || lesson.downloadBytes ? `<div class="muted">视频 ${((lesson.videoBytes || lesson.downloadBytes) / 1048576).toFixed(1)} MB</div>` : ''}${audioText ? `<div class="${audioClass}">${escape(audioText)}</div>` : ''}</div><div class="lesson-actions"><span class="status ${escape(lesson.status)}">${lessonStageText(lesson)} · ${lessonProgressText(lesson)}</span>${lesson.status === 'completed' ? `<button class="link page-review" data-job-id="${escape(job.id)}" data-lesson-id="${escape(lesson.lessonId)}">页面校对</button><button class="link summary-lesson" data-job-id="${escape(job.id)}" data-lesson-id="${escape(lesson.lessonId)}">总结本节</button>${exportButton(lesson.lessonId)}${!lesson.audioPath && !lesson.audio?.audioSourceTrack ? `<button class="link refresh-audio" title="本节视频没有可用音频，重新打开课次页抓取有声音的轨道并转录（不会重做 PDF）" data-job-id="${escape(job.id)}" data-lesson-id="${escape(lesson.lessonId)}" data-course-id="${escape(lesson.courseId || job.request?.courseId || '')}">补抓音频</button>` : ''}` : ''}${lesson.storyboardManifest ? `<button class="link review-storyboard" data-path="${escape(lesson.storyboardManifest)}">查看分镜</button>` : ''}${canRetryLesson && lesson.status === 'failed' ? `<button class="link retry-lesson" data-job-id="${escape(job.id)}" data-lesson-id="${escape(lesson.lessonId)}">重试本节</button><button class="link skip-lesson" data-job-id="${escape(job.id)}" data-lesson-id="${escape(lesson.lessonId)}">跳过本节</button>` : ''}${canRetryLesson && lesson.status === 'skipped' ? `<button class="link unskip-lesson" data-job-id="${escape(job.id)}" data-lesson-id="${escape(lesson.lessonId)}">取消跳过</button>` : ''}${lesson.status === 'failed' && lesson.error ? `<details class="lesson-error"><summary>查看失败原因</summary><pre>${escape(lesson.error)}</pre></details>` : ''}</div></div>`; }).join('');
       const parallelInfo = parallelText(job);
       const summaryAction = (job.lessons || []).some((lesson) => lesson.status === 'completed') && !['running', 'queued'].includes(job.status) ? `<button class="link summary-selected" data-id="${escape(job.id)}">总结已完成课次</button><button class="link summary-course" data-id="${escape(job.id)}">总结整门课程</button>` : '';
-      return `<div class="task"><div class="task-body"><div class="task-title">${escape(job.request?.page?.title || job.request?.courseId)} · ${job.request?.audioOnly ? '补抓音频' : job.request?.lessonId ? '单节课' : '整门课程'}</div><div class="task-meta">${escape(job.current?.stage || '任务队列')} · 总体 ${progress.percent || 0}% · 共 ${progress.total || 0} 节 · ${progress.completed || 0} 完成 · ${progress.skipped || 0} 跳过 · ${progress.processing || 0} 处理中 · ${progress.waiting || 0} 等待 · ${progress.failed || 0} 失败${parallelInfo ? ` · ${escape(parallelInfo)}` : ''}</div>${job.partialMerge?.skipped?.length ? `<p class="muted">已跳过 ${job.partialMerge.skipped.length} 节，本 PDF 不含这些课次</p>` : ''}${job.mergeDeferred ? '<p class="muted">生成后校对模式：整课 PDF 尚未合并。请逐节“页面校对”并导出，再点击合并。</p>' : ''}${job.error ? `<p class="error">${escape(job.error)}</p>` : ''}<div class="lesson-list">${lessons}</div></div><div><span class="status ${escape(job.status)}">${statusText(job.status)}</span>${action}${mergeAction}${summaryAction}</div></div>`;
+      return `<div class="task"><div class="task-body"><div class="task-title">${escape(job.request?.page?.title || job.request?.courseId)} · ${job.request?.audioOnly ? '补抓音频' : job.request?.lessonId ? '单节课' : '整门课程'}</div><div class="task-meta">${escape(job.current?.stage || '任务队列')} · 总体 ${progress.percent || 0}% · 共 ${progress.total || 0} 节 · ${progress.completed || 0} 完成 · ${progress.skipped || 0} 跳过 · ${progress.processing || 0} 处理中 · ${progress.waiting || 0} 等待 · ${progress.failed || 0} 失败${parallelInfo ? ` · ${escape(parallelInfo)}` : ''}</div>${job.partialMerge?.skipped?.length ? `<p class="muted">已跳过 ${job.partialMerge.skipped.length} 节，本 PDF 不含这些课次</p>` : ''}${job.mergeDeferred ? '<p class="muted">生成后校对模式：整课 PDF 尚未合并。请逐节“页面校对”并导出，再点击合并。</p>' : ''}${job.error ? `<p class="error">${escape(job.error)}</p>` : ''}${siyuanActions(job)}<div class="lesson-list">${lessons}</div></div><div><span class="status ${escape(job.status)}">${statusText(job.status)}</span>${action}${mergeAction}${summaryAction}${hasCompletedLessons && isCourseJob ? exportButton() : ''}</div></div>`;
     }).join('') || '<div class="empty">还没有任务</div>';
     buttons('.cancel', async (node) => { await window.xjtu.cancelJob(node.dataset.id); await refreshTasks(); });
     buttons('.retry', async (node) => { await window.xjtu.retryJob(node.dataset.id); await refreshTasks(); });
@@ -536,6 +551,14 @@ async function refreshTasks() {
       await window.xjtu.refreshLessonAudio(node.dataset.jobId, node.dataset.lessonId);
       toast('已创建补抓音频任务：需要保持 LMS 登录，可能要下载较大的教室录像轨道');
       await refreshTasks();
+    });
+    buttons('.export-siyuan', async (node) => {
+      await window.xjtu.exportSiyuan(node.dataset.id, node.dataset.lessonId);
+      toast('已加入思源素材导出队列'); await refreshTasks();
+    });
+    buttons('.open-siyuan', async (node) => {
+      await window.xjtu.openSiyuan(node.dataset.id, node.dataset.action);
+      if (node.dataset.action === 'copy') toast('已复制处理指令，可粘贴给装有 siyuan-class-notes 的 AI 助手');
     });
     buttons('.summary-lesson', (node) => startSummaryForJob(node.dataset.jobId, 'lesson', node.dataset.lessonId));
     buttons('.summary-selected', (node) => startSummaryForJob(node.dataset.id, 'selected'));
@@ -616,7 +639,7 @@ async function selectCourse(course) {
 async function startRequest(page, allPages, selectedIds = null) {
   const parameters = sampling();
   settings = await window.xjtu.writeSettings({ ...settings, sampling: parameters });
-  const job = await window.xjtu.startJob({ mode: allPages ? 'course' : 'activity', page, allPages, selectedLessonIds: selectedIds, reviewMode: $('reviewMode')?.value || 'fast', deleteVideo: settings.deleteVideo, videoTrack: settings.videoTrack, strategy: settings.strategy, roi: settings.roi, sampling: parameters, parallel: settings.parallel });
+  const job = await window.xjtu.startJob({ mode: allPages ? 'course' : 'activity', page, allPages, exportSiyuan: Boolean($('siyuanAuto')?.checked), selectedLessonIds: selectedIds, reviewMode: $('reviewMode')?.value || 'fast', deleteVideo: settings.deleteVideo, videoTrack: settings.videoTrack, strategy: settings.strategy, roi: settings.roi, sampling: parameters, parallel: settings.parallel });
   toast(`任务已创建：${job.jobId}`); showView('tasks'); await refreshTasks();
 }
 async function startCourse() {
@@ -630,7 +653,7 @@ async function startCourse() {
 async function startLesson(lesson) {
   if (!selectedCourse) throw new Error('请先选择课程');
   await window.xjtu.openLms(lesson.url);
-  await startRequest({ kind: 'activity', courseId: selectedCourse.id, lessonId: lesson.id, title: lesson.title, url: lesson.url }, false);
+  await startRequest({ kind: 'activity', courseId: selectedCourse.id, lessonId: lesson.id, courseTitle: selectedCourse.title, title: lesson.title, url: lesson.url }, false);
 }
 async function saveSettings() {
   const next = { ...settings, outputDir: $('outputDir').value.trim(), cacheDir: $('cacheDir').value.trim(), parallel: $('parallel').value === 'auto' ? 'auto' : Number($('parallel').value), deleteVideo: $('deleteVideo').checked, videoTrack: $('videoTrack').value, strategy: $('strategy').value, roi: $('roi').value.trim(), sampling: sampling(), summary: summaryConfigFromUi() };

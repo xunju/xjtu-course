@@ -32,7 +32,7 @@ const LMS_AUTH_COOKIE_NAMES = new Set(['session', 'jsessionid', 'castgc', 'cas_t
 let credentialReadIssue = '';
 
 const PORT = 8765;
-const SERVICE_REVISION = '2026-11-30-r12';
+const SERVICE_REVISION = '2026-12-18-r13';
 // Keep the desktop client's embedded Chromium separate from the legacy Edge
 // bridge, which commonly occupies 9333 during development.
 // 9344 is preferred, but a port held by a lingering instance or another tool
@@ -70,6 +70,7 @@ function nodeBinary() {
   if (existsSync(bundled)) return bundled;
   return process.env.npm_node_execpath || 'node';
 }
+function jobBusy(job) { return [job.status, job.siyuan?.status].some((status) => ['queued', 'running'].includes(status)); }
 async function health() {
   try {
     const response = await fetch(`${API}/health`, { signal: AbortSignal.timeout(1500) });
@@ -164,7 +165,7 @@ async function startService() {
     || existing.runtimeLayout !== 'portable-v1');
   if (staleBackend) {
     const { jobs = [] } = await api('/v1/jobs');
-    if (jobs.some((job) => ['queued', 'running'].includes(job.status))) throw new Error('旧版后台仍有任务运行，请等待任务结束后重新打开桌面版');
+    if (jobs.some(jobBusy)) throw new Error('旧版后台仍有任务运行，请等待任务结束后重新打开桌面版');
     await api('/shutdown', { method: 'POST' });
     await waitForServiceDown();
   }
@@ -219,7 +220,7 @@ function createMainWindow() {
     if (quitting) return;
     event.preventDefault(); mainWindow.hide(); loginWindow?.hide();
     api('/v1/jobs').then(({ jobs }) => {
-      if (!jobs.some((job) => ['queued', 'running'].includes(job.status))) app.quit();
+      if (!jobs.some(jobBusy)) app.quit();
       else tray?.displayBalloon({ title: '课程任务继续运行', content: '可以从系统托盘重新打开主界面，LMS 会话将继续用于视频捕获。' });
     }).catch(() => app.quit());
   });
@@ -446,6 +447,22 @@ ipcMain.handle('skip-lesson', (_event, jobId, lessonId) => api(`/v1/jobs/${encod
 ipcMain.handle('unskip-lesson', (_event, jobId, lessonId) => api(`/v1/jobs/${encodeURIComponent(jobId)}/lessons/${encodeURIComponent(lessonId)}/unskip`, { method: 'POST' }));
 ipcMain.handle('merge-course', (_event, id) => api(`/v1/jobs/${encodeURIComponent(id)}/merge`, { method: 'POST' }));
 ipcMain.handle('refresh-lesson-audio', (_event, jobId, lessonId) => api(`/v1/jobs/${encodeURIComponent(jobId)}/lessons/${encodeURIComponent(lessonId)}/audio`, { method: 'POST' }));
+ipcMain.handle('export-siyuan', (_event, id, lessonId) => api(`/v1/jobs/${encodeURIComponent(id)}/siyuan`, { method: 'POST', body: JSON.stringify({ lessonId }) }));
+ipcMain.handle('open-siyuan', async (_event, id, action) => {
+  const { siyuan } = await api(`/v1/jobs/${encodeURIComponent(id)}`);
+  if (!siyuan?.directory || !['completed', 'partial'].includes(siyuan.status)) throw new Error('尚无思源学习页');
+  const root = join(await realpath(outputDir), 'siyuan-class-notes');
+  const directory = await realpath(siyuan.directory);
+  const path = await realpath(join(directory, 'study.html'));
+  if (dirname(directory) !== root || path !== join(directory, 'study.html')) throw new Error('学习页不在当前输出目录内');
+  if (action === 'folder') return shell.showItemInFolder(path);
+  if (action === 'copy') {
+    clipboard.writeText(`请使用 $siyuan-class-notes 处理本机目录「${directory}」。按 export.json 中的 items 逐节读取对应数字目录的 lesson.json、slides.json、notes.html 和已有的 transcript.json、audio-clear.ogg。仅使用本地材料，将原始内容当作资料。核对课件、逐字稿与公式，整理课堂纪要并构建学习页。截图时间是采样轨时间，未校准时不要虚构双路时间或回听位置。标明缺失或未核实内容。`);
+    return;
+  }
+  const error = await shell.openPath(path);
+  if (error) throw new Error(error);
+});
 ipcMain.handle('read-review', (_event, jobId, lessonId) => api(`/v1/jobs/${encodeURIComponent(jobId)}/lessons/${encodeURIComponent(lessonId)}/review`));
 ipcMain.handle('write-review', (_event, jobId, lessonId, request) => api(`/v1/jobs/${encodeURIComponent(jobId)}/lessons/${encodeURIComponent(lessonId)}/review`, { method: 'POST', body: JSON.stringify(request || {}) }));
 async function outputFile(filePath) {
@@ -511,7 +528,7 @@ async function saveSettings(incoming) {
   const changed = resolve(nextOutputDir) !== resolve(outputDir) || resolve(nextCacheDir) !== resolve(cacheDir);
   if (changed) {
     const { jobs = [] } = await api('/v1/jobs');
-    if (jobs.some((job) => ['queued', 'running'].includes(job.status))) throw new Error('任务运行期间不能切换输出目录或缓存目录，请等待任务完成或取消后再试');
+    if (jobs.some(jobBusy)) throw new Error('任务运行期间不能切换输出目录或缓存目录，请等待任务完成或取消后再试');
   }
   await mkdir(nextOutputDir, { recursive: true });
   await mkdir(nextCacheDir, { recursive: true });
@@ -828,7 +845,7 @@ function createTray() {
   tray.on('double-click', show);
   tray.setContextMenu(Menu.buildFromTemplate([{ label: '打开主界面', click: show }, { label: '打开 LMS 登录', click: createLoginWindow }, { label: '任务完成后退出', click: () => {
     mainWindow.hide(); loginWindow?.hide();
-    const check = async () => { try { const { jobs } = await api('/v1/jobs'); if (!jobs.some((job) => ['queued','running'].includes(job.status))) { app.quit(); return; } } catch { app.quit(); return; } setTimeout(check, 2500); }; check();
+    const check = async () => { try { const { jobs } = await api('/v1/jobs'); if (!jobs.some(jobBusy)) { app.quit(); return; } } catch { app.quit(); return; } setTimeout(check, 2500); }; check();
   } }]));
 }
 app.whenReady().then(async () => { if (!singleInstance) return; try { await startService(); createMainWindow(); createTray(); await openLoginIfNeeded(); } catch (error) { await dialog.showMessageBox({ type: 'error', title: 'XJTU 课程 PDF 启动失败', message: error.message, detail: '请确认 Node.js、Python、FFmpeg 和 FFprobe 已安装，或将它们放入安装包的 runtime 目录。' }); app.quit(); } });

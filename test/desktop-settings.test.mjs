@@ -35,7 +35,7 @@ function mainHarness() {
     fetch: async (url) => {
       if (url.endsWith('/health')) {
         if (state.root === null) throw new Error('ECONNREFUSED');
-        return response({ service: 'xjtu-extension-server', cdpPort: state.badPort ? 1 : 9344, outputRoot: state.root, ...(state.legacy ? {} : { cacheRoot: state.cache, serviceRevision: '2026-11-30-r12', runtimeLayout: state.runtimeLayout || 'portable-v1' }) });
+        return response({ service: 'xjtu-extension-server', cdpPort: state.badPort ? 1 : 9344, outputRoot: state.root, ...(state.legacy ? {} : { cacheRoot: state.cache, serviceRevision: '2026-12-18-r13', runtimeLayout: state.runtimeLayout || 'portable-v1' }) });
       }
       if (url.endsWith('/v1/jobs')) return response({ jobs: state.jobs });
       if (url.endsWith('/shutdown')) { state.shutdowns++; state.root = null; return response({}); }
@@ -59,6 +59,14 @@ test('desktop output directory is editable and has an explicit folder picker', (
   assert.ok(input);
   assert.doesNotMatch(input, /\b(?:readonly|disabled)\b/i);
   assert.match(html, /id="chooseOutputDir"/);
+});
+
+test('desktop exposes automatic and per-task Siyuan hand-off actions', () => {
+  assert.match(html, /id="siyuanAuto"/);
+  assert.match(html, /自动导出思源课堂笔记素材/);
+  assert.match(rendererSource, /function siyuanActions\(job\)/);
+  assert.ok(rendererSource.includes('export-siyuan'), 'completed task view exposes an export action');
+  assert.match(mainSource, /ipcMain\.handle\('export-siyuan'/);
 });
 
 test('desktop exposes and persists the selected video track', async () => {
