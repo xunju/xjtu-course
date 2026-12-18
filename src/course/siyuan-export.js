@@ -12,28 +12,33 @@ const validId = /^[1-9]\d*$/;
 const writeJson = (path, value) => writeFile(path, JSON.stringify(value, null, 2) + '\n');
 const text = (value) => String(value ?? '').replace(/https?:\/\/[^\s<>"']+\?[^\s<>"']*/gi, '[已省略带参数链接]').trim();
 
-// Validate both the supplied path and the real path (including Windows junctions).
+// Check relative inputs before touching the filesystem, then authorize the real
+// target. Absolute paths can arrive through Windows short-name/junction aliases;
+// their real target must still resolve inside the canonical root.
 function inside(root, path) {
   const rel = relative(root, path);
   return rel && rel !== '..' && !rel.startsWith(`..${sep}`) && !isAbsolute(rel);
 }
-async function localPath(root, path, extensions, optional = false) {
+async function localPath(root, path, extensions, optional = false, label = '素材') {
   const target = resolve(root, path);
-  const allowed = (file) => inside(root, file) && (!extensions || extensions.includes(extname(file).toLowerCase()));
-  if (!allowed(target)) throw new Error('素材路径越界或文件类型不支持');
+  const targetInside = inside(root, target);
+  const supportedExtension = (file) => !extensions || extensions.includes(extname(file).toLowerCase());
+  const invalid = () => new Error(`${label}路径越界或文件类型不支持`);
+  if ((!targetInside && !isAbsolute(path)) || !supportedExtension(target)) throw invalid();
   try {
     const actual = await realpath(target);
-    if (!allowed(actual)) throw new Error('素材链接指向允许目录之外');
+    if (!inside(root, actual) || !supportedExtension(actual)) throw new Error(`${label}路径越界（链接指向允许目录之外）`);
     const info = await stat(actual);
-    if (extensions ? !info.isFile() : !info.isDirectory()) throw new Error('素材类型错误');
+    if (extensions ? !info.isFile() : !info.isDirectory()) throw new Error(`${label}类型错误`);
     return actual;
   } catch (error) {
-    if (optional && error.code === 'ENOENT') return null;
+    if (optional && error.code === 'ENOENT' && targetInside) return null;
+    if (error.code === 'ENOENT' && !targetInside) throw invalid();
     throw error;
   }
 }
 async function json(root, name, optional = false) {
-  const path = await localPath(root, name, ['.json'], optional);
+  const path = await localPath(root, name, ['.json'], optional, `课程文件 ${name}`);
   if (!path) return null;
   try { return JSON.parse(await readFile(path, 'utf8')); }
   catch { throw new Error(`无法读取 ${name}`); }
@@ -69,7 +74,7 @@ function transcriptRows(payload) {
 async function audioForLesson(lesson, cacheRoot, folder) {
   const source = lesson.audioPath || lesson.videoPath;
   if (!source || !cacheRoot || lesson.audio?.audioWarning === 'no-audio') return false;
-  const file = await localPath(cacheRoot, source, ['.mp4', '.m4a', '.wav', '.ogg', '.mp3', '.webm'], true);
+  const file = await localPath(cacheRoot, source, ['.mp4', '.m4a', '.wav', '.ogg', '.mp3', '.webm'], true, '本地音频');
   if (!file) return false;
   const output = join(folder, 'audio-clear.ogg');
   try {
@@ -85,7 +90,7 @@ async function audioForLesson(lesson, cacheRoot, folder) {
 async function exportLesson({ request, lesson, outputRoot, cacheRoot, directory }) {
   const id = String(lesson.lessonId);
   if (!validId.test(id)) throw new Error('课次编号无效');
-  const input = await localPath(outputRoot, lesson.out);
+  const input = await localPath(outputRoot, lesson.out, null, false, '课次输出目录');
   const course = await json(input, 'course.json');
   const review = await json(input, 'review-manifest.json', true);
   const pages = selectReviewExport(review ?? createReviewManifest(course));
@@ -97,8 +102,8 @@ async function exportLesson({ request, lesson, outputRoot, cacheRoot, directory 
   for (const page of pages) {
     // Exporter pages use chapter/name as id, while added pages store the full relative image path.
     const types = ['.jpg', '.jpeg', '.png', '.webp'];
-    const path = await localPath(input, page.image, types, true)
-      ?? (types.includes(extname(page.id).toLowerCase()) && await localPath(input, page.id, types, true));
+    const path = await localPath(input, page.image, types, true, '选中课件图片')
+      ?? (types.includes(extname(page.id).toLowerCase()) && await localPath(input, page.id, types, true, '兼容课件图片'));
     if (!path) { warnings.push(`缺少第 ${slides.length + 1} 页图片`); continue; }
     const number = slides.length + 1;
     const image = `frames/${String(number).padStart(4, '0')}${extname(path).toLowerCase()}`;
@@ -114,7 +119,7 @@ async function exportLesson({ request, lesson, outputRoot, cacheRoot, directory 
   if (!slides.length && !transcript.length && !audio) throw new Error('没有可用课件、逐字稿或音频，请检查原输出和校对选择');
   const summaries = [];
   for (const chapter of course.chapters || []) {
-    const path = await localPath(input, join('notes', chapter.directory || '01-未分类', 'summary.md'), ['.md'], true);
+    const path = await localPath(input, join('notes', chapter.directory || '01-未分类', 'summary.md'), ['.md'], true, '章节总结');
     if (!path) continue;
     const summary = text(await readFile(path, 'utf8'));
     if (summary && !summary.includes('未配置可用总结模型')) summaries.push(summary);

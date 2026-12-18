@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { execFile as execFileCallback } from 'node:child_process';
-import { mkdir, mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises';
+import { mkdir, mkdtemp, readFile, readdir, rm, symlink, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { promisify } from 'node:util';
@@ -64,6 +64,22 @@ test('exports selected lesson pages, existing transcript/audio and safe offline 
   } finally { await rm(dir, { recursive: true, force: true }); }
 });
 
+test('accepts authorized absolute asset paths through Windows-style directory aliases', async () => {
+  const dir = await mkdtemp(join(tmpdir(), 'xjtu-siyuan-alias-'));
+  try {
+    const input = await fixture(dir);
+    const outputAlias = join(dir, 'output-alias');
+    const cacheAlias = join(dir, 'cache-alias');
+    const linkType = process.platform === 'win32' ? 'junction' : 'dir';
+    await symlink(input.outputRoot, outputAlias, linkType);
+    await symlink(input.cacheRoot, cacheAlias, linkType);
+    const lesson = { ...input.lesson, out: join(outputAlias, 'lesson-01'), audioPath: join(cacheAlias, 'one-second.m4a') };
+    const result = await exportSiyuan({ request: { courseId: '123' }, lessons: [lesson], ...input });
+    assert.equal(result.items.length, 1);
+    assert.equal(result.items[0].audio, true);
+  } finally { await rm(dir, { recursive: true, force: true }); }
+});
+
 test('rejects course assets that resolve outside the authorized task output', async () => {
   const dir = await mkdtemp(join(tmpdir(), 'xjtu-siyuan-traversal-'));
   try {
@@ -73,6 +89,9 @@ test('rejects course assets that resolve outside the authorized task output', as
     await mkdir(outside);
     await writeFile(join(outside, 'course.json'), JSON.stringify({ title: 'leak', chapters: [] }));
     await assert.rejects(exportSiyuan({ request: { courseId: '123' }, outputRoot, cacheRoot: null, lessons: [{ lessonId: '456', status: 'completed', out: outside }] }), /越界/);
+    const escapedLink = join(outputRoot, 'escaped');
+    await symlink(outside, escapedLink, process.platform === 'win32' ? 'junction' : 'dir');
+    await assert.rejects(exportSiyuan({ request: { courseId: '123' }, outputRoot, cacheRoot: null, lessons: [{ lessonId: '456', status: 'completed', out: escapedLink }] }), /允许目录之外/);
     assert.equal(await readFile(join(outside, 'course.json'), 'utf8'), JSON.stringify({ title: 'leak', chapters: [] }));
     assert.deepEqual(await readdir(join(outputRoot, 'siyuan-class-notes')), []);
   } finally { await rm(dir, { recursive: true, force: true }); }
