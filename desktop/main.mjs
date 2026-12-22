@@ -1,4 +1,5 @@
 import { app, BrowserWindow, ipcMain, shell, clipboard, safeStorage, dialog, Tray, Menu, nativeImage, session, net } from 'electron';
+import { SERVICE_REVISION, jobBusy, waitForService } from '../src/desktop/service-lifecycle.mjs';
 import { spawn } from 'node:child_process';
 import { DEFAULT_CDP_PORTS, pickFreePortSync } from './cdp-port.mjs';
 import { parseSystemProxy, redactProxy } from '../src/course/network.js';
@@ -32,7 +33,6 @@ const LMS_AUTH_COOKIE_NAMES = new Set(['session', 'jsessionid', 'castgc', 'cas_t
 let credentialReadIssue = '';
 
 const PORT = 8765;
-const SERVICE_REVISION = '2026-12-22-r14';
 // Keep the desktop client's embedded Chromium separate from the legacy Edge
 // bridge, which commonly occupies 9333 during development.
 // 9344 is preferred, but a port held by a lingering instance or another tool
@@ -55,7 +55,6 @@ let loginAutoRetryCount = 0;
 let loginAutoInFlight = false;
 let loginNavigationTrace = [];
 let loginState = 'idle';
-let serviceProcess;
 let tray;
 let quitting = false;
 const singleInstance = app.requestSingleInstanceLock();
@@ -70,15 +69,22 @@ function nodeBinary() {
   if (existsSync(bundled)) return bundled;
   return process.env.npm_node_execpath || 'node';
 }
-function jobBusy(job) { return [job.status, job.siyuan?.status].some((status) => ['queued', 'running'].includes(status)); }
-async function health() {
+async function readBackendHealth() {
+  let response;
   try {
-    const response = await fetch(`${API}/health`, { signal: AbortSignal.timeout(1500) });
-    if (!response.ok) return false;
-    const value = await response.json();
-    if (value.service !== 'xjtu-extension-server' || value.serviceRevision !== SERVICE_REVISION || value.runtimeLayout !== 'portable-v1' || value.cdpPort !== CDP_PORT || resolve(value.outputRoot || '') !== resolve(outputDir) || resolve(value.cacheRoot || '') !== resolve(cacheDir)) throw new Error('8765 端口的后台服务配置或运行时版本不匹配，请等待旧任务结束后重新打开桌面版');
-    return true;
-  } catch (error) { if (error.message?.includes('8765')) throw error; return false; }
+    response = await fetch(`${API}/health`, { signal: AbortSignal.timeout(1500), redirect: 'error' });
+  } catch { return null; }
+  const value = response.ok ? await response.json().catch(() => null) : null;
+  if (value?.service !== 'xjtu-extension-server') throw new Error('8765 端口被其他服务占用，请关闭冲突程序后重试。');
+  return value;
+}
+function matchesBackend(value, proxy) {
+  return value.desktopPid === process.pid && value.desktopConnected !== false && value.serviceRevision === SERVICE_REVISION
+    && value.runtimeLayout === 'portable-v1' && value.cdpPort === CDP_PORT
+    && (value.systemProxy ?? null) === redactProxy(proxy)
+    && resolve(value.outputRoot || '') === resolve(outputDir)
+    && resolve(value.cacheRoot || '') === resolve(cacheDir)
+    && resolve(value.jobsPath || '') === resolve(JOBS);
 }
 async function readSettingsFile() {
   try { return JSON.parse(await readFile(join(DATA, 'settings.json'), 'utf8')); } catch { return {}; }
@@ -134,14 +140,15 @@ async function waitForServiceDown() {
   throw new Error('本地后台服务未能停止，无法切换存储目录');
 }
 async function restartService(nextOutputDir, nextCacheDir = cacheDir) {
-  const available = await fetch(`${API}/health`, { signal: AbortSignal.timeout(1500) }).catch(() => null);
+  const available = await readBackendHealth();
+  if (available && available.desktopPid !== process.pid) throw new Error('输出目录切换被拒绝：8765 端口属于另一个桌面实例，请先关闭其他版本的 XJTU Course PDF。');
   if (available) await api('/shutdown', { method: 'POST' });
   await waitForServiceDown();
   outputDir = nextOutputDir;
   cacheDir = nextCacheDir;
   await startService();
 }
-async function startService() {
+async function startService(onTimeout) {
   await mkdir(DATA, { recursive: true });
   const saved = await readSettingsFile();
   outputDir = normalizeOutputDir(saved.outputDir);
@@ -149,35 +156,48 @@ async function startService() {
   await mkdir(outputDir, { recursive: true });
   await mkdir(cacheDir, { recursive: true });
   // An older detached service can outlive the EXE upgrade. Replace it only
-  // after confirming its identity, output root, and absence of active work.
+  // after confirming its identity, jobs file, and absence of active work.
   const proxy = await cloudProxy();
-  const existing = await fetch(`${API}/health`, { signal: AbortSignal.timeout(1500) }).then((response) => response.ok ? response.json() : null).catch(() => null);
-  // The debugging port may differ between launches; a backend bound to another
-  // port is replaced (when idle) like any other stale backend.
-  const sameBackend = existing?.service === 'xjtu-extension-server';
-  const sameDirectories = sameBackend
-    && resolve(existing.outputRoot || '') === resolve(outputDir)
-    && (!existing.cacheRoot || resolve(existing.cacheRoot) === resolve(cacheDir));
-  const staleBackend = sameBackend && (!sameDirectories
-    || existing.cdpPort !== CDP_PORT
-    || (existing.systemProxy ?? null) !== redactProxy(proxy)
-    || existing.serviceRevision !== SERVICE_REVISION
-    || existing.runtimeLayout !== 'portable-v1');
-  if (staleBackend) {
-    const { jobs = [] } = await api('/v1/jobs');
-    if (jobs.some(jobBusy)) throw new Error('旧版后台仍有任务运行，请等待任务结束后重新打开桌面版');
+  const existing = await readBackendHealth();
+  if (existing) {
+    if (matchesBackend(existing, proxy)) return true;
+    if (existing.desktopConnected === false) throw new Error('原桌面已退出，后台正在结束任务并保存进度，请稍后重新打开。');
+    if (existing.desktopPid === null) throw new Error('8765 端口由独立启动的扩展后台使用，请先退出该后台再打开桌面版。');
+    if (existing.desktopPid !== undefined && existing.desktopPid !== process.pid) throw new Error('8765 端口属于另一个桌面实例，请先关闭其他版本的 XJTU Course PDF。');
+    if (!existing.jobsPath || resolve(existing.jobsPath) !== resolve(JOBS)) throw new Error('8765 端口的后台使用其他任务目录，无法自动替换，请先关闭原后台。');
+    const { jobs } = await api('/v1/jobs');
+    if (existing.activeJobs || !Array.isArray(jobs) || jobs.some(jobBusy)) throw new Error('旧版后台仍有任务运行，请等待任务结束后重新打开桌面版');
     await api('/shutdown', { method: 'POST' });
     await waitForServiceDown();
   }
-  if (await health()) return;
   const node = nodeBinary();
   const runtime = join(app.isPackaged ? process.resourcesPath : ROOT, 'runtime');
   const runtimePython = join(runtime, 'python-base');
   const runtimeFfmpeg = join(runtime, 'ffmpeg', 'bin');
-  serviceProcess = spawn(node, [join(ROOT, 'bin', 'xjtu-extension-server.mjs'), '--port', String(PORT), '--cdp-port', String(CDP_PORT), '--out', outputDir, '--cache', cacheDir, '--jobs', JOBS], { cwd: ROOT, detached: true, stdio: 'ignore', windowsHide: true, env: { ...process.env, XJTU_SYSTEM_PROXY: proxy || '', ...(existsSync(join(runtimePython, 'python.exe')) ? { PYTHON: join(runtimePython, 'python.exe'), PYTHONHOME: runtimePython, PYTHONNOUSERSITE: '1', PYTHONIOENCODING: 'utf-8' } : {}), PATH: `${runtime}${delimiter}${runtimePython}${delimiter}${runtimeFfmpeg}${delimiter}${join(runtime, 'Scripts')}${delimiter}${process.env.PATH || ''}`, PYTHONPATH: [join(runtime, 'python-packages'), process.env.PYTHONPATH || ''].filter(Boolean).join(delimiter) } });
-  serviceProcess.unref();
-  for (let i = 0; i < 40; i += 1) { if (await health()) return; await new Promise((r) => setTimeout(r, 250)); }
-  throw new Error('本地后台服务启动失败，请检查 Node/Python/FFmpeg 环境');
+  const child = spawn(node, [join(ROOT, 'bin', 'xjtu-extension-server.mjs'), '--desktop', '--port', String(PORT),
+    '--cdp-port', String(CDP_PORT), '--out', outputDir, '--cache', cacheDir, '--jobs', JOBS], {
+    cwd: ROOT, detached: true, stdio: ['ignore', 'ignore', 'ignore', 'ipc'], windowsHide: true,
+    env: {
+      ...process.env, XJTU_SYSTEM_PROXY: proxy || '',
+      ...(existsSync(join(runtimePython, 'python.exe')) ? { PYTHON: join(runtimePython, 'python.exe'), PYTHONHOME: runtimePython, PYTHONNOUSERSITE: '1', PYTHONIOENCODING: 'utf-8' } : {}),
+      PATH: [runtime, runtimePython, runtimeFfmpeg, join(runtime, 'Scripts'), process.env.PATH || ''].join(delimiter),
+      PYTHONPATH: [join(runtime, 'python-packages'), process.env.PYTHONPATH || ''].filter(Boolean).join(delimiter),
+    },
+  });
+  child.unref();
+  child.channel?.unref();
+  let ready = false;
+  try {
+    ready = await waitForService(child, async () => {
+      const value = await readBackendHealth();
+      if (!value) return false;
+      if (!matchesBackend(value, proxy)) throw new Error('8765 端口的后台服务配置或运行时版本不匹配，请等待旧任务结束后重新打开桌面版。');
+      return true;
+    }, { onTimeout });
+    return ready;
+  } finally {
+    if (!ready && child.connected) child.disconnect();
+  }
 }
 // Resolve the Windows system proxy (as Chromium sees it, including PAC) for
 // cloud APIs. The backend only falls back to it when a direct request fails.
@@ -190,10 +210,24 @@ async function cloudProxy() {
 }
 
 async function api(path, init) {
-  const response = await fetch(`${API}${path}`, { ...init, headers: { 'content-type': 'application/json', ...(init?.headers || {}) } });
-  const body = await response.json().catch(() => ({}));
-  if (!response.ok) throw new Error(body.error || `服务请求失败（${response.status}）`);
-  return body;
+  // Directory changes restart the detached service. A renderer refresh can
+  // land in that short gap; retry transient network failures, not HTTP errors.
+  const readOnly = !init?.method || String(init.method).toUpperCase() === 'GET';
+  const attempts = readOnly ? 24 : 1;
+  for (let attempt = 0; ; attempt += 1) {
+    let response;
+    try {
+      response = await fetch(`${API}${path}`, { ...init, headers: { 'content-type': 'application/json', ...(init?.headers || {}) } });
+    } catch (error) {
+      const transient = ['ECONNREFUSED', 'ECONNRESET', 'EPIPE', 'UND_ERR_SOCKET'].includes(error.cause?.code || error.code);
+      if (!transient || attempt + 1 >= attempts) throw error;
+      await new Promise((resolve) => setTimeout(resolve, 250));
+      continue;
+    }
+    const body = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(body.error || `服务请求失败（${response.status}）`);
+    return body;
+  }
 }
 // The batch runner drives the LMS window through this app's remote-debugging
 // port. If another Chromium/Electron process (for example the installed
@@ -848,5 +882,25 @@ function createTray() {
     const check = async () => { try { const { jobs } = await api('/v1/jobs'); if (!jobs.some(jobBusy)) { app.quit(); return; } } catch { app.quit(); return; } setTimeout(check, 2500); }; check();
   } }]));
 }
-app.whenReady().then(async () => { if (!singleInstance) return; try { await startService(); createMainWindow(); createTray(); await openLoginIfNeeded(); } catch (error) { await dialog.showMessageBox({ type: 'error', title: 'XJTU 课程 PDF 启动失败', message: error.message, detail: '请确认 Node.js、Python、FFmpeg 和 FFprobe 已安装，或将它们放入安装包的 runtime 目录。' }); app.quit(); } });
+async function confirmStartupWait() {
+  const { response } = await dialog.showMessageBox({
+    type: 'question', title: 'XJTU 课程 PDF', message: '本地后台进程尚未响应，是否继续等待？',
+    detail: '首次启动可能较慢。继续等待会保留当前进程，不会重复启动。若多次无响应，请退出并检查端口 8765 和程序文件。',
+    buttons: ['继续等待', '退出'], defaultId: 0, cancelId: 1,
+  });
+  return response === 0;
+}
+app.whenReady().then(async () => {
+  if (!singleInstance) return;
+  try {
+    if (!await startService(confirmStartupWait)) { app.quit(); return; }
+    createMainWindow();
+    createTray();
+    await openLoginIfNeeded();
+  } catch (error) {
+    await dialog.showMessageBox({ type: 'error', title: 'XJTU 课程 PDF 启动失败', message: error.message,
+      detail: '请退出旧窗口（包括托盘中的程序）后重试。便携版已自带运行环境，无需另行安装。' });
+    app.quit();
+  }
+});
 app.on('window-all-closed', () => { if (process.platform !== 'darwin') app.quit(); });

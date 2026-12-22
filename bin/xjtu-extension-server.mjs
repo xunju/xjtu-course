@@ -8,7 +8,9 @@ import { exportSiyuan, siyuanLessons } from '../src/course/siyuan-export.js';
 import { validateSampling } from '../src/course/sampling.js';
 import { commitFile } from '../src/course/file-commit.js';
 import { randomUUID } from 'node:crypto';
+import { SERVICE_REVISION, jobBusy, jobInFlight } from '../src/desktop/service-lifecycle.mjs';
 import { spawn, spawnSync } from 'node:child_process';
+import { Worker } from 'node:worker_threads';
 import { fileURLToPath } from 'node:url';
 import { mergeableCourseLessons } from '../src/course/course-manifest.js';
 import { normalizeParallel } from '../src/course/parallel.js';
@@ -41,16 +43,41 @@ const systemCa = trustSystemCertificates();
 const systemProxy = String(process.env.XJTU_SYSTEM_PROXY || '').trim() || null;
 const systemProxyFetch = systemProxy ? createProxyFetch(systemProxy) : null;
 const runtimeLayout = 'portable-v1';
-// Bump this when the detached backend protocol or bundled runtime changes.
-// The desktop client uses it to avoid silently reusing an older server that
-// happens to share the same port and output directory.
-const serviceRevision = '2026-12-22-r14';
-function dependency(name, args) {
-  const probeArgs = args ?? (/(?:ffmpeg|ffprobe)(?:\.exe)?$/i.test(name) ? ['-version'] : ['--version']);
-  const result = spawnSync(name, probeArgs, { stdio: 'ignore', windowsHide: true });
-  return result.status === 0;
+const desktopPid = args.includes('--desktop') ? process.ppid : null;
+const desktopGone = () => desktopPid !== null && !process.connected;
+// Version checks are diagnostics, not a prerequisite for accepting requests.
+// In particular the first launch of either large media binary can take tens
+// of seconds. Keep the event loop and the desktop available during that time.
+const dependencies = { node: true };
+const dependencyChecks = { node: 'ready' };
+const probeController = new AbortController();
+function probeDependency(id, file, arg) {
+  dependencyChecks[id] = 'checking';
+  let worker;
+  const finish = (status) => {
+    if (dependencyChecks[id] !== 'checking') return;
+    dependencyChecks[id] = status;
+    dependencies[id] = status === 'ready';
+  };
+  try {
+    worker = new Worker(new URL('../src/desktop/dependency-probe.mjs', import.meta.url), { workerData: { file, arg } });
+  } catch {
+    finish('failed');
+    return;
+  }
+  // Time the entire operation, including process creation. Let the worker
+  // abort its child rather than terminating the thread and orphaning a tool.
+  const cancel = () => worker.postMessage('abort');
+  const timer = setTimeout(() => { finish('timeout'); cancel(); }, 60_000);
+  probeController.signal.addEventListener('abort', cancel, { once: true });
+  worker.once('message', finish);
+  worker.once('error', () => finish('failed'));
+  worker.once('exit', () => {
+    clearTimeout(timer);
+    probeController.signal.removeEventListener('abort', cancel);
+    finish('failed'); // exited without reporting a result
+  });
 }
-const dependencies = { node: true, python: dependency(process.env.PYTHON || 'python'), ffmpeg: dependency(process.env.FFMPEG || 'ffmpeg'), ffprobe: dependency(process.env.FFPROBE || 'ffprobe') };
 
 let persistQueue = Promise.resolve();
 async function persistJobs() {
@@ -87,6 +114,7 @@ async function restoreJobs() {
       if (Array.isArray(job.summaries)) {
         for (const summary of job.summaries) {
           if (summary.status === 'running' || summary.status === 'queued') {
+            recovered = true;
             summary.status = 'failed';
             summary.error = '后台服务重启，课程笔记任务已停止；可点击重试';
             summary.failedAt = new Date().toISOString();
@@ -391,9 +419,8 @@ async function ensureLessonTranscript(item, onStart = null) {
 // never change the capture result or prevent the next job from starting.
 let exportQueue = Promise.resolve();
 function siyuanBusy(job) { return ['queued', 'running'].includes(job.siyuan?.status); }
-function jobBusy(job) { return ['queued', 'running'].includes(job.status) || siyuanBusy(job); }
 function queueSiyuan(job, lessonId) {
-  if (jobBusy(job)) throw new Error('任务仍在运行，请稍后再导出');
+  if (['queued', 'running'].includes(job.status) || siyuanBusy(job)) throw new Error('任务仍在运行，请稍后再导出');
   const lessons = siyuanLessons(job, lessonId);
   const record = { status: 'queued', total: lessons.length, processed: 0 };
   job.siyuan = record;
@@ -427,10 +454,27 @@ async function startSummaryJob(job, request) {
   const record = { id, scope, status: 'queued', createdAt: new Date().toISOString(), lessonIds: records.map((item) => item.lessonId), config: { ...config, apiKeyConfigured: Boolean(request.apiKey) }, lessons: [], files: [] };
   job.summaries = Array.isArray(job.summaries) ? job.summaries : [];
   job.summaries.push(record);
-  summarySecrets.set(id, String(request.apiKey || ''));
-  await persistJobs();
-  void runSummaryJob(job, record, records, config, String(request.apiKey || ''));
+  await queueSummary(job, record, records, config, String(request.apiKey || ''));
   return record;
+}
+
+async function queueSummary(job, record, records, config, apiKey) {
+  summarySecrets.set(record.id, apiKey);
+  try {
+    await persistJobs();
+  } catch (error) {
+    record.status = 'failed';
+    record.error = `课程笔记任务保存失败：${error.message}`;
+    record.failedAt = new Date().toISOString();
+    summarySecrets.delete(record.id);
+    throw error;
+  }
+  void runSummaryJob(job, record, records, config, apiKey).catch((error) => {
+    // A final persistence error must not crash the service or leave it busy.
+    record.status = 'failed';
+    record.error = `课程笔记状态保存失败：${error.message}`;
+    record.failedAt = new Date().toISOString();
+  });
 }
 
 async function runSummaryJob(job, record, records, config, apiKey) {
@@ -440,8 +484,8 @@ async function runSummaryJob(job, record, records, config, apiKey) {
   record.status = 'running';
   record.startedAt = new Date().toISOString();
   record.progress = { phase: 'running', totalLessons: records.length, completedLessons: 0, currentLessonId: null, currentLessonTitle: null, chapter: null, chapterIndex: 0, chapterCount: 0, chunkIndex: 0, chunkCount: 0 };
-  await persistJobs();
   try {
+    await persistJobs();
     for (const item of records) {
       if (controller.signal.aborted) throw new SummaryCancelledError();
       if (!(await insideOutputRoot(item.out)) || !(await insideOutputRoot(item.courseFile))) throw new Error('总结输入不在当前输出目录内');
@@ -603,7 +647,7 @@ function startJob(request) {
   return { jobId: id, status: job.status };
 }
 function pumpQueue() {
-  if (activeJob) return;
+  if (activeJob || desktopGone()) return;
   const job = [...jobs.values()].find((item) => item.status === 'queued');
   if (!job) return;
   activeJob = job;
@@ -671,6 +715,10 @@ async function insideOutputRoot(path) {
   return canonical !== null && isPathDescendant(canonicalOutputRoot, canonical);
 }
 const recoveredJobs = await restoreJobs();
+// A job may be between receiving its headers and being visible in jobs.
+// Do not switch roots or close the server in the middle of such a write.
+let pendingWrites = 0;
+let shuttingDown = false;
 const server = createServer(async (req, res) => {
   const origin = req.headers.origin;
   const boundPort = server.address().port;
@@ -681,16 +729,24 @@ const server = createServer(async (req, res) => {
   res.setHeader('access-control-allow-headers', 'content-type');
   res.setHeader('access-control-allow-methods', 'GET,POST,OPTIONS');
   if (req.method === 'OPTIONS') { json(res, 204, {}); return; }
+  let writing = false;
   try {
     const url = new URL(req.url || '/', `http://${req.headers.host || '127.0.0.1'}`);
-    if (req.method === 'GET' && url.pathname === '/health') { json(res, 200, { ok: true, service: 'xjtu-extension-server', version: 2, serviceRevision, runtimeLayout, systemProxy: redactProxy(systemProxy), systemCa: { applied: systemCa.applied, count: systemCa.count }, jobs: jobs.size, activeJobs: [...jobs.values()].filter(jobBusy).length, dependencies, cdpPort, outputRoot: outRoot, cacheRoot, jobsPath }); return; }
+    if (req.method === 'GET' && url.pathname === '/health') { json(res, 200, { ok: true, service: 'xjtu-extension-server', version: 2, serviceRevision: SERVICE_REVISION, runtimeLayout, desktopPid, desktopConnected: desktopPid ? process.connected : null, dependencyChecks, systemProxy: redactProxy(systemProxy), systemCa: { applied: systemCa.applied, count: systemCa.count }, jobs: jobs.size, activeJobs: [...jobs.values()].filter(jobBusy).length, dependencies, cdpPort, outputRoot: outRoot, cacheRoot, jobsPath }); return; }
+    if (req.method === 'POST' && desktopGone()) { json(res, 409, { error: '原桌面已退出，后台正在结束任务，请稍后重试' }); return; }
+    if (req.method === 'POST' && shuttingDown) { json(res, 409, { error: '后台正在退出并保存进度，请稍后重试' }); return; }
     if (req.method === 'POST' && url.pathname === '/shutdown') {
-      if ([...jobs.values()].some(jobBusy)) { json(res, 409, { error: 'cannot shut down while jobs are running' }); return; }
-      await persistJobs();
+      if (pendingWrites || activeJob || [...jobs.values()].some(jobBusy)) { json(res, 409, { error: 'cannot shut down while jobs are running' }); return; }
+      shuttingDown = true;
+      try { await persistJobs(); } catch (error) { shuttingDown = false; throw error; }
       json(res, 202, { ok: true });
-      setImmediate(() => server.close(() => process.exit(0)));
+      probeController.abort();
+      // Release the port now, but let cancelled probes reap their children.
+      setImmediate(() => server.close(() => process.channel?.unref()));
       return;
     }
+    writing = req.method === 'POST';
+    if (writing) pendingWrites++;
     if (req.method === 'GET' && url.pathname === '/v1/jobs') { json(res, 200, { jobs: await Promise.all([...jobs.values()].map((job) => withLessonState(job))) }); return; }
     if (req.method === 'GET' && url.pathname === '/v1/files') { json(res, 200, { files: await pdfFiles() }); return; }
     if (req.method === 'POST' && url.pathname === '/v1/jobs') { json(res, 202, startJob(await body(req))); return; }
@@ -796,9 +852,7 @@ const server = createServer(async (req, res) => {
         previous.status = 'queued'; delete previous.error; delete previous.failedAt; delete previous.cancelledAt; delete previous.cancelRequestedAt;
         previous.lessons = []; previous.files = [];
         delete previous.progress;
-        summarySecrets.set(previous.id, String(request.apiKey || ''));
-        void runSummaryJob(owner, previous, records, config, String(request.apiKey || ''));
-        await persistJobs();
+        await queueSummary(owner, previous, records, config, String(request.apiKey || ''));
         json(res, 202, { summary: previous });
       } catch (error) { json(res, 409, { error: error.message }); }
       return;
@@ -966,8 +1020,27 @@ const server = createServer(async (req, res) => {
     }
     json(res, 404, { error: 'not found' });
   } catch (error) { json(res, 400, { error: error.message }); }
+  finally { if (writing) pendingWrites--; }
 });
+// Portable launchers remove their extracted Python and FFmpeg when Electron
+// exits. A detached, apparently healthy server must not outlive those files.
+// Leave standalone extension servers and unfinished jobs alone.
+function closeWhenIdle() {
+  if (pendingWrites || activeJob || [...jobs.values()].some(jobInFlight)) {
+    setTimeout(closeWhenIdle, 1000).unref();
+    return;
+  }
+  // Keep the port reserved until the last job state has been written.
+  persistQueue.finally(() => server.close()).catch((error) => console.error('任务状态保存失败：', error.message));
+}
 server.listen(port, '127.0.0.1', () => {
+  if (desktopPid) {
+    if (desktopGone()) { server.close(); return; }
+    process.once('disconnect', () => { probeController.abort(); closeWhenIdle(); });
+  }
+  probeDependency('python', process.env.PYTHON || 'python', '--version');
+  probeDependency('ffmpeg', process.env.FFMPEG || 'ffmpeg', '-version');
+  probeDependency('ffprobe', process.env.FFPROBE || 'ffprobe', '-version');
   console.log(JSON.stringify({ service: 'xjtu-extension-server', port: server.address().port, cdpPort, out: outRoot, cache: cacheRoot }));
   if (recoveredJobs) persistJobs().then(pumpQueue).catch(() => {});
 });

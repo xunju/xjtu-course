@@ -1,6 +1,8 @@
 import test from 'node:test';
+import { once } from 'node:events';
+import { createServer, request } from 'node:http';
 import assert from 'node:assert/strict';
-import { mkdtemp, mkdir, readFile, writeFile, rm, symlink } from 'node:fs/promises';
+import { mkdtemp, mkdir, readFile, writeFile, rm, rmdir, symlink } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { startDesktopTestServer, stopDesktopTestServer as stopChild } from '../scripts/fixtures/desktop-test-server.mjs';
@@ -32,6 +34,10 @@ test('desktop server persists API surface and confines PDF files to output root'
     assert.equal(health.runtimeLayout, 'portable-v1');
     assert.equal(health.outputRoot, out);
     assert.equal(health.cacheRoot, cache);
+    assert.deepEqual(Object.keys(health.dependencyChecks).sort(), ['ffmpeg', 'ffprobe', 'node', 'python']);
+    assert.equal(health.dependencyChecks.node, 'ready');
+    assert.equal(health.desktopPid, null);
+    assert.equal(health.desktopConnected, null);
     assert.deepEqual((await (await fetch(`http://127.0.0.1:${port}/v1/jobs`)).json()).jobs, []);
     assert.equal((await (await fetch(`http://127.0.0.1:${port}/v1/files`)).json()).files[0].name, 'demo.pdf');
     assert.equal((await fetch(`http://127.0.0.1:${port}/v1/files/..%2Foutside.pdf`)).status, 403);
@@ -46,32 +52,132 @@ test('desktop server persists API surface and confines PDF files to output root'
   }
 });
 
-test('desktop server automatically resumes queued work after a restart', async () => {
+test('health and tasks respond while the OS is still creating a media probe process', async () => {
+  const dir = await mkdtemp(join(tmpdir(), 'xjtu-desktop-stall-'));
+  const marker = join(dir, 'probe');
+  const env = { ...process.env, PROBE_MARKER: marker, FFPROBE: join(dir, 'absent-tool') };
+  const { child, port } = await startDesktopTestServer([
+    '--desktop', '--out', join(dir, 'out'), '--cache', join(dir, 'cache'), '--jobs', join(dir, 'jobs.json'),
+  ], ['--import', './scripts/fixtures/stall-probe.mjs'], env);
+  const read = async (route) => (await fetch(`http://127.0.0.1:${port}/${route}`, { signal: AbortSignal.timeout(5000) })).json();
+  try {
+    for (let i = 0; i < 200 && !await readFile(marker).catch(() => null); i++) await sleep(50);
+    assert.equal(await readFile(marker, 'utf8'), 'waiting');
+    const health = await read('health');
+    assert.equal(health.dependencyChecks.ffprobe, 'checking');
+    assert.equal(health.dependencies.ffprobe, undefined);
+    assert.deepEqual((await read('v1/jobs')).jobs, []);
+    await writeFile(`${marker}.resume`, 'go');
+    for (let i = 0; i < 100 && (await read('health')).dependencyChecks.ffprobe === 'checking'; i++) await sleep(50);
+    assert.equal((await read('health')).dependencyChecks.ffprobe, 'missing');
+  } finally {
+    await stopChild(child);
+    await rm(dir, { recursive: true, force: true });
+  }
+});
+
+test('desktop server stays available with invalid dependencies and exits on IPC disconnect', async () => {
+  const dir = await mkdtemp(join(tmpdir(), 'xjtu-desktop-probes-'));
+  const invalid = join(dir, 'invalid.cmd');
+  await writeFile(invalid, 'exit /b 1');
+  const { child, port } = await startDesktopTestServer([
+    '--desktop', '--out', join(dir, 'out'), '--cache', join(dir, 'cache'), '--jobs', join(dir, 'jobs.json'),
+  ], [], { ...process.env, FFPROBE: invalid, FFMPEG: join(dir, 'missing-binary') });
+  try {
+    let health;
+    for (let attempt = 0; attempt < 100; attempt++) {
+      health = await (await fetch(`http://127.0.0.1:${port}/health`)).json();
+      if (![health.dependencyChecks.ffmpeg, health.dependencyChecks.ffprobe].includes('checking')) break;
+      await sleep(50);
+    }
+    assert.equal(health.desktopPid, process.pid);
+    assert.equal(health.desktopConnected, true);
+    assert.equal(health.dependencyChecks.ffmpeg, 'missing');
+    assert.equal(health.dependencyChecks.ffprobe, 'failed');
+    assert.equal(health.dependencies.ffprobe, false);
+    // Explicit IPC disconnect can leave ChildProcess without a 'close' event.
+    const exited = once(child, 'exit', { signal: AbortSignal.timeout(30_000) });
+    child.disconnect();
+    assert.deepEqual(await exited, [0, null]);
+  } finally { await stopChild(child); await rm(dir, { recursive: true, force: true }); }
+});
+
+test('shutdown cannot race an incoming job and a failed save does not lock the server', async () => {
+  const dir = await mkdtemp(join(tmpdir(), 'xjtu-desktop-shutdown-'));
+  const jobs = join(dir, 'jobs.json');
+  const { child, port } = await startDesktopTestServer(['--out', join(dir, 'out'), '--cache', join(dir, 'cache'), '--jobs', jobs]);
+  const base = `http://127.0.0.1:${port}`;
+  const shutdown = async () => (await fetch(`${base}/shutdown`, { method: 'POST' })).status;
+  // Node's 100 Continue acknowledges the headers before the body is sent.
+  const incoming = request(`${base}/v1/jobs`, { method: 'POST', headers: { Expect: '100-continue' } });
+  try {
+    const accepted = once(incoming, 'continue', { signal: AbortSignal.timeout(5000) });
+    incoming.flushHeaders();
+    await accepted;
+    assert.equal(await shutdown(), 409);
+    const reply = once(incoming, 'response');
+    incoming.end('{'); // invalid JSON, no job created
+    const [response] = await reply;
+    response.resume();
+    assert.equal(response.statusCode, 400);
+    await mkdir(`${jobs}.tmp`);
+    assert.equal(await shutdown(), 400);
+    await rmdir(`${jobs}.tmp`);
+    assert.equal(await shutdown(), 202);
+    await waitForDown(`${base}/health`);
+    assert.deepEqual(JSON.parse(await readFile(jobs, 'utf8')).jobs, []);
+  } finally {
+    incoming.once('error', () => {}).destroy(); // ignore an aborted socket only during cleanup
+    await stopChild(child);
+    await rm(dir, { recursive: true, force: true });
+  }
+});
+
+test('desktop server resumes work but drains only the active job on IPC disconnect', async (t) => {
   const dir = await mkdtemp(join(tmpdir(), 'xjtu-desktop-recovery-'));
   const out = join(dir, 'out'); const cache = join(dir, 'cache'); const jobs = join(dir, 'jobs.json');
   await mkdir(out, { recursive: true });
   const id = 'recovery-job';
-  await writeFile(jobs, JSON.stringify({ version: 1, jobs: [{
+  const first = {
     id, status: 'running', createdAt: new Date().toISOString(),
     request: {
       mode: 'activity', allPages: false, deleteVideo: false, parallel: 1,
       courseId: '32342', lessonId: '1291472', sampling: {},
       page: { kind: 'activity', courseId: '32342', lessonId: '1291472', title: '恢复测试', url: 'https://lms.xjtu.edu.cn/course/32342/learning-activity#/1291472' },
     }, logs: [], progress: { completed: 0, failed: 0 },
-  }] }, null, 2));
-  const { child, port } = await startDesktopTestServer(['--cdp-port', '19998', '--out', out, '--cache', cache, '--jobs', jobs]);
+  };
+  await writeFile(jobs, JSON.stringify({ version: 1, jobs: [first, { ...first, id: 'later', status: 'queued' }] }));
+  // The queue is committed before spawning the batch worker. Wait for the
+  // actual worker request, not a fixed number of polls while the disk is busy.
+  let contacted = false;
+  const cdp = createServer((_req, res) => { contacted = true; res.end('[]'); });
+  cdp.listen(0, '127.0.0.1');
+  await once(cdp, 'listening');
+  t.after(() => cdp.close());
+  const { child, port } = await startDesktopTestServer(['--desktop', '--cdp-port', String(cdp.address().port), '--out', out, '--cache', cache, '--jobs', jobs]);
   try {
-    let recovered;
-    for (let attempt = 0; attempt < 40; attempt++) {
-      recovered = await (await fetch(`http://127.0.0.1:${port}/v1/jobs`)).json();
-      if (recovered.jobs[0].startedAt) break;
-      await sleep(50);
-    }
+    if (!contacted) await once(cdp, 'request', { signal: AbortSignal.timeout(30_000) });
+    const recovered = await (await fetch(`http://127.0.0.1:${port}/v1/jobs`)).json();
     assert.equal(recovered.jobs[0].id, id);
     assert.ok(recovered.jobs[0].startedAt, 'recovered work must actually start, not just stay queued');
-    assert.notEqual(recovered.jobs[0].status, 'queued');
+    assert.equal(recovered.jobs[0].status, 'running');
     assert.equal(recovered.jobs[0].recoveredFrom, 'running');
     assert.ok(recovered.jobs[0].recoveredAt);
+    child.disconnect();
+    const base = `http://127.0.0.1:${port}`;
+    for (let attempt = 0; attempt < 100; attempt++) {
+      if (!(await (await fetch(`${base}/health`)).json()).desktopConnected) break;
+      await sleep(50);
+    }
+    const refused = await fetch(`${base}/v1/jobs`, { method: 'POST', body: '{}' });
+    assert.equal(refused.status, 409);
+    assert.match((await refused.json()).error, /原桌面已退出/);
+    assert.deepEqual(await once(child, 'exit', { signal: AbortSignal.timeout(60_000) }), [0, null]);
+    const stored = JSON.parse(await readFile(jobs, 'utf8')).jobs;
+    assert.equal(stored[0].status, 'failed');
+    assert.ok(stored[0].completedAt);
+    assert.equal(stored[1].status, 'queued');
+    assert.equal(stored[1].startedAt, undefined);
   } finally {
     await stopChild(child); await rm(dir, { recursive: true, force: true });
   }
@@ -300,7 +406,12 @@ test('desktop summary jobs generate evidence notes without persisting the API ke
   await writeFile(jobs, JSON.stringify({ version: 1, jobs: [{ id: 'summary-parent', status: 'completed', request: { mode: 'course', courseId: '32324', sampling: {}, page: { title: '计算神经工程' } }, progress: {}, logs: [] }] }));
   const { child, port } = await startDesktopTestServer(['--out', out, '--cache', cache, '--jobs', jobs]);
   try {
-    const response = await fetch(`http://127.0.0.1:${port}/v1/jobs/summary-parent/summaries`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ scope: 'lesson', lessonIds: ['1298000'], config: { endpoint: '', model: 'deepseek-chat', includePdf: true }, apiKey: 'do-not-persist' }) });
+    const submit = () => fetch(`http://127.0.0.1:${port}/v1/jobs/summary-parent/summaries`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ scope: 'lesson', lessonIds: ['1298000'], config: { endpoint: '', model: 'deepseek-chat', includePdf: true }, apiKey: 'do-not-persist' }) });
+    await mkdir(`${jobs}.tmp`); // Simulate an unwritable job file, not a model error.
+    assert.equal((await submit()).status, 409);
+    assert.equal((await (await fetch(`http://127.0.0.1:${port}/health`)).json()).activeJobs, 0);
+    await rmdir(`${jobs}.tmp`);
+    const response = await submit();
     assert.equal(response.status, 202);
     const { summary } = await response.json();
     let current;

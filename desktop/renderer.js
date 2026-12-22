@@ -660,7 +660,9 @@ async function saveSettings() {
   $('saveSettings').disabled = true;
   $('settingsHint').textContent = '正在保存设置…';
   try {
+    const was = settings;
     settings = await window.xjtu.writeSettings(next);
+    if (was.outputDir !== settings.outputDir || was.cacheDir !== settings.cacheDir) run(refreshServiceState);
     $('outputDir').value = settings.outputDir;
     $('cacheDir').value = settings.cacheDir;
     $('settingsHint').textContent = '设置已保存，后续任务使用这些参数；已有文件不会自动搬迁';
@@ -688,6 +690,17 @@ async function clearCredential() {
   await window.xjtu.clearCredential();
   $('credentialStudentId').value = ''; $('credentialPassword').value = ''; $('rememberCredential').checked = false;
   $('credentialHint').textContent = '已清除保存的凭据';
+}
+let serviceRefresh = 0;
+async function refreshServiceState() {
+  const generation = ++serviceRefresh;
+  const { dependencyChecks, dependencies } = await window.xjtu.health();
+  if (generation !== serviceRefresh) return;
+  const checks = dependencyChecks || Object.fromEntries(Object.entries(dependencies || {}).map(([key, ok]) => [key, ok ? 'ready' : 'missing']));
+  const labels = { checking: '检测中', missing: '未找到', timeout: '检测超时', failed: '检测失败' };
+  const issues = Object.entries(checks).filter(([, status]) => status !== 'ready');
+  $('serviceState').textContent = issues.map(([name, status]) => `${name} ${labels[status] || status}`).join('、') || '后台服务正常';
+  if (issues.some(([, status]) => status === 'checking')) setTimeout(() => { if (generation === serviceRefresh) run(refreshServiceState); }, 1000);
 }
 async function init() {
   ensureRoiEditor();
@@ -717,9 +730,7 @@ async function init() {
     $('rememberCredential').checked = Boolean(credential.hasPassword || credential.rememberPassword);
     $('credentialHint').textContent = credential.hasPassword ? '已读取本机加密凭据；密码不会显示在页面中，打开 LMS 后由主进程安全尝试自动登录。' : '已读取学号；密码未保存';
   }
-  const health = await window.xjtu.health();
-  const missing = Object.entries(health.dependencies || {}).filter(([, ok]) => !ok).map(([name]) => name);
-  $('serviceState').textContent = missing.length ? `缺少 ${missing.join(', ')}` : '后台服务正常';
+  await refreshServiceState();
   await refreshTasks(); setInterval(() => run(refreshTasks), 2500);
   setInterval(() => { if ($('view-summary')?.classList.contains('active') && summaryJobs.some((item) => ['queued', 'running'].includes(item.status))) run(refreshSummaryList); }, 3000);
   await refreshSummaryList();

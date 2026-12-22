@@ -118,8 +118,9 @@ try {
   launch.on('error', (error) => { launchError = error; });
   const health = await until(async () => {
     if (launchError) throw launchError;
-    if (launch.exitCode) throw new Error(`Portable launcher exited with code ${launch.exitCode}`);
-    return getHealth();
+    if (launch.exitCode !== null) throw new Error(`Portable launcher exited with code ${launch.exitCode}`);
+    const info = await getHealth();
+    return Object.values(info?.dependencyChecks || {}).includes('checking') ? null : info;
   }, 'the portable desktop service', 360_000);
   assert.ok(pathMatches(health.outputRoot, output), 'The backend did not use the blank profile');
   ownsBackend = true;

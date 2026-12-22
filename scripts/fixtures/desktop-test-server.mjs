@@ -6,14 +6,15 @@ const root = fileURLToPath(new URL('../../', import.meta.url));
 
 export async function stopDesktopTestServer(child) {
   if (child.exitCode !== null || child.signalCode !== null) return;
-  const closed = new Promise((resolve) => child.once('close', resolve));
+  const exited = new Promise((resolve) => child.once('exit', resolve));
   child.kill();
-  await closed;
+  await exited;
 }
 
-export async function startDesktopTestServer(args, nodeArgs = []) {
+export async function startDesktopTestServer(args, nodeArgs = [], env = process.env) {
   const child = spawn(process.execPath, [...nodeArgs, 'bin/xjtu-extension-server.mjs', '--port', '0', ...args], {
-    cwd: root, stdio: ['ignore', 'pipe', 'pipe'], windowsHide: true,
+    cwd: root, env, windowsHide: true,
+    stdio: args.includes('--desktop') ? ['ignore', 'pipe', 'pipe', 'ipc'] : ['ignore', 'pipe', 'pipe'],
   });
   const lines = createInterface({ input: child.stdout });
   let stderr = '';

@@ -82,11 +82,12 @@ try {
     const singleState = JSON.parse(await readFile(join(directory, 'out', 'batch-state.json'), 'utf8'));
     assert.ok(Object.values(singleState.lessons).some((lesson) => lesson.lessonId === '1291472'));
   } finally { await rm(directory, { recursive: true, force: true }); }
-  console.log('LMS_BROWSER_ACCEPTANCE_OK: middle-page rewind, condensed pagination, delayed DOM, stale-page rejection, one-page list, course pagination, activity URL');
 } catch (error) {
   console.error(error.stack); process.exitCode = 1;
 } finally {
-  win.destroy(); await new Promise((resolve) => server.close(resolve)); app.exit(process.exitCode || 0);
+  win.destroy(); await new Promise((resolve) => server.close(resolve));
+  if (!process.exitCode) console.log('LMS_BROWSER_ACCEPTANCE_OK: middle-page rewind, condensed pagination, delayed DOM, stale-page rejection, one-page list, course pagination, activity URL');
+  app.exit(process.exitCode || 0);
 }
 
 }).catch((error) => { console.error(error); app.exit(1); });

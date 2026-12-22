@@ -11,18 +11,20 @@ test('CDP target selection prefers XJTU player pages and redacts secret headers'
   assert.deepEqual(safeRequestHeaders({ Cookie: 'x', Authorization: 'y', Referer: 'z' }), { Referer: 'z' });
 });
 
+// Deliver fake open and network events asynchronously but before the capture
+// timer, even when a loaded runner resumes with multiple timers already due.
 test('captures MP4 requests and groups tracks without persisting secrets', async () => {
   const events = [];
   class FakeWS {
-    constructor() { this.sent = []; setTimeout(() => this.onopen?.(), 0); }
+    constructor() { this.sent = []; queueMicrotask(() => this.onopen?.()); }
     send(message) {
       this.sent.push(JSON.parse(message));
-      if (this.sent.at(-1).method === 'Network.enable') setTimeout(() => {
+      if (this.sent.at(-1).method === 'Network.enable') queueMicrotask(() => {
         this.onmessage?.({ data: JSON.stringify({ method: 'Network.requestWillBeSent', params: { request: {
           url: 'https://rms-v5.xjtu.edu.cn/media/2-21301-202609141430-202609141530.mp4?token=secret',
           headers: { Cookie: 'secret', Referer: 'https://lms.xjtu.edu.cn/' },
         } } }) });
-      }, 1);
+      });
     }
     close() { this.onclose?.(); }
   }
@@ -47,14 +49,14 @@ test('selects an explicitly requested track and auto prefers PPT then track 1', 
 
 test('maps RMS previews using original file metadata even when request order is reversed', async () => {
   class FakeWS {
-    constructor() { this.sent = []; setTimeout(() => this.onopen?.(), 0); }
+    constructor() { this.sent = []; queueMicrotask(() => this.onopen?.()); }
     send(message) {
       this.sent.push(JSON.parse(message));
-      if (this.sent.at(-1).method === 'Network.enable') setTimeout(() => {
+      if (this.sent.at(-1).method === 'Network.enable') queueMicrotask(() => {
         for (const id of ['915110', '915107']) this.onmessage?.({ data: JSON.stringify({ method: 'Network.requestWillBeSent', params: { request: {
           url: `https://rms-v5.xjtu.edu.cn/api/base/orgs/xjtu/captures/cap/videos/${id}/preview?previewToken=secret`, headers: {},
         } } }) });
-      }, 1);
+      });
     }
     close() { this.onclose?.(); }
   }
