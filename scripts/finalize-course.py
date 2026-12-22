@@ -7,7 +7,6 @@ from __future__ import annotations
 
 import argparse
 import hashlib
-import io
 import json
 import os
 import re
@@ -20,7 +19,9 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw
 from pypdf import PdfReader, PdfWriter
-from pypdf.generic import DictionaryObject, NameObject, NumberObject, DecodedStreamObject
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'src' / 'course'))
+from image_pdf import write_image_pdf
 
 sys.stdout.reconfigure(encoding='utf-8')
 
@@ -29,39 +30,6 @@ def atomic_json(path, value):
     temporary = path.with_suffix(path.suffix + '.tmp')
     temporary.write_text(json.dumps(value, ensure_ascii=False, indent=2), encoding='utf-8')
     os.replace(temporary, path)
-
-
-def write_image_pdf(images, output):
-    """Embed original JPEG streams without decoding all pages into RGB RAM."""
-    writer = PdfWriter()
-    for path in images:
-        content = path.read_bytes()
-        with Image.open(io.BytesIO(content)) as source:
-            width, height = source.size
-            source.verify()
-        page = writer.add_blank_page(width=width, height=height)
-        picture = DecodedStreamObject()
-        picture.set_data(content)
-        picture.update({NameObject('/Type'): NameObject('/XObject'), NameObject('/Subtype'): NameObject('/Image'),
-                        NameObject('/Width'): NumberObject(width), NameObject('/Height'): NumberObject(height),
-                        NameObject('/ColorSpace'): NameObject('/DeviceRGB'), NameObject('/BitsPerComponent'): NumberObject(8),
-                        NameObject('/Filter'): NameObject('/DCTDecode')})
-        page[NameObject('/Resources')] = DictionaryObject({NameObject('/XObject'): DictionaryObject({NameObject('/Image'): writer._add_object(picture)})})
-        stream = DecodedStreamObject()
-        stream.set_data(f'q {width} 0 0 {height} 0 0 cm /Image Do Q'.encode('ascii'))
-        page[NameObject('/Contents')] = writer._add_object(stream)
-    if not images:
-        raise RuntimeError('no candidate pages to export')
-    temporary = output.with_suffix('.pdf.tmp')
-    try:
-        with temporary.open('wb') as target:
-            writer.write(target)
-        if len(PdfReader(temporary).pages) != len(images):
-            raise RuntimeError('written PDF page count does not match the candidates')
-        os.replace(temporary, output)
-    finally:
-        writer.close()
-        temporary.unlink(missing_ok=True)
 
 
 def extract_and_verify(video, manifest, directory, hwaccel=None):

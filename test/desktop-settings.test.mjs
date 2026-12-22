@@ -35,7 +35,7 @@ function mainHarness() {
     fetch: async (url) => {
       if (url.endsWith('/health')) {
         if (state.root === null) throw new Error('ECONNREFUSED');
-        return response({ service: 'xjtu-extension-server', cdpPort: state.badPort ? 1 : 9344, outputRoot: state.root, ...(state.legacy ? {} : { cacheRoot: state.cache, serviceRevision: '2026-12-18-r13', runtimeLayout: state.runtimeLayout || 'portable-v1' }) });
+        return response({ service: 'xjtu-extension-server', cdpPort: state.badPort ? 1 : 9344, outputRoot: state.root, ...(state.legacy ? {} : { cacheRoot: state.cache, serviceRevision: '2026-12-22-r14', runtimeLayout: state.runtimeLayout || 'portable-v1' }) });
       }
       if (url.endsWith('/v1/jobs')) return response({ jobs: state.jobs });
       if (url.endsWith('/shutdown')) { state.shutdowns++; state.root = null; return response({}); }
@@ -260,4 +260,15 @@ test('desktop replaces an idle backend that drives a different debugging port', 
   await harness.start();
   assert.equal(harness.state.shutdowns, 1);
   assert.equal(harness.state.badPort, false);
+});
+
+test('stable processing is opt-in and survives desktop settings reload', async () => {
+  const harness = mainHarness();
+  assert.equal((await harness.handlers.get('settings-read')()).strategy, 'legacy');
+  for (const strategy of ['smart', 'full', 'legacy']) {
+    assert.ok(html.includes(`option value="${strategy}"`));
+    await harness.write({ strategy });
+    assert.equal((await harness.handlers.get('settings-read')()).strategy, strategy);
+  }
+  await assert.rejects(harness.write({ strategy: 'other' }), /无效的画面处理策略/);
 });

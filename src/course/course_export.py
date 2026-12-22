@@ -11,6 +11,12 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw
 
+if __package__:
+    from .image_pdf import write_image_pdf
+else:
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from image_pdf import write_image_pdf
+
 try:
     sys.stdout.reconfigure(encoding="utf-8")
 except Exception:
@@ -24,7 +30,7 @@ def safe_name(value: str, fallback: str) -> str:
 
 def export(slides_file: Path, out: Path, layout: str = "original", image_zip: bool = False) -> dict:
     payload = json.loads(slides_file.read_text(encoding="utf-8"))
-    slides = payload.get("slides", payload if isinstance(payload, list) else [])
+    slides = payload if isinstance(payload, list) else payload.get("slides", [])
     out.mkdir(parents=True, exist_ok=True)
     chapters: dict[str, list] = {}
     for slide in slides:
@@ -49,7 +55,7 @@ def export(slides_file: Path, out: Path, layout: str = "original", image_zip: bo
             for version_index, version in enumerate(versions, 1):
                 source = Path(version.get("image", ""))
                 if not source.is_file():
-                    continue
+                    raise FileNotFoundError(f"missing slide image: {source}")
                 name = f"{slide_index:03d}-v{version_index}.jpg"
                 target = chapter_dir / name
                 if layout == "a4":
@@ -64,11 +70,13 @@ def export(slides_file: Path, out: Path, layout: str = "original", image_zip: bo
                               "image": name, "firstSeen": version.get("firstSeen"),
                               "occurrences": version.get("occurrences", []),
                               "ocrText": version.get("ocrText", "")})
+                if version.get("alternatives"):
+                    pages[-1]["alternatives"] = version["alternatives"]
                 if len(preview_items) < max_preview_items:
                     preview_items.append((target, f"{chapter} · {slide.get('slideId')}"))
-        images = [Image.open(chapter_dir / p["image"]).convert("RGB") for p in pages]
+        images = [chapter_dir / p["image"] for p in pages]
         if images:
-            images[0].save(chapter_dir / "slides.pdf", save_all=True, append_images=images[1:])
+            write_image_pdf(images, chapter_dir / "slides.pdf")
             all_pdf_images.extend(images)
         lines = [f"# {chapter}", "", "| 页面 | 版本 | 首次出现 | 出现次数 |", "|---|---|---:|---:|"]
         for p in pages:
@@ -79,9 +87,16 @@ def export(slides_file: Path, out: Path, layout: str = "original", image_zip: bo
         chapter_rows.append({"chapter": chapter, "directory": chapter_dir.name, "pages": pages})
 
     if all_pdf_images:
-        all_pdf_images[0].save(out / "course.pdf", save_all=True, append_images=all_pdf_images[1:])
-        for image in all_pdf_images:
-            image.close()
+        if len(chapter_rows) == 1:
+            # The chapter file was already checked, including its page count.
+            temporary = out / ".course.pdf.tmp"
+            try:
+                shutil.copyfile(out / chapter_rows[0]["directory"] / "slides.pdf", temporary)
+                temporary.replace(out / "course.pdf")
+            finally:
+                temporary.unlink(missing_ok=True)
+        else:
+            write_image_pdf(all_pdf_images, out / "course.pdf")
 
     # A compact contact sheet makes manual QA possible without opening every file.
     if preview_items:
@@ -117,7 +132,7 @@ def export(slides_file: Path, out: Path, layout: str = "original", image_zip: bo
                     archive.write(out / row["directory"] / page["image"], f"{number:04d}-{row['directory']}-{page['image']}")
         temporary.replace(target)
 
-    result = {"source": payload.get("source"), "layout": layout, "chapters": chapter_rows}
+    result = {"source": payload.get("source") if isinstance(payload, dict) else None, "layout": layout, "chapters": chapter_rows}
     (out / "course.json").write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
     return result
 

@@ -380,3 +380,29 @@ test('desktop server exports completed lessons into a local Siyuan hand-off pack
     await stopChild(child); await rm(dir, { recursive: true, force: true });
   }
 });
+
+test('progress and course merge do not mix classic and stable sampling outputs', async () => {
+  const dir = await mkdtemp(join(tmpdir(), 'xjtu-variant-'));
+  const out = join(dir, 'out'); const jobs = join(dir, 'jobs.json');
+  const modes = ['legacy', 'smart', 'full'];
+  await mkdir(out);
+  const rows = Object.fromEntries(modes.map((mode) => [`123/1/${mode}`, { courseId: '123', lessonId: '1',
+    pageMode: mode, title: mode, status: 'completed', out: join(out, mode, '1') }]));
+  rows['123/2'] = { courseId: '123', lessonId: '2', title: 'old', status: 'completed', out: join(out, 'legacy', '2') };
+  await writeFile(join(out, 'batch-state.json'), JSON.stringify({ courses: { 123: { lessons: [{ lessonId: '1' }, { lessonId: '2' }] } }, lessons: rows }));
+  await writeFile(jobs, JSON.stringify({ version: 1, jobs: modes.map((strategy) => ({ id: strategy, status: 'completed',
+    request: { mode: 'course', courseId: '123', strategy }, progress: {}, logs: [] })) }));
+  const { child, port } = await startDesktopTestServer(['--out', out, '--cache', join(dir, 'cache'), '--jobs', jobs]);
+  try {
+    const base = `http://127.0.0.1:${port}/v1/jobs`;
+    for (const strategy of modes) {
+      const job = await (await fetch(`${base}/${strategy}`)).json();
+      assert.deepEqual(job.lessons.map((l) => l.title), strategy === 'legacy' ? ['legacy', 'old'] : [strategy]);
+      if (strategy !== 'legacy') {
+        const response = await fetch(`${base}/${strategy}/merge`, { method: 'POST' });
+        assert.equal(response.status, 409);
+        assert.match((await response.json()).error, /整课尚未完成/);
+      }
+    }
+  } finally { await stopChild(child); await rm(dir, { recursive: true, force: true }); }
+});

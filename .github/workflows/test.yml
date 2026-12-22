@@ -90,5 +90,11 @@ jobs:
         if: runner.os == 'Windows'
         run: npm test -- --test-reporter=tap
 
-      - name: Run Python PDF tests
-        run: python -m unittest discover -s test -p test_course_pdf.py
+      - name: Run Python PDF and slide selection tests
+        run: python -m unittest discover -s test -p "test_*.py"
+
+      - name: Check progressive slides against an encoded MP4 and actual PDF
+        if: matrix.node == 24
+        run: |
+          python scripts/benchmark-slides.py --mode smart --check
+          python scripts/benchmark-slides.py --mode full --check

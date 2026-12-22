@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
+import zipfile
 
 from PIL import Image
 from pypdf import PdfReader
@@ -19,10 +20,41 @@ def module(name, path):
 
 
 finalize = module('finalize_course', ROOT / 'scripts/finalize-course.py')
+exporter = module('course_export', ROOT / 'src/course/course_export.py')
 merger = module('merge_course', ROOT / 'src/course/merge_course.py')
 
 
 class CoursePDFTests(unittest.TestCase):
+    def test_export_embeds_jpegs_and_converts_other_inputs(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            inputs = [root / name for name in ('first.jpg', 'second.png', 'last.jpg')]
+            slides = []
+            for index, image in enumerate(inputs):
+                Image.new('RGB' if index == 0 else 'L', (200 + index, 150), 'white').save(image)
+                slides.append({'chapter': 'first' if index < 2 else 'second',
+                               'versions': [{'image': str(image), 'firstSeen': index}]})
+            source = root / 'slides.json'
+            source.write_text(json.dumps({'slides': slides}))
+            output = root / 'export'
+            exporter.export(source, output, image_zip=True)
+            pdf = output / 'course.pdf'
+            pages = PdfReader(pdf).pages
+            self.assertEqual([p.images[0].image.size for p in pages], [(200, 150), (201, 150), (202, 150)])
+            self.assertEqual(pages[0]['/Resources']['/XObject']['/Image'].get_data(), inputs[0].read_bytes())
+            with zipfile.ZipFile(output / 'images.zip') as archive:
+                self.assertEqual(len(archive.namelist()), 3)
+            exporter.export(source, root / 'a4', layout='a4')
+            self.assertEqual(PdfReader(root / 'a4/course.pdf').pages[1].images[0].image.size, (1240, 1754))
+            good_bytes = pdf.read_bytes()
+            inputs[-1].write_bytes(b'invalid image')
+            with self.assertRaises(OSError):
+                finalize.write_image_pdf(inputs, pdf)
+            inputs[-1].unlink()
+            with self.assertRaisesRegex(FileNotFoundError, 'missing slide image'):
+                exporter.export(source, output)
+            self.assertEqual(pdf.read_bytes(), good_bytes)
+
     def test_export_and_merge_preserve_order_and_reject_missing_pages(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)

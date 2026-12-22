@@ -8,6 +8,19 @@
 
 GitHub Actions 的 `Verify portable release` 会匿名下载正式发布里的 EXE 和语音组件 ZIP、核对 SHA-256，并在空白 Windows 配置中验证启动、在线安装和转录。可用 Windows x64 和 Node.js 24 在克隆目录里运行 `node scripts/verify-portable-release.mjs` 重跑该检查。运行前请先退出桌面应用。
 
+## 动画 PPT 漏页、重复页怎么办？
+
+从 **0.6.10** 起，可在 **设置 → 画面处理策略** 中选择下列实验选项，保存设置后再启动新任务。默认仍是**传统采样**。如果看不到选项，请核对版本；旧版 0.6.9 不包含此功能。可使用本仓库源码，或在 [Releases 列表](https://github.com/xunju/xjtu-course/releases) 查看对应版本的便携包。
+
+| 课件特点 | 建议策略 | 导出效果 |
+|---|---|---|
+| 点击一次多一行文字或一张图 | **智能精简** `smart` | 尽量只保留信息完整的一页，保留数字、符号和图片替换等关键变化 |
+| 逐步推导、例题先问后答、需要对照中间过程 | **保留各稳定步骤** `full` | 分别保留各稳定画面，过滤部分转场和重复画面，不是逐帧截图 |
+
+想找回智能精简合并的中间图？打开课次的 **页面校对**，在“渐进动画”旁点 **恢复**，然后重新导出。只要课次输出目录及其中的 `scan/` 还在，不需要原视频；回看或补截未采到的画面仍需视频缓存。
+
+建议先用一节课试跑。两段公开讲座的前段测试中，智能精简全流程用时中位数分别增加约 24% 和 10%。极短画面、复杂动画、移动镜头仍可能漏选或多选。详见 [逐页对照、耗时与复测方法](docs/SLIDE-QUALITY.zh.md)。
+
 ## 思源课堂笔记 Skill 联动
 
 桌面端可在课程任务中勾选“任务结束后自动导出思源课堂笔记素材”，也可在已完成任务里按课次或批量手动导出。素材包保存在设置的本地输出目录下 `siyuan-class-notes/`，包括课件图片、现有笔记、已有机器逐字稿、（如可用）压缩后的音频，以及可直接查看的离线学习页。导出完成后可打开预览、定位文件夹，或复制交接指令并粘贴给已安装 [siyuan-class-notes Skill](https://github.com/xaio586/siyuan-class-notes) 的 AI 助手，继续核对课件、逐字稿和公式。
@@ -31,15 +44,17 @@ $env:PYTHON = (Resolve-Path .ocr-venv\Scripts\python.exe).Path
 npm.cmd ci
 npm.cmd run check
 npm.cmd test
-& $env:PYTHON -m unittest discover -s test -p test_course_pdf.py
+& $env:PYTHON -m unittest discover -s test -p "test_*.py"
 npm.cmd run desktop
 ```
 
 在 Ubuntu 中，将创建环境的命令改为 `python3.12 -m venv .ocr-venv`，运行 `export PYTHON="$PWD/.ocr-venv/bin/python"`，把 `& $env:PYTHON` 换成 `"$PYTHON"`，把 `npm.cmd` 换成 `npm`。Ubuntu 可运行下列本地视频命令或相同的测试，不需要启动 Electron 桌面客户端。
 
 ```sh
-node bin/course-ppt.mjs /path/to/allowed-recording.mp4 --out /path/to/output --ocr
+node bin/course-ppt.mjs /path/to/allowed-recording.mp4 --out /path/to/output --page-mode smart --ocr
 ```
+
+`--page-mode` 可选 `smart`、`full` 或 `legacy`（省略时为 `legacy`）。切换策略时，请使用不同的空输出目录。
 
 本地视频可直接生成课次 PDF 和证据笔记。采集 LMS 录播需要能访问西交大 LMS 的本人账号和对应课程权限。课程笔记可以离线生成，也可配置 OpenAI 兼容的文本服务。讲解转录依赖已安装的本地 ASR 组件或用户配置的兼容服务。见 [Windows 桌面使用说明](docs/DESKTOP-APP.zh.md) 和 [ASR 配置说明](docs/ASR-COMPONENT.zh.md)。
 

@@ -59,6 +59,8 @@ test('review export follows manifest order across interleaved chapters and write
   const result = run(process.execPath, ['bin/course-review-export.mjs', join(out, 'review-manifest.json'), '--out', join(out, 'review-export'), '--layout', 'a4']);
   assert.equal(result.code, 0, result.stderr);
   assert.deepEqual(await exportedTexts(join(out, 'review-export')), ['b1', 'a1', 'manual', 'b2']);
+  const course = JSON.parse(await readFile(join(out, 'review-export', 'course.json'), 'utf8'));
+  assert.deepEqual(course.chapters.flatMap((c) => c.pages.map((p) => p.firstSeen)), [30, 10, 5, 40]);
   const meta = JSON.parse(await readFile(join(out, 'review-export', 'review-export.json'), 'utf8'));
   assert.equal(meta.revision, manifest.revision);
   assert.equal(meta.pages, 4);
@@ -211,4 +213,19 @@ test('desktop service cancels and retries a running summary; review helpers are 
   const manual = added.body.manifest.pages.find((page) => page.added);
   assert.equal(manual.chapter, 'B', 'a frame after the last page joins the last chapter');
   assert.equal(added.body.manifest.pages.at(-1).id, manual.id);
+});
+
+test('large OCR text does not block review export on an unread child pipe', { skip: !hasPython && 'python/Pillow unavailable' }, async (t) => {
+  const dir = await mkdtemp(join(tmpdir(), 'review-ocr-'));
+  t.after(() => rm(dir, { recursive: true, force: true }));
+  const out = await lesson(dir, 'test', [['A', 'one']]);
+  const manifest = createReviewManifest(JSON.parse(await readFile(join(out, 'course.json'), 'utf8')));
+  const text = '逐步增加的动画'.repeat(100_000);
+  manifest.pages[0].ocrText = text;
+  const file = join(out, 'review-manifest.json');
+  await saveReviewManifest(file, manifest);
+  const result = spawnSync(process.execPath, ['bin/course-review-export.mjs', file], { cwd: root, encoding: 'utf8', timeout: 30_000 });
+  assert.equal(result.status, 0, result.error?.message || result.stderr);
+  const saved = await exportedTexts(join(out, 'review-export'));
+  assert.equal(saved[0].length, text.length);
 });

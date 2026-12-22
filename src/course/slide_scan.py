@@ -2,8 +2,8 @@
 
 The XJTU recording has a changing timestamp watermark and a bottom watermark.
 The default crop excludes both before measuring visual change, so those overlays
-do not create fake slide versions. This script only extracts evidence; OCR and
-logical/version clustering happen in the Node layer.
+do not create fake slide versions. In smart/full mode the visual selector runs
+before OCR. Legacy version clustering remains in the Node layer.
 """
 
 from __future__ import annotations
@@ -14,6 +14,7 @@ import json
 import os
 import shutil
 import subprocess
+import sys
 import tempfile
 from pathlib import Path
 
@@ -53,7 +54,7 @@ def parse_roi(value: str | None, width: int, height: int) -> tuple[np.ndarray, i
 
 def scan(video: Path, out: Path, interval: float, threshold: float, crop_arg: str | None,
          keep_every: bool = False, sequential: bool = False, roi_arg: str | None = None,
-         times_file: str | None = None) -> dict:
+         times_file: str | None = None, page_mode: str = "legacy") -> dict:
     threads = os.environ.get("XJTU_WORKER_THREADS", "")
     # Some Windows OpenCV wheels expose no setNumThreads symbol.  The
     # bundled runtime must still be able to scan; thread limiting is only a
@@ -71,6 +72,10 @@ def scan(video: Path, out: Path, interval: float, threshold: float, crop_arg: st
     width = int(cap.get(cv2.CAP_PROP_FRAME_WIDTH) or 0)
     height = int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT) or 0)
     duration = count / fps if fps > 0 else 0
+    auto_region = page_mode != "legacy" and not crop_arg and not times_file and not keep_every
+    if auto_region:
+        # Scale the watermark margins, not the absolute right/bottom edges.
+        crop_arg = f"{round(width*50/1280)},{round(height*40/720)},{round(width*1180/1280)},{round(height*640/720)}"
     x, y, w, h = parse_crop(crop_arg, width, height)
     perspective = parse_roi(roi_arg, width, height)
     out.mkdir(parents=True, exist_ok=True)
@@ -78,33 +83,42 @@ def scan(video: Path, out: Path, interval: float, threshold: float, crop_arg: st
     prev = None
     index = 0
 
+    def save(frame, t, diff, view):
+        nonlocal index
+        image = out / f"frame-{index:06d}.jpg"
+        # Only detection is cropped. A supplied screen ROI is exported rectified.
+        export = cv2.warpPerspective(frame, perspective[0], (perspective[1], perspective[2])) if perspective else frame
+        ok, encoded = cv2.imencode(".jpg", export, [cv2.IMWRITE_JPEG_QUALITY, 92])
+        if not ok:
+            raise RuntimeError(f"failed to encode candidate frame at {t:.3f}s")
+        # pathlib supports Chinese Windows paths even when cv2.imwrite does not.
+        image.write_bytes(encoded.tobytes())
+        index += 1
+        item = {"time": round(t, 3), "image": image.name, "change": round(diff, 6),
+                "width": int(export.shape[1]), "height": int(export.shape[0])}
+        if view.ndim == 2:
+            item["sample"] = base64.b64encode(view.tobytes()).decode("ascii")
+        else:
+            item["stable"] = True
+        return item
+
+    stable = None
+    inset = None
+
     def consume(frame, t):
-        nonlocal prev, index
+        nonlocal prev
         roi = frame[y:y + h, x:x + w]
+        if stable is not None:
+            if perspective:
+                roi = cv2.warpPerspective(frame, perspective[0], (perspective[1], perspective[2]))
+            elif inset is not None:
+                roi = mask_inset(frame, roi, (x, y), inset)
+            stable.feed(frame, roi, t)
+            return
         small = cv2.resize(cv2.cvtColor(roi, cv2.COLOR_BGR2GRAY), (160, 90), interpolation=cv2.INTER_AREA)
         diff = 0.0 if prev is None else float(np.mean(cv2.absdiff(small, prev))) / 255.0
-        is_candidate = prev is None or keep_every or diff >= threshold
-        if is_candidate:
-            image = out / f"frame-{index:06d}.jpg"
-            # cv2.imwrite() can silently fail on Windows paths containing
-            # Chinese characters. Encode first, then write bytes through
-            # pathlib-compatible file I/O.
-            # Cropping is only for detecting changes. Export the entire frame:
-            # a watermark exclusion region may also contain slide text.
-            export = cv2.warpPerspective(frame, perspective[0], (perspective[1], perspective[2])) if perspective else frame
-            ok, encoded = cv2.imencode(".jpg", export, [cv2.IMWRITE_JPEG_QUALITY, 92])
-            if not ok:
-                raise RuntimeError(f"failed to encode candidate frame at {t:.3f}s")
-            image.write_bytes(encoded.tobytes())
-            candidates.append({
-                "time": round(t, 3),
-                "image": image.name,
-                "change": round(diff, 6),
-                "sample": base64.b64encode(small.tobytes()).decode("ascii"),
-                "width": int(export.shape[1]),
-                "height": int(export.shape[0]),
-            })
-            index += 1
+        if prev is None or keep_every or diff >= threshold:
+            candidates.append(save(frame, t, diff, small))
         prev = small
 
     storyboard_times: list[float] = []
@@ -126,12 +140,31 @@ def scan(video: Path, out: Path, interval: float, threshold: float, crop_arg: st
         sampler = "storyboard"
     else:
         sampler = None
+        if not keep_every and page_mode != "legacy":
+            if __package__:
+                from .slide_stability import StableSlides
+            else:
+                # Embedded Python uses an isolated ._pth without the script directory.
+                sys.path.insert(0, str(Path(__file__).resolve().parent))
+                from slide_stability import StableSlides
+            stable = StableSlides(save, threshold, page_mode)
 
     ffmpeg = os.environ.get("FFMPEG") or shutil.which("ffmpeg")
     used_ffmpeg = False
     if storyboard_times:
         pass
     elif ffmpeg:
+        if stable is not None and auto_region and not perspective:
+            if __package__:
+                from .slide_inset import detect_inset, mask_inset
+            else:
+                from slide_inset import detect_inset, mask_inset
+            try:
+                inset = detect_inset(cap)
+            except cv2.error:
+                # Optional preflight: some FFmpeg-readable inputs cannot be
+                # sought by OpenCV. Keep the unmasked detection area instead.
+                inset = None
         # Let FFmpeg perform the expensive video decode and emit only the
         # requested sample rate. This is substantially faster than asking
         # OpenCV/Python to decode every frame of a one-hour recording.
@@ -208,6 +241,8 @@ def scan(video: Path, out: Path, interval: float, threshold: float, crop_arg: st
             consume(frame, t)
             t += interval
     cap.release()
+    if stable is not None:
+        candidates = stable.finish()
     if not candidates:
         raise RuntimeError("video produced no candidate frames")
     manifest = {
@@ -217,9 +252,11 @@ def scan(video: Path, out: Path, interval: float, threshold: float, crop_arg: st
         "sourceSize": [width, height],
         "crop": [x, y, w, h],
         "exportCrop": [0, 0, width, height],
+        "detectionInsetXYXY": inset,
         "perspective": {"points": [float(v) for v in roi_arg.split(",")], "outputSize": [perspective[1], perspective[2]]} if perspective else None,
         "interval": interval,
         "threshold": threshold,
+        "pageMode": page_mode if stable else "legacy",
         "sampler": sampler or ("ffmpeg" if used_ffmpeg else "opencv"),
         "candidates": candidates,
     }
@@ -235,13 +272,14 @@ def main() -> None:
     parser.add_argument("--threshold", type=float, default=0.03)
     parser.add_argument("--crop", default=None, help="x,y,w,h")
     parser.add_argument("--roi", default=None, help="x1,y1,x2,y2,x3,y3,x4,y4 normalized clockwise points")
+    parser.add_argument("--page-mode", choices=("smart", "full", "legacy"), default="legacy")
     parser.add_argument("--keep-every", action="store_true")
     parser.add_argument("--sequential", action="store_true", help="decode once in order; avoids random seeks for very small intervals")
     parser.add_argument("--times-file", default=None, help="JSON array of exact timestamps selected by storyboard")
     args = parser.parse_args()
     if args.interval <= 0 or args.threshold < 0:
         parser.error("interval must be > 0 and threshold must be >= 0")
-    print(json.dumps(scan(args.video, args.out, args.interval, args.threshold, args.crop, args.keep_every, args.sequential, args.roi, args.times_file),
+    print(json.dumps(scan(args.video, args.out, args.interval, args.threshold, args.crop, args.keep_every, args.sequential, args.roi, args.times_file, args.page_mode),
                      ensure_ascii=False))
 
 

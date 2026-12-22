@@ -72,3 +72,18 @@ test('does not merge unrelated pages whose OCR title is only one character', () 
   ], { slideVisual: 0.8, slideText: 0.65 });
   assert.equal(slides.length, 2);
 });
+
+test('stable candidates bypass global similarity, even with missing OCR', () => {
+  const a = { time: 2, image: 'a.jpg', stable: true, revisits: [8], ocrSkipped: true,
+    alternatives: [{ image: 'scan/frame-000000.jpg', firstSeen: 1, occurrences: [1] }] };
+  const b = { time: 3, image: 'b.jpg', stable: true, ocrError: 'unsupported' };
+  const slides = clusterSlideVersions([b, a], { versionVisual: 0, versionText: 0, slideVisual: 0, slideText: 0 });
+  assert.equal(slides.length, 2);
+  const versions = JSON.parse(serializeSlideClusters(slides)).slides.flatMap((s) => s.versions);
+  assert.deepEqual(versions.map((v) => v.image), ['a.jpg', 'b.jpg']);
+  assert.deepEqual(versions[0].occurrences, [2, 8]);
+  assert.equal(versions[0].lastSeen, 8);
+  assert.deepEqual(versions[0].alternatives, a.alternatives);
+  assert.equal(versions[0].ocrSkipped, true);
+  assert.equal(versions[1].ocrError, 'unsupported');
+});

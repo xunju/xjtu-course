@@ -38,7 +38,14 @@ for (const [order, page] of pages.entries()) {
     section = { chapter, label: seen > 1 ? `${chapter}（续${seen - 1}）` : chapter, slides: [] };
     sections.push(section);
   }
-  section.slides.push({ slideId: page.slideId || page.id, firstSeen: order, versions: [{ versionId: page.versionId || page.id, image, firstSeen: order, occurrences: [order], ocrText: page.ocrText || '', sourceTime: page.firstSeen ?? null }] });
+  // Only the outer sort key is positional. Preserve the original capture
+  // time and revisits, including restored animation steps, in course.json.
+  const firstSeen = page.firstSeen ?? null;
+  section.slides.push({ slideId: page.slideId || page.id, firstSeen: order, versions: [{
+    versionId: page.versionId || page.id, image, firstSeen,
+    occurrences: page.occurrences?.length ? page.occurrences : (firstSeen == null ? [] : [firstSeen]),
+    ocrText: page.ocrText || '',
+  }] });
 }
 await mkdir(out, { recursive: true });
 const temporarySlides = resolve(out, '.review-slides.json');
@@ -46,7 +53,8 @@ await writeFile(temporarySlides, JSON.stringify({ source: manifest.source, slide
 const rootDir = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const python = process.env.PYTHON || 'python';
 await new Promise((resolveRun, rejectRun) => {
-  const child = spawn(python, [resolve(rootDir, 'src/course/course_export.py'), temporarySlides, '--out', out, '--layout', layout, '--zip'], { cwd: rootDir, windowsHide: true, stdio: ['ignore', 'pipe', 'pipe'] });
+  // Python prints the entire course JSON. An unread pipe blocks large OCR exports.
+  const child = spawn(python, [resolve(rootDir, 'src/course/course_export.py'), temporarySlides, '--out', out, '--layout', layout, '--zip'], { cwd: rootDir, windowsHide: true, stdio: ['ignore', 'ignore', 'pipe'] });
   let stderr = ''; child.stderr.on('data', (chunk) => { stderr += String(chunk); });
   child.on('error', rejectRun); child.on('close', (code) => code === 0 ? resolveRun() : rejectRun(new Error(`course review export failed (${code}): ${stderr.slice(-1200)}`)));
 });

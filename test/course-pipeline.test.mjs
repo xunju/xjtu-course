@@ -58,10 +58,17 @@ for number in (1, 2):
 video.release()`, video]);
   const storyboardTimes = join(dir, 'storyboard-times.json');
   await writeFile(storyboardTimes, '[0.2, 1.2]', 'utf8');
-  await run(python, ['-s', 'src/course/slide_scan.py', video, '--out', join(dir, 'storyboard-scan'), '--times-file', storyboardTimes]);
+  await run(python, ['-s', 'src/course/slide_scan.py', video, '--out', join(dir, 'storyboard-scan'), '--times-file', storyboardTimes, '--page-mode', 'smart']);
   const storyboardScan = JSON.parse(await readFile(join(dir, 'storyboard-scan', 'manifest.json'), 'utf8'));
   assert.equal(storyboardScan.sampler, 'storyboard');
   assert.deepEqual(storyboardScan.candidates.map((candidate) => candidate.time), [0.2, 1.2]);
+  // The embedded Windows Python uses a ._pth file and does not add the
+  // script directory to sys.path automatically. Exercise the sibling import.
+  const stableDir = join(dir, 'stable-scan');
+  await run(python, ['-s', 'src/course/slide_scan.py', video, '--out', stableDir, '--page-mode', 'smart', '--sequential']);
+  const stable = JSON.parse(await readFile(join(stableDir, 'manifest.json'), 'utf8'));
+  assert.equal(stable.pageMode, 'smart');
+  assert.ok(stable.candidates.length >= 2 && stable.candidates.every((page) => page.stable && !page.sample));
   const stages = [];
   const parser = pipelineStageParser((stage, status) => stages.push([stage, status]));
   await run(node, ['bin/course-ppt.mjs', video, '--out', out, '--interval', '0.3', '--ocr'], parser.push);
@@ -74,6 +81,12 @@ video.release()`, video]);
   const audit = JSON.parse(await run(node, ['bin/course-audit.mjs', out]));
   assert.equal(audit.ok, true);
   assert.ok(audit.versions >= 2);
+  // The automatic cache cleanup must not run if a retained build is gone.
+  const courseFile = join(out, 'course.json');
+  const course = JSON.parse(await readFile(courseFile, 'utf8'));
+  course.chapters[0].pages[0].alternatives = [{ image: 'scan/frame-999999.jpg', firstSeen: 0 }];
+  await writeFile(courseFile, JSON.stringify(course));
+  await assert.rejects(run(node, ['bin/course-audit.mjs', out]), /missing or invalid build evidence/);
   assert.equal((await readFile(join(out, 'course.pdf'))).subarray(0, 4).toString(), '%PDF');
 }
 

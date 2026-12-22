@@ -44,7 +44,7 @@ const runtimeLayout = 'portable-v1';
 // Bump this when the detached backend protocol or bundled runtime changes.
 // The desktop client uses it to avoid silently reusing an older server that
 // happens to share the same port and output directory.
-const serviceRevision = '2026-12-18-r13';
+const serviceRevision = '2026-12-22-r14';
 function dependency(name, args) {
   const probeArgs = args ?? (/(?:ffmpeg|ffprobe)(?:\.exe)?$/i.test(name) ? ['-version'] : ['--version']);
   const result = spawnSync(name, probeArgs, { stdio: 'ignore', windowsHide: true });
@@ -179,13 +179,19 @@ function normalizeJobLessons(job) {
   }
   return job;
 }
+function matchesVariant(job, lesson) {
+  const strategy = job.request?.strategy;
+  const pageMode = ['smart', 'full'].includes(strategy) ? strategy : 'legacy';
+  return (lesson.pageMode ?? 'legacy') === pageMode
+    && Object.entries(job.request?.sampling || {}).every(([name, value]) => Number(lesson.sampling?.[name]) === Number(value));
+}
 async function withLessonState(job, force = false) {
   if (!force && !['queued', 'running'].includes(job.status) && job.lessons) return normalizeJobLessons(job);
   try {
     const state = JSON.parse(await readFile(resolve(job.outputRoot || outRoot, 'batch-state.json'), 'utf8'));
     const selected = new Map();
     for (const [key, lesson] of Object.entries(state.lessons ?? {})) {
-      if (String(lesson.courseId) !== String(job.request?.courseId) || (job.request?.lessonId && String(lesson.lessonId) !== String(job.request.lessonId)) || !Object.entries(job.request?.sampling || {}).every(([name, value]) => Number(lesson.sampling?.[name]) === Number(value))) continue;
+      if (String(lesson.courseId) !== String(job.request?.courseId) || (job.request?.lessonId && String(lesson.lessonId) !== String(job.request.lessonId)) || !matchesVariant(job, lesson)) continue;
       const id = String(lesson.lessonId);
       const previous = selected.get(id);
       const priority = key.split('/').length > 2 ? 1 : 0;
@@ -217,7 +223,7 @@ function stateLessonEntry(state, job, lessonId) {
   const selected = [];
   for (const [key, lesson] of Object.entries(state.lessons || {})) {
     if (String(lesson.courseId) !== String(job.request?.courseId) || String(lesson.lessonId) !== String(lessonId)) continue;
-    if (!Object.entries(job.request?.sampling || {}).every(([name, value]) => Number(lesson.sampling?.[name]) === Number(value))) continue;
+    if (!matchesVariant(job, lesson)) continue;
     selected.push({ key, lesson, priority: key.split('/').length > 2 ? 1 : 0, changed: Date.parse(lesson.lastStartedAt || lesson.completedAt || lesson.createdAt || '') || 0 });
   }
   selected.sort((a, b) => b.priority - a.priority || b.changed - a.changed);
@@ -251,10 +257,9 @@ async function mergeCourseJob(job) {
   const state = JSON.parse(await readFile(statePath, 'utf8'));
   const cid = String(job.request?.courseId || '');
   const roster = state.courses?.[cid]?.lessons;
-  const keyFor = (lessonId) => {
-    const entry = stateLessonEntry(state, job, lessonId);
-    return entry?.key || `${cid}/${lessonId}`;
-  };
+  // Missing strategy/sampling variants must stay missing, never fall back
+  // to an unrelated legacy export of the same lesson.
+  const keyFor = (lessonId) => stateLessonEntry(state, job, lessonId)?.key;
   const selected = mergeableCourseLessons(roster, state.lessons || {}, keyFor, { allowSkipped: true });
   const outputs = selected.completed.map((lesson) => resolve(lesson.out));
   const courseRoot = dirname(outputs[0]);
@@ -518,7 +523,7 @@ function normalizeVideoTrack(value) {
 }
 function normalizeProcessingStrategy(value) {
   const strategy = String(value ?? 'legacy').toLowerCase();
-  if (!['legacy', 'storyboard'].includes(strategy)) throw new Error('处理策略必须选择传统采样或 storyboard 分镜');
+  if (!['legacy', 'storyboard', 'smart', 'full'].includes(strategy)) throw new Error('无效的画面处理策略');
   return strategy;
 }
 function normalizeRoi(value) {

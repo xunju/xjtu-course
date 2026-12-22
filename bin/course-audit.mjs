@@ -21,6 +21,13 @@ for (const chapter of course?.chapters ?? []) {
     versions += 1;
     const image = resolve(root, chapter.directory, page.image ?? '');
     if (!page.versionId || !existsSync(image)) failures.push(`missing image for ${page.versionId ?? 'unknown version'}`);
+    // A successful audit may trigger video deletion. Require the restorable
+    // evidence as well as the images selected for the default PDF.
+    for (const alt of page.alternatives ?? []) {
+      if (!/^scan\/frame-\d{6,}\.jpg$/.test(alt?.image) || !existsSync(resolve(root, alt.image))) {
+        failures.push(`missing or invalid build evidence for ${page.versionId}`);
+      }
+    }
   }
   for (const file of ['slides.pdf', 'index.md', 'summary.md']) {
     if (!existsSync(resolve(root, chapter.directory, file))) failures.push(`missing ${chapter.directory}/${file}`);

@@ -32,7 +32,7 @@ const LMS_AUTH_COOKIE_NAMES = new Set(['session', 'jsessionid', 'castgc', 'cas_t
 let credentialReadIssue = '';
 
 const PORT = 8765;
-const SERVICE_REVISION = '2026-12-18-r13';
+const SERVICE_REVISION = '2026-12-22-r14';
 // Keep the desktop client's embedded Chromium separate from the legacy Edge
 // bridge, which commonly occupies 9333 during development.
 // 9344 is preferred, but a port held by a lingering instance or another tool
@@ -116,7 +116,7 @@ function normalizeVideoTrack(value) {
 }
 function normalizeProcessingStrategy(value) {
   const strategy = String(value ?? 'legacy').toLowerCase();
-  if (!['legacy', 'storyboard'].includes(strategy)) throw new Error('处理策略必须选择传统采样或 storyboard 分镜');
+  if (!['legacy', 'storyboard', 'smart', 'full'].includes(strategy)) throw new Error('无效的画面处理策略');
   return strategy;
 }
 function normalizeRoi(value) {

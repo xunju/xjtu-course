@@ -103,6 +103,14 @@ export function createReviewManifest(course, { source = null, courseId = null, t
   for (const [chapterIndex, chapter] of chapters.entries()) {
     const chapterTitle = text(chapter?.chapter, `第 ${chapterIndex + 1} 章`);
     for (const [pageIndex, page] of (Array.isArray(chapter?.pages) ? chapter.pages : []).entries()) {
+      // Retained evidence is outside the exported chapter. The desktop can
+      // restore it even after the cached recording has been removed.
+      for (const alt of page.alternatives ?? []) {
+        if (!/^scan\/frame-\d{6,}\.jpg$/.test(alt.image)) throw new Error('Invalid slide evidence path');
+        pages.push(normalizePage({ id: alt.image, image: alt.image, chapter: chapterTitle,
+          chapterIndex, order: pages.length, firstSeen: alt.firstSeen, occurrences: alt.occurrences,
+          included: false, excludeReason: '渐进动画，已保留后续完整页' }));
+      }
       pages.push(normalizePage({ ...page, chapter: chapterTitle, chapterIndex, order: pages.length }, { chapter: chapter?.directory || chapterTitle, chapterIndex, pageIndex, order: pages.length }));
     }
   }

@@ -105,6 +105,18 @@ export function clusterSlideVersions(candidates, options = {}) {
     const candidate = { ...raw, time: Number(raw.time), ocrText: String(raw.ocrText ?? '') };
     if (!Number.isFinite(candidate.time)) continue;
 
+    // High-resolution local evidence was already reconciled by StableSlides.
+    // A second global-similarity pass could lose a single digit or reorder it.
+    if (candidate.stable) {
+      const slideId = `slide-${String(slides.length + 1).padStart(3, '0')}`;
+      const occurrences = [candidate.time, ...(candidate.revisits ?? [])];
+      const timing = { firstSeen: candidate.time, lastSeen: occurrences.at(-1) };
+      slides.push({ slideId, ...timing, titleText: titleOf(candidate.ocrText), representative: candidate,
+        versions: [{ versionId: `${slideId}-v1`, ...timing, occurrences, image: candidate.image,
+          ocrText: candidate.ocrText, ocrSkipped: candidate.ocrSkipped, ocrError: candidate.ocrError,
+          alternatives: candidate.alternatives }] });
+      continue;
+    }
     let version = null;
     for (const slide of slides) {
       for (const v of slide.versions) {

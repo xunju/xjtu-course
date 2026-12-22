@@ -102,3 +102,19 @@ test('save and load use a staged atomic file and preserve the review state', asy
   }
 });
 
+
+test('smart builds are optional, ordered and restorable without the recording', () => {
+  const course = courseFixture();
+  const page = course.chapters[0].pages[1];
+  page.alternatives = [{ image: 'scan/frame-000002.jpg', firstSeen: 4, occurrences: [4, 12] },
+    { image: 'scan/frame-000003.jpg', firstSeen: 8, occurrences: [8] }];
+  const review = createReviewManifest(course);
+  assert.deepEqual(selectReviewExport(review).map((x) => x.firstSeen), [0, 10, 20]);
+  assert.deepEqual(review.pages.map((x) => x.order), [0, 1, 2, 3, 4]);
+  assert.equal(review.pages[1].excluded, true);
+  const restored = restoreReviewPages(review, [page.alternatives[0].image]);
+  assert.deepEqual(selectReviewExport(restored).map((x) => x.firstSeen), [0, 4, 10, 20]);
+  assert.deepEqual(restored.pages[1].occurrences, [4, 12]);
+  page.alternatives[0].image = 'scan/../unrelated.jpg';
+  assert.throws(() => createReviewManifest(course), /Invalid slide evidence/);
+});

@@ -52,6 +52,7 @@ const dryRun = args.includes('--dry-run');
 // lessons whose PDF track is silent); the PDF and review are left untouched.
 const audioOnly = args.includes('--audio-only');
 const strategy = String(value('--strategy', 'legacy')).toLowerCase();
+const pageMode = ['smart', 'full'].includes(strategy) ? strategy : 'legacy';
 const reviewMode = selectionMode(value('--review-mode', 'fast'));
 const roi = value('--roi', null);
 const maxRetries = Number(value('--max-retries', 3));
@@ -64,7 +65,7 @@ if (!Number.isInteger(maxRetries) || maxRetries < 1) throw new Error('invalid --
 if ((courseId && !/^\d+$/.test(courseId)) || (lessonOnly && !/^\d+$/.test(lessonOnly))) throw new Error('invalid course/lesson identity');
 if (!courseId && !allCourses) throw new Error('use --course ID or --all-courses');
 if (!['auto', '0', '1', '2'].includes(track)) throw new Error('invalid --track (expected auto, 0, 1 or 2)');
-if (!['legacy', 'storyboard'].includes(strategy)) throw new Error('invalid --strategy (expected legacy or storyboard)');
+if (!['legacy', 'storyboard', 'smart', 'full'].includes(strategy)) throw new Error('invalid --strategy (expected legacy, storyboard, smart or full)');
 
 function sleep(ms) { return new Promise((r) => setTimeout(r, ms)); }
 function probeLocalAudio(filePath) {
@@ -284,7 +285,10 @@ async function loadState() { try { return JSON.parse(await readFile(statePath, '
 async function writeState(data) { await mkdir(dirname(statePath), { recursive: true }); const temporary = `${statePath}.tmp`; await writeFile(temporary, data, 'utf8'); await commitFile(temporary, statePath); }
 let saveQueue = Promise.resolve();
 function saveState(state) { const data = JSON.stringify(state, null, 2); saveQueue = saveQueue.catch(() => {}).then(() => writeState(data)); return saveQueue; }
-function samplingKey() { return [interval, threshold, versionVisual, versionText, slideVisual, slideText].map((value) => String(value).replace(/[^a-zA-Z0-9.-]/g, '_')).join('_'); }
+function samplingKey() {
+  const prefix = pageMode === 'legacy' ? '' : `${pageMode}_`;
+  return prefix + [interval, threshold, versionVisual, versionText, slideVisual, slideText].map((value) => String(value).replace(/[^a-zA-Z0-9.-]/g, '_')).join('_');
+}
 function keyOf(item) { return `${item.courseId}/${item.lessonId}/${samplingKey()}`; }
 function idFrom(url, fallback) {
   const text = String(url);
@@ -457,7 +461,7 @@ async function processDownloaded({ state, key, cid, lid, lessonOut, lessonCache,
     await run(process.execPath, [resolve(ROOT, 'bin/course-ppt.mjs'), videoPath, '--out', lessonOut,
       '--interval', String(interval), '--threshold', String(threshold),
       '--version-visual', String(versionVisual), '--version-text', String(versionText),
-      '--slide-visual', String(slideVisual), '--slide-text', String(slideText), '--ocr',
+      '--slide-visual', String(slideVisual), '--slide-text', String(slideText), '--page-mode', pageMode, '--ocr',
       ...(roi ? ['--roi', roi] : []), ...(storyboardManifest ? ['--storyboard-manifest', storyboardManifest] : []),
       ...(state.lessons[key].audioPath ? ['--audio-input', state.lessons[key].audioPath] : [])], {
       onStage: (stage, status) => {
@@ -573,7 +577,7 @@ for (const course of courseLinks) {
     const lid = idFrom(lesson.href, '');
     const key = keyOf({ courseId: cid, lessonId: lid });
     relevantKeys.add(key);
-    if (!state.lessons[key]) state.lessons[key] = { courseId: cid, lessonId: lid, title: lesson.text, status: 'discovered', createdAt: new Date().toISOString(), sampling: { interval, threshold, versionVisual, versionText, slideVisual, slideText } };
+    if (!state.lessons[key]) state.lessons[key] = { courseId: cid, lessonId: lid, title: lesson.text, status: 'discovered', createdAt: new Date().toISOString(), pageMode, sampling: { interval, threshold, versionVisual, versionText, slideVisual, slideText } };
   }
   await saveState(state);
   const processing = new Set();
@@ -612,7 +616,7 @@ for (const course of courseLinks) {
     state.lessons[key] = { ...(previousAttempt ?? {}), courseId: cid, lessonId: lid, title: lesson.text,
       status: 'opening', url: lesson.href, out: lessonOut, cachePath: lessonCache,
       stages: { scan: 'completed', open: 'pending', capture: 'pending', download: 'pending', frames: 'pending', ocr: 'pending', pdf: 'pending', audit: 'pending' },
-      sampling: { interval, threshold, versionVisual, versionText, slideVisual, slideText },
+      pageMode, sampling: { interval, threshold, versionVisual, versionText, slideVisual, slideText },
       attempts: (retryFailed && previousAttempt?.status === 'failed' ? 0 : Number(previousAttempt?.attempts ?? 0)) + 1, lastStartedAt: new Date().toISOString() };
     resetLessonAttempt(state.lessons[key]);
     if (strategy !== 'storyboard') delete state.lessons[key].storyboardManifest;

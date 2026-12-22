@@ -2,7 +2,10 @@ function validateRoster(roster, lessons, keyFor) {
   if (!Array.isArray(roster) || roster.length === 0) throw new Error('尚未扫描整门课程的课次名单');
   const ids = roster.map((item) => String(item.lessonId));
   if (ids.some((id) => !/^\d+$/.test(id)) || new Set(ids).size !== ids.length) throw new Error('课程课次名单包含无效或重复课次');
-  const rows = ids.map((id) => lessons[keyFor(id)]);
+  const rows = ids.map((id) => {
+    const key = keyFor(id);
+    return key == null ? undefined : lessons[key];
+  });
   return { ids, rows };
 }
 

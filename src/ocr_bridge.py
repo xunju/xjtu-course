@@ -89,15 +89,19 @@ def _rows(res):
     return out
 
 
-def _make(RapidOCR, engine_name, read_only=False):
+def _make(RapidOCR, engine_name, read_only=False, *, detection_edge=None):
     """read_only 只是少算一步检测；3.x 用 per-call 参数，1.x 只能走构造参数。"""
     raw_threads = os.environ.get("XJTU_WORKER_THREADS", "")
     threads = max(1, min(8, int(raw_threads))) if raw_threads.isdigit() else None
-    if threads and engine_name == "rapidocr":
-        return RapidOCR(params={
-            "EngineConfig.onnxruntime.intra_op_num_threads": threads,
-            "EngineConfig.onnxruntime.inter_op_num_threads": 1,
-        })
+    if engine_name == "rapidocr" and (threads or detection_edge):
+        params = {}
+        if threads:
+            params["EngineConfig.onnxruntime.intra_op_num_threads"] = threads
+            params["EngineConfig.onnxruntime.inter_op_num_threads"] = 1
+        if detection_edge:
+            # Resize the detector input only. Recognition uses original pixels.
+            params.update({"Det.limit_type": "max", "Det.limit_side_len": detection_edge})
+        return RapidOCR(params=params)
     legacy_threads = {"intra_op_num_threads": threads, "inter_op_num_threads": 1} if threads else {}
     if read_only and engine_name == "rapidocr-onnxruntime":
         try:

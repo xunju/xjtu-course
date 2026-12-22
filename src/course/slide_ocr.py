@@ -18,7 +18,12 @@ def run(manifest_path: Path) -> dict:
         RapidOCR, engine_name = _load()
     except SystemExit as exc:
         raise RuntimeError("OCR engine initialization failed; inspect the bundled Python/OCR runtime") from exc
-    ocr = _make(RapidOCR, engine_name)
+    # Stable-page selection is visual; OCR adds searchable chapter evidence.
+    # Keep the same frame budget and full-resolution recognition crops.
+    edge = 960 if manifest.get("pageMode") in ("smart", "full") and engine_name == "rapidocr" else None
+    ocr = _make(RapidOCR, engine_name, detection_edge=edge)
+    if edge:
+        manifest["ocrDetectionMaxEdge"] = edge
     root = manifest_path.parent
     candidates = manifest.get("candidates", [])
     # OCR is uniformly sampled by default. A caller may raise the limit (or

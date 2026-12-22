@@ -14,12 +14,14 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 function parse(argv) {
   const [input, ...rest] = argv;
   const outAt = rest.indexOf('--out');
-  if (!input || outAt < 0 || !rest[outAt + 1]) throw new Error('usage: course-ppt <video.mp4> --out <directory> [--interval 0.3] [--threshold 0.03]');
+  if (!input || outAt < 0 || !rest[outAt + 1]) throw new Error('usage: course-ppt <video.mp4> --out <directory> [--interval 0.3] [--threshold 0.03] [--page-mode smart|full|legacy]');
   const value = (flag, fallback) => {
     const i = rest.indexOf(flag);
     return i >= 0 ? rest[i + 1] : fallback;
   };
-  return { input: resolve(input), out: resolve(rest[outAt + 1]), audioInput: value('--audio-input', null), interval: Number(value('--interval', 0.3)), threshold: Number(value('--threshold', 0.03)), crop: value('--crop', null), roi: value('--roi', null), storyboardManifest: value('--storyboard-manifest', null), chapter: value('--chapter', '未分类'), ocr: rest.includes('--ocr'),
+  const pageMode = value('--page-mode', 'legacy');
+  if (!['legacy', 'smart', 'full'].includes(pageMode)) throw new Error('invalid --page-mode');
+  return { pageMode, input: resolve(input), out: resolve(rest[outAt + 1]), audioInput: value('--audio-input', null), interval: Number(value('--interval', 0.3)), threshold: Number(value('--threshold', 0.03)), crop: value('--crop', null), roi: value('--roi', null), storyboardManifest: value('--storyboard-manifest', null), chapter: value('--chapter', '未分类'), ocr: rest.includes('--ocr'),
     versionVisual: Number(value('--version-visual', 0.999)), versionText: Number(value('--version-text', 0.98)),
     slideVisual: Number(value('--slide-visual', 0.999)), slideText: Number(value('--slide-text', 0.99)) };
 }
@@ -56,7 +58,7 @@ if (cfg.storyboardManifest) {
 // Small sampling intervals are decoded sequentially to avoid thousands of
 // random seeks (especially on long LMS recordings).
 const scanArgs = [resolve(ROOT, 'src/course/slide_scan.py'), cfg.input, '--out', scanDir,
-  '--interval', String(cfg.interval), '--threshold', String(cfg.threshold)];
+  '--interval', String(cfg.interval), '--threshold', String(cfg.threshold), '--page-mode', cfg.pageMode];
 if (cfg.crop) scanArgs.push('--crop', cfg.crop);
 if (cfg.roi) scanArgs.push('--roi', cfg.roi);
 if (storyboardTimes) scanArgs.push('--times-file', storyboardTimes);
@@ -75,7 +77,7 @@ const candidates = manifest.candidates.map((x) => ({
   ...x,
   image: resolve(scanDir, x.image),
   ocrText: normalizeOcrText(x.ocrText ?? ''),
-  sample: Uint8Array.from(Buffer.from(x.sample, 'base64')),
+  sample: x.sample ? Uint8Array.from(Buffer.from(x.sample, 'base64')) : undefined,
 }));
 const slides = assignChapters(clusterSlideVersions(candidates, {
   versionVisual: cfg.versionVisual, versionText: cfg.versionText,
